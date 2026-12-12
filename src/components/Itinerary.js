@@ -15,7 +15,13 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
   const root = useRef(null);
   const dayIndex = days.findIndex((d) => d.id === dayId);
   const day = days[dayIndex];
-  const [open, setOpen] = useState(null);
+  // the first event of each day starts open
+  const [open, setOpen] = useState(`${dayId}-0`);
+  const [shownDay, setShownDay] = useState(dayId);
+  if (shownDay !== dayId) {
+    setShownDay(dayId);
+    setOpen(`${dayId}-0`);
+  }
 
   useGSAP(
     () => {
@@ -147,7 +153,7 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                           {v.name}, {v.area}
                         </span>
                       </p>
-                      <div className="flex gap-2 pt-1">
+                      <div className="mx-[18px] mb-2 flex gap-2 pt-1">
                         <a
                           href={v.map}
                           target="_blank"

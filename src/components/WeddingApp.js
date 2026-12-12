@@ -8,12 +8,11 @@ import { couple, days } from "@/data/wedding";
 import { getNow, liveState } from "@/lib/time";
 import Intro from "./Intro";
 import Home from "./Home";
-import Hero from "./Hero";
 import DayTabs from "./DayTabs";
 import DayPoster from "./DayPoster";
 import Itinerary from "./Itinerary";
 import Venues from "./Venues";
-import Dining from "./Dining";
+import Dining, { DiningHeader } from "./Dining";
 import BottomNav from "./BottomNav";
 import ContactSheet from "./ContactSheet";
 import { Petals } from "./Decor";
@@ -66,7 +65,7 @@ export default function WeddingApp() {
       <Petals />
 
       <div ref={main} className={`paper relative z-10 mx-auto min-h-dvh overflow-x-clip max-w-[480px] ${tab === "home" ? "" : "pb-[92px]"} shadow-[0_0_60px_rgba(62,11,12,0.12)]`}>
-        {(tab === "dining") && <Hero tab={tab} ready={ready} />}
+        {tab === "dining" && <DiningHeader />}
 
         {tab === "itinerary" && <DayPoster dayId={dayId} ready={ready} />}
 
