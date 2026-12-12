@@ -221,6 +221,14 @@ body {
   from { transform: translateY(0); }
   to { transform: translateY(1.8cqw); }
 }
+.swing {
+  transform-origin: 50% 0;
+  animation: swing 5s ease-in-out infinite;
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
 .sway-b {
   transform-origin: 50% 100%;
   animation: sway-b 7s ease-in-out infinite;
@@ -244,7 +252,7 @@ body {
   50% { filter: brightness(1.12) saturate(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .water::after, .sway-b, .bob, .shimmer { animation: none; }
+  .water::after, .swing, .sway-b, .bob, .shimmer { animation: none; }
 }
 
 /* Deep velvet wash (intro, sub-page headers, sticker) */

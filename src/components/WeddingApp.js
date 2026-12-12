@@ -10,6 +10,7 @@ import Intro from "./Intro";
 import Home from "./Home";
 import Hero from "./Hero";
 import DayTabs from "./DayTabs";
+import DayPoster from "./DayPoster";
 import Itinerary from "./Itinerary";
 import Venues from "./Venues";
 import Dining from "./Dining";
@@ -65,7 +66,9 @@ export default function WeddingApp() {
       <Petals />
 
       <div ref={main} className={`paper relative z-10 mx-auto min-h-dvh overflow-x-clip max-w-[480px] ${tab === "home" ? "" : "pb-[92px]"} shadow-[0_0_60px_rgba(62,11,12,0.12)]`}>
-        {tab !== "home" && <Hero tab={tab} ready={ready} />}
+        {tab !== "home" && tab !== "itinerary" && <Hero tab={tab} ready={ready} />}
+
+        {tab === "itinerary" && <DayPoster dayId={dayId} ready={ready} />}
 
         {(tab === "itinerary" || tab === "dining") && (
           <DayTabs dayId={dayId} onChange={setDayId} todayId={live?.todayId} />
@@ -81,17 +84,25 @@ export default function WeddingApp() {
         </main>
 
         {tab !== "home" && (
-        <footer className="mt-14 overflow-hidden">
-          <div className="velvet relative px-8 pb-6 pt-8 text-center">
+        <footer className="mt-12 [container-type:inline-size]">
+          {/* footer-card.webp: frieze with a dome on top, pond at the foot; only the plain velvet middle stretches */}
+          <div
+            className="relative px-8 text-center"
+            style={{
+              borderStyle: "solid",
+              borderWidth: "10.6cqw 0 10cqw",
+              borderImage: "url(/img/footer-card.webp) 92 0 86 fill / 10.6cqw 0 10cqw stretch",
+            }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/motif-gold.webp" alt="" className="mx-auto h-16 w-16 opacity-90" />
-            <p className="mt-3 font-caps text-[11px] font-semibold tracking-[0.2em] text-gold-soft/80">With love</p>
-            <p className="gold-text mt-1 font-script text-[22px] font-bold leading-tight">{couple.families}</p>
-            <p className="mt-3 font-serif text-[16px] italic leading-snug text-[#f3e3c3]/85">{couple.welcome}</p>
-            <p className="label mt-3 text-[9.5px] text-gold-soft/70">{couple.hashtag}</p>
+            <img src="/img/motif-gold.webp" alt="" className="absolute left-1/2 top-[-8.6cqw] h-[11cqw] w-[11cqw] -translate-x-1/2 opacity-95" />
+            <div className="pb-[5cqw] pt-[4cqw]">
+              <p className="font-caps text-[11px] font-semibold tracking-[0.2em] text-gold-soft/85">With love from</p>
+              <p className="gold-text mt-1 font-caps text-[21px] font-bold leading-tight tracking-wide">{couple.families}</p>
+              <p className="mt-2 font-serif text-[15px] italic leading-snug text-[#f3e3c3]/85">{couple.welcome}</p>
+              <p className="label mt-2.5 text-[9.5px] text-gold-soft/70">{couple.hashtag}</p>
+            </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/pond.webp" alt="" width={1080} height={468} loading="lazy" className="block h-auto w-full" />
         </footer>
         )}
       </div>
