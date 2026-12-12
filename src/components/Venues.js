@@ -60,20 +60,20 @@ export default function Venues() {
   );
 
   return (
-    <section ref={root}>
+    <section ref={root} className="[container-type:inline-size]">
       {/* the hotel: Udaipur's palace on the lake, framed by the velvet dome on the damask wall */}
-      <header className="wall-green relative h-[110cqw] overflow-hidden [container-type:inline-size]">
-        <Arch className="v-arch bottom-0 left-[16cqw] top-[5cqw]" width={68} />
+      <header className="wall-green relative h-[92cqw] overflow-hidden [container-type:inline-size]">
+        <Arch className="v-arch bottom-0 left-[22cqw] top-[4cqw]" width={56} />
         {/* the palace among its cypress trees, at the foot of the dome */}
-        <Art name="palace-trees" w={64} shadow={false} className="v-palace bottom-[0.6cqw] left-[18cqw]" />
+        <Art name="palace-trees" w={53} shadow={false} className="v-palace bottom-[0.6cqw] left-[23.5cqw]" />
 
         {/* carved pillars, full height and half off the edges; garlands start from them */}
-        <Art name="pillar" w={22.3} h={110} shadow="deep" className="v-side -left-[11cqw] top-0" />
-        <Art name="pillar" w={22.3} h={110} flip shadow="deep" className="v-side -right-[11cqw] top-0" />
-        <Art name="garland-corner" w={30} className="v-hang left-[8cqw] top-[1cqw]" />
-        <Art name="garland-corner" w={30} flip className="v-hang right-[8cqw] top-[1cqw]" />
-        <Art name="lantern" w={7} className="v-hang left-[14cqw] top-[13cqw]" loop="swing" />
-        <Art name="lantern-big" w={7.5} className="v-hang right-[14cqw] top-[13cqw]" loop="swing [animation-delay:-2s]" />
+        <Art name="pillar" w={18.6} h={92} shadow="deep" className="v-side -left-[9.3cqw] top-0" />
+        <Art name="pillar" w={18.6} h={92} flip shadow="deep" className="v-side -right-[9.3cqw] top-0" />
+        <Art name="garland-corner" w={27} className="v-hang left-[7cqw] top-[1cqw]" />
+        <Art name="garland-corner" w={27} flip className="v-hang right-[7cqw] top-[1cqw]" />
+        <Art name="lantern" w={7} className="v-hang left-[12cqw] top-[12cqw]" loop="swing" />
+        <Art name="lantern-big" w={7.5} className="v-hang right-[12cqw] top-[12cqw]" loop="swing [animation-delay:-2s]" />
 
         {/* flowers at the pillars' feet */}
         <Art name="lotus-plant-b" w={20} className="v-flower -left-[5cqw] bottom-0" loop="sway-b" />
@@ -81,23 +81,23 @@ export default function Venues() {
         <Art name="flower-bush" w={17} flip className="v-flower bottom-0 right-[8cqw]" loop="sway-b [animation-delay:-1s]" />
         <Art name="lotus-plant-b" w={20} flip className="v-flower -right-[5cqw] bottom-0" loop="sway-b [animation-delay:-4s]" />
 
-        <div className="absolute inset-x-[22cqw] top-[37cqw] text-center">
+        <div className="absolute inset-x-[24cqw] top-[29cqw] text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/motif-gold.webp" alt="" className="v-line mx-auto h-[11cqw] w-[11cqw]" />
-          <p className="v-line mt-1 font-caps text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft/80">Welcome to</p>
-          <h1 className="v-line gold-text font-script text-[31px] font-bold leading-[1.05]">Our Venues</h1>
-          <Flourish className="v-line mx-auto mt-1 h-3 w-32 text-[#e0c27e]" />
+          <img src="/img/motif-gold.webp" alt="" className="v-line mx-auto h-[9cqw] w-[9cqw]" />
+          <p className="v-line mt-1 font-caps text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-soft/80">Welcome to</p>
+          <h1 className="v-line gold-text font-script text-[23px] font-bold leading-[1.05]">Our Venues</h1>
+          <Flourish className="v-line mx-auto mt-1 h-2.5 w-24 text-[#e0c27e]" />
           <a
             href={HOTEL_MAP}
             target="_blank"
             rel="noopener noreferrer"
-            className="v-line mt-1.5 inline-flex items-center gap-1 font-caps text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#f3e3c3]/90"
+            className="v-line mt-1 inline-flex items-center gap-1 font-caps text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f3e3c3]/90"
           >
-            <Icon name="pin" className="h-3.5 w-3.5" /> {couple.location}
+            <Icon name="pin" className="h-3 w-3" /> {couple.location}
           </a>
         </div>
       </header>
-      <div className="ledge relative h-[4.5cqw]" aria-hidden />
+      <div className="vine-border-x relative h-[4.6cqw]" aria-hidden />
 
       <ol className="t-list relative mx-4 mt-4 pl-7">
         <Chain />
