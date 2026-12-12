@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { couple, days, venues } from "@/data/wedding";
 import { eventMs, fmtTime } from "@/lib/time";
 import Icon from "./Icons";
-import { CARD, Medallion } from "./Ornate";
+import { CARD, Chain, ChainRing, Medallion } from "./Ornate";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -64,8 +64,7 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
       {/* Timeline */}
       <ol className="t-list relative mt-4 pl-7">
-        <span className="chain absolute bottom-3 left-[6px] top-0 w-[8px]" aria-hidden />
-        <span className="t-progress chain-lit absolute bottom-3 left-[6px] top-0 w-[8px]" aria-hidden />
+        <Chain />
 
         {day.events.map((ev, i) => {
           const key = `${day.id}-${i}`;
@@ -80,15 +79,7 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
           return (
             <li key={key} className="t-item relative pb-3">
-              {/* double gold ring on the chain */}
-              <span
-                className={`t-dot absolute -left-7 top-[36px] z-10 grid h-[22px] w-[22px] -translate-x-px place-items-center rounded-full border-[2.5px] bg-[#fbf4e6] shadow-[0_1px_3px_rgba(90,55,10,0.35)] ${
-                  isLive ? "live-ring border-primary" : isPast ? "border-[#dcc58e]" : "border-[#b08636]"
-                }`}
-                aria-hidden
-              >
-                <span className={`h-[12px] w-[12px] rounded-full border-2 ${isLive ? "border-primary bg-gold-soft" : isPast ? "border-[#dcc58e]" : "border-[#b08636]"}`} />
-              </span>
+              <ChainRing live={isLive} past={isPast} />
 
               <div
                 role="button"
