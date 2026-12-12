@@ -1,4 +1,4 @@
-// Decorative SVGs: Mughal arch, pastel botanical sprigs, blossoms and petals.
+// Decorative SVGs: Mughal arches, lotus posies, gold dividers and petals.
 // Everything is deterministic (no Math.random) so server & client markup match.
 
 export const ARCH_PATH =
@@ -22,97 +22,68 @@ export function ArchShape({ className = "", fill = "#ffffff", stroke }) {
   );
 }
 
-// Leafy branch in pastel sage with sky blossoms.
-export function Sprig({ className = "", flip = false, leaves = 9 }) {
-  const items = Array.from({ length: leaves }, (_, i) => {
-    const t = i / (leaves - 1);
-    const y = 10 + t * 180;
-    const x = 30 + Math.sin(t * 3.2) * 10;
-    const side = i % 2 === 0 ? 1 : -1;
-    const rot = side * (40 + t * 15);
-    return { x, y, side, rot, i };
-  });
-  return (
-    <svg
-      viewBox="0 0 60 200"
-      className={className}
-      style={flip ? { transform: "scaleX(-1)" } : undefined}
-      aria-hidden
-    >
-      <path d="M30,0 C40,50 20,100 34,150 C38,170 32,190 30,200" stroke="#8fae96" strokeWidth="1.2" fill="none" />
-      {items.map(({ x, y, side, rot, i }) => (
-        <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
-          <ellipse cx={side * 9} cy="0" rx="10" ry="3.6" fill={i % 3 === 0 ? "#9fbea6" : "#bcd3c0"} />
-          <path d={`M${side * 1},0 L${side * 17},0`} stroke="#ffffff" strokeOpacity="0.5" strokeWidth="0.5" />
-        </g>
-      ))}
-      {items
-        .filter((_, i) => i % 3 === 1)
-        .map(({ x, y, side, i }) => (
-          <g key={`f${i}`} transform={`translate(${x - side * 14} ${y + 4})`}>
-            {[0, 72, 144, 216, 288].map((a) => (
-              <ellipse key={a} cx="0" cy="-3.2" rx="2.3" ry="3.4" fill="#b9d0ee" transform={`rotate(${a})`} />
-            ))}
-            <circle r="1.5" fill="#d9a35f" />
-          </g>
-        ))}
-    </svg>
-  );
-}
-
-// Layered pastel accent / peony bloom.
-export function Bloom({ className = "", tone = "blue" }) {
+// Layered lotus-pink / ivory bloom.
+export function Bloom({ className = "", tone = "lotus" }) {
   const tones = {
-    ivory: ["#ffffff", "#f3f7fd", "#dfe9f7", "#c4a06a"],
-    navy: ["#c9dbf2", "#a6c2e8", "#7b9fd2", "#4a6fa5"],
-    blue: ["#e8f1fc", "#cbdef4", "#a7c3e8", "#7c9ece"],
+    ivory: ["#fff8ea", "#f6e7c8", "#ecd5a3", "#c9a45c"],
+    rose: ["#f3b9bb", "#e2898f", "#c9606a", "#8f2a30"],
+    lotus: ["#fbe3e1", "#f4c3c3", "#e9a0a4", "#d98a2b"],
   }[tone];
   return (
     <svg viewBox="-50 -50 100 100" className={className} aria-hidden>
       {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-        <ellipse key={`o${a}`} cx="0" cy="-26" rx="17" ry="24" fill={tones[0]} transform={`rotate(${a})`} />
+        <ellipse key={`o${a}`} cx="0" cy="-26" rx="15" ry="25" fill={tones[0]} transform={`rotate(${a})`} />
       ))}
       {[22, 82, 142, 202, 262, 322].map((a) => (
-        <ellipse key={`m${a}`} cx="0" cy="-17" rx="13" ry="17" fill={tones[1]} transform={`rotate(${a})`} />
+        <ellipse key={`m${a}`} cx="0" cy="-17" rx="12" ry="18" fill={tones[1]} transform={`rotate(${a})`} />
       ))}
       {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse key={`i${a}`} cx="0" cy="-9" rx="9" ry="11" fill={tones[2]} transform={`rotate(${a})`} />
+        <ellipse key={`i${a}`} cx="0" cy="-9" rx="8" ry="11" fill={tones[2]} transform={`rotate(${a})`} />
       ))}
       <circle r="6" fill={tones[3]} />
       {[0, 60, 120, 180, 240, 300].map((a) => (
-        <circle key={`s${a}`} cx="0" cy="-3.4" r="1.1" fill="#f3d9a4" transform={`rotate(${a})`} />
+        <circle key={`s${a}`} cx="0" cy="-3.4" r="1.1" fill="#f6dd9e" transform={`rotate(${a})`} />
       ))}
     </svg>
   );
 }
 
-// A small cluster: two blooms + leaves, used on arch corners.
+// A small cluster: lotus, ivory jasmine bloom and banana-leaf greens.
 export function Posy({ className = "", flip = false }) {
   return (
     <div className={`pointer-events-none ${className}`} style={flip ? { transform: "scaleX(-1)" } : undefined} aria-hidden>
       <svg viewBox="0 0 120 90" className="absolute inset-0 h-full w-full">
-        <ellipse cx="30" cy="62" rx="22" ry="7" fill="#b5ceb9" transform="rotate(-25 30 62)" />
-        <ellipse cx="88" cy="58" rx="20" ry="6" fill="#a2c0a8" transform="rotate(28 88 58)" />
-        <ellipse cx="60" cy="80" rx="16" ry="5" fill="#c4d9c7" transform="rotate(-6 60 80)" />
+        <ellipse cx="30" cy="62" rx="24" ry="7" fill="#4f6b32" transform="rotate(-25 30 62)" />
+        <ellipse cx="88" cy="58" rx="22" ry="6" fill="#3f5a28" transform="rotate(28 88 58)" />
+        <ellipse cx="60" cy="80" rx="18" ry="5" fill="#64813f" transform="rotate(-6 60 80)" />
+        <path d="M10 70 Q30 60 50 64 M70 62 Q90 50 112 54" stroke="#c9d7a3" strokeOpacity="0.5" strokeWidth="0.6" fill="none" />
       </svg>
-      <Bloom className="absolute left-[18%] top-[8%] h-[62%] w-[52%] drop-shadow-[0_4px_8px_rgba(74,111,165,0.18)]" />
-      <Bloom tone="ivory" className="absolute right-[6%] top-[38%] h-[40%] w-[34%] drop-shadow-[0_3px_6px_rgba(74,111,165,0.2)]" />
-      <Bloom tone="navy" className="absolute left-[2%] top-[48%] h-[34%] w-[28%]" />
+      <Bloom className="absolute left-[18%] top-[8%] h-[62%] w-[52%] drop-shadow-[0_4px_8px_rgba(62,11,12,0.25)]" />
+      <Bloom tone="ivory" className="absolute right-[6%] top-[38%] h-[40%] w-[34%] drop-shadow-[0_3px_6px_rgba(62,11,12,0.25)]" />
+      <Bloom tone="rose" className="absolute left-[2%] top-[48%] h-[34%] w-[28%]" />
     </div>
   );
 }
 
-export function Divider({ className = "" }) {
+// Gold hairlines with a small paisley-diamond in the middle.
+export function Divider({ className = "", tone = "var(--color-accent)" }) {
   return (
-    <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden>
-      <span className="h-px w-14 bg-gradient-to-r from-transparent to-accent/60" />
-      <svg width="18" height="14" viewBox="0 0 18 14">
-        <path d="M9 13 C2 8 0 5 2.5 2.5 C5 0 8 1.5 9 4 C10 1.5 13 0 15.5 2.5 C18 5 16 8 9 13Z" fill="var(--color-accent)" />
+    <div className={`flex items-center justify-center gap-2.5 ${className}`} aria-hidden>
+      <span className="h-px w-14" style={{ background: `linear-gradient(to right, transparent, ${tone})` }} />
+      <svg width="30" height="12" viewBox="0 0 30 12" fill={tone}>
+        <circle cx="3" cy="6" r="1.2" />
+        <path d="M15 0.5 L20 6 L15 11.5 L10 6Z" />
+        <path d="M15 3.4 L17.4 6 L15 8.6 L12.6 6Z" fill="#fdf8ee" />
+        <circle cx="27" cy="6" r="1.2" />
       </svg>
-      <span className="h-px w-14 bg-gradient-to-l from-transparent to-accent/60" />
+      <span className="h-px w-14" style={{ background: `linear-gradient(to left, transparent, ${tone})` }} />
     </div>
   );
 }
+
+// Mughal multifoil arch outline (viewBox 0 0 100 60): used to crown day banners & cards.
+export const FOIL_ARCH =
+  "M0,60 L0,34 C0,26 6,22 12,21 C14,15 20,12 26,13 C29,7 35,4 41,5 C44,1 47,0 50,0 C53,0 56,1 59,5 C65,4 71,7 74,13 C80,12 86,15 88,21 C94,22 100,26 100,34 L100,60";
 
 export function Petals({ count = 8 }) {
   const cfg = [

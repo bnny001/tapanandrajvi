@@ -41,19 +41,19 @@ export default function Venues() {
   return (
     <section ref={root} className="space-y-3 px-4 pt-4">
       {byVenue.map((v, i) => (
-        <article key={v.id} className="v-card overflow-hidden rounded-[20px] bg-white ring-1 ring-sky-2 shadow-[0_18px_40px_-26px_rgba(30,47,79,0.55)]">
-          <div className="relative flex items-center gap-4 bg-gradient-to-br from-sky via-[#f3f8fe] to-mist/70 px-4 py-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-primary shadow-[0_8px_18px_-12px_rgba(74,111,165,0.8)]">
+        <article key={v.id} className="v-card frame overflow-hidden rounded-[20px] bg-paper ring-1 ring-sand shadow-[0_18px_40px_-26px_rgba(62,11,12,0.55)]">
+          <div className="relative flex items-center gap-4 border-b border-gold/40 bg-gradient-to-br from-cream via-ivory to-paper px-4 py-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-t-[14px] rounded-b-lg bg-primary text-gold-soft shadow-[0_8px_18px_-12px_rgba(122,16,20,0.8)]">
               <Icon name="pin" className="h-[18px] w-[18px]" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="font-serif text-[19px] font-semibold leading-tight text-ink">{v.name}</h2>
+              <h2 className="font-serif text-[20px] font-bold leading-tight text-ink">{v.name}</h2>
               <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-primary">{v.area}</p>
             </div>
-            <span className="font-script text-[26px] leading-none text-accent/70">{i + 1}</span>
+            <span className="font-script text-[24px] font-bold leading-none text-accent/60">{i + 1}</span>
           </div>
 
-          <ul className="divide-y divide-sky px-4 py-1">
+          <ul className="divide-y divide-sand/60 px-4 py-1">
             {v.events.map((e, j) => {
               const t = fmtTime(e.t);
               return (
@@ -64,7 +64,7 @@ export default function Venues() {
                     {e.note && <p className="truncate font-serif text-[12.5px] italic text-ink/60">{e.note}</p>}
                   </div>
                   <div className="text-right">
-                    <p className="text-[8.5px] font-semibold uppercase tracking-[0.12em] text-accent">
+                    <p className="font-caps text-[9px] font-semibold tracking-[0.1em] text-accent">
                       {e.day.day}
                       <sup>{e.day.sup}</sup> {e.day.month.slice(0, 3)}
                     </p>
@@ -82,7 +82,7 @@ export default function Venues() {
               href={v.map}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2.5 text-[11.5px] font-semibold text-white shadow-[0_10px_20px_-12px_rgba(30,47,79,0.9)] transition active:scale-[0.97]"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2.5 text-[11.5px] font-semibold text-gold-soft shadow-[0_10px_20px_-12px_rgba(62,11,12,0.9)] transition active:scale-[0.97]"
             >
               <Icon name="arrow" className="h-4 w-4" strokeWidth={2} /> Open in Google Maps
             </a>
