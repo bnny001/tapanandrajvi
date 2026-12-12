@@ -39,8 +39,12 @@ export default function Home({ ready, live, onGo }) {
   );
 
   return (
-    <div ref={root} className="[container-type:inline-size]">
-      <section className="wall-green relative min-h-[max(100dvh,224cqw)] overflow-hidden">
+    // The scene needs a height of 224 widths. On a screen shorter than that it is narrowed until it
+    // fits (keeping its proportions), so Home never scrolls; the wall and the pond carry on to the edges.
+    <div ref={root} className="wall-green relative h-dvh overflow-hidden [container-type:size]">
+      <div className="water absolute inset-x-0 bottom-0 h-[calc(min(100cqw,100cqh/2.24)*0.45)]" />
+      <div className="relative mx-auto h-full w-[min(100cqw,100cqh/2.24)] [container-type:inline-size]">
+      <section className="wall-green relative h-full overflow-hidden">
         {/* left: gold-vine border strip and the maroon/ivory checker wall */}
         <div className="vine-border absolute bottom-[56.6cqw] left-0 top-0 w-[4cqw]" />
         <div className="wall-checker absolute bottom-[56.6cqw] left-[4cqw] top-0 w-[41cqw]" />
@@ -105,6 +109,7 @@ export default function Home({ ready, live, onGo }) {
         <Art name="lotus-plant-b" w={22} className="s-left bottom-[15cqw] left-[9cqw]" loop="sway-b [animation-delay:-3.5s]" />
         <Art name="lotus-plant-b" w={18} flip className="s-left bottom-[13cqw] -left-[2cqw]" loop="sway-b" />
       </section>
+      </div>
     </div>
   );
 }
