@@ -52,3 +52,27 @@ export function Flourish({ className }) {
     </svg>
   );
 }
+
+// The gold chain down the left of a card list (pl-7 on the list). The deeper gold
+// copy (.t-progress) is revealed with clip-path as you scroll, so links never stretch.
+export function Chain() {
+  return (
+    <>
+      <span className="chain absolute bottom-3 left-[6px] top-0 w-[8px]" aria-hidden />
+      <span className="t-progress chain-lit absolute bottom-3 left-[6px] top-0 w-[8px]" aria-hidden />
+    </>
+  );
+}
+
+// Double gold ring on the chain beside a card
+export function ChainRing({ live = false, past = false }) {
+  const tone = live ? "border-primary" : past ? "border-[#dcc58e]" : "border-[#b08636]";
+  return (
+    <span
+      className={`t-dot absolute -left-7 top-[36px] z-10 grid h-[22px] w-[22px] -translate-x-px place-items-center rounded-full border-[2.5px] bg-[#fbf4e6] shadow-[0_1px_3px_rgba(90,55,10,0.35)] ${tone} ${live ? "live-ring" : ""}`}
+      aria-hidden
+    >
+      <span className={`h-[12px] w-[12px] rounded-full border-2 ${tone} ${live ? "bg-gold-soft" : ""}`} />
+    </span>
+  );
+}
