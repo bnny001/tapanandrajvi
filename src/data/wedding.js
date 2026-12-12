@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 // The address printed in the room QR codes. Double-check spelling before printing!
-export const siteUrl = "https://wedding-itinerary-invite.vercel.app";
+export const siteUrl = "https://tapanandrajvi.vercel.app";
 
 export const couple = {
   bride: "Komal",
