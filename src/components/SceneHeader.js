@@ -9,9 +9,9 @@ gsap.registerPlugin(useGSAP);
 
 // Page header scene shared by Venues and Dining: the damask wall, the velvet dome, carved
 // pillars half off each edge with garlands and lanterns, flowers at their feet, and the
-// maroon vine band below. Children go inside the dome (position them in cqw);
+// maroon vine band below. `wide` tucks the dome's sides behind the pillars. Children go inside the dome (position them in cqw);
 // give dome art the class "v-in" and text lines "v-line" to animate them in.
-export default function SceneHeader({ children }) {
+export default function SceneHeader({ children, wide = false }) {
   const root = useRef(null);
 
   useGSAP(
@@ -31,7 +31,10 @@ export default function SceneHeader({ children }) {
   return (
     <div ref={root} className="[container-type:inline-size]">
       <header className="wall-green relative h-[92cqw] overflow-hidden">
-        <Arch className="v-arch bottom-0 left-[22cqw] top-[4cqw]" width={56} />
+        <Arch
+          className={`v-arch bottom-0 top-[4cqw] ${wide ? "left-[6cqw]" : "left-[22cqw]"}`}
+          width={wide ? 88 : 56} // wide: the dome's sides tuck behind the pillars
+        />
         {children}
 
         {/* carved pillars, full height and half off the edges; garlands start from them */}

@@ -216,6 +216,21 @@ body {
     linear-gradient(180deg, #f5e6c4 0%, #e3c995 60%, #b89355 100%);
   box-shadow: 0 1.2cqw 2cqw -0.4cqw rgb(0 0 0 / 0.55);
 }
+/* Firework: blooms out from a point, glows, then fades; stagger with animation-delay.
+   Loop classes use longhands so Tailwind [animation-delay:…] utilities can still apply. */
+@keyframes burst {
+  0% { transform: scale(0.15); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: scale(1); opacity: 0.95; }
+  100% { transform: scale(1.08) translateY(4%); opacity: 0; }
+}
+.burst {
+  animation-name: burst;
+  animation-duration: 3.2s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
 /* Pond: the painted water (/img/art/water.webp) with a faint drifting ripple on top */
 .water {
   background: #1d3a48 url(/img/art/water.webp) center top / cover no-repeat;
@@ -234,7 +249,10 @@ body {
 }
 .swing {
   transform-origin: 50% 0;
-  animation: swing 5s ease-in-out infinite;
+  animation-name: swing;
+  animation-duration: 5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 @keyframes swing {
   0%, 100% { transform: rotate(-2.5deg); }
@@ -242,14 +260,20 @@ body {
 }
 .sway-b {
   transform-origin: 50% 100%;
-  animation: sway-b 7s ease-in-out infinite;
+  animation-name: sway-b;
+  animation-duration: 7s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 @keyframes sway-b {
   0%, 100% { transform: rotate(-1.2deg); }
   50% { transform: rotate(1.2deg); }
 }
 .bob {
-  animation: bob 4s ease-in-out infinite;
+  animation-name: bob;
+  animation-duration: 4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
@@ -263,7 +287,7 @@ body {
   50% { filter: brightness(1.12) saturate(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .water::after, .swing, .sway-b, .bob, .shimmer { animation: none; }
+  .water::after, .swing, .sway-b, .bob, .shimmer, .burst { animation: none; }
 }
 
 /* Deep velvet wash (intro, sub-page headers, sticker) */

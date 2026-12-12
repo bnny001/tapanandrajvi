@@ -28,19 +28,52 @@ const prettyTime = (s) =>
     return `${t.hm} ${t.ap}`;
   });
 
-// Header: a chandelier in the dome over the brass serving vessels
+// A pool across the foot of the dome: painted water in a gold-rimmed curve
+function Pool() {
+  return (
+    <div
+      className="water v-in absolute inset-x-[6cqw] bottom-0 h-[21cqw] border-t-[0.7cqw] border-[#c9a45c] shadow-[inset_0_1.5cqw_2cqw_-1cqw_rgba(0,0,0,0.45)]"
+      style={{ borderRadius: "50% 50% 0 0 / 30% 30% 0 0" }}
+    />
+  );
+}
+
+// Header: a palace terrace in the wide velvet dome, after the Mehendi invitation:
+// the sofa and urli on the left, a peacock on the right, the lotus pond and fountain in front
 export function DiningHeader() {
   return (
-    <SceneHeader>
-      {/* a chandelier under the dome's crown */}
-      <Art name="chandelier" w={15} className="v-in left-[42.5cqw] top-[6cqw]" loop="swing" />
-      {/* the feast laid out: the flower urli on a garlanded chowki, flanked by the kalash and the jug */}
-      <Art name="kalash" w={11.5} shadow="deep" className="v-in bottom-[0.8cqw] left-[24.5cqw]" />
-      <Art name="jug" w={10} shadow="deep" className="v-in bottom-[0.8cqw] right-[24.5cqw]" />
-      <Art name="chowki" w={30} shadow="deep" className="v-in bottom-[0.6cqw] left-[35cqw]" />
-      <Art name="urli" w={22} shadow="deep" className="v-in bottom-[11.5cqw] left-[39cqw]" />
+    <SceneHeader wide>
+      {/* the far shore: the palace on the lake, banana palms at either side */}
+      <Art name="palace" w={42} shadow={false} className="v-in bottom-[27cqw] left-[29cqw]" />
+      <Art name="banana-big" w={17} shadow="soft" className="v-in bottom-[27cqw] left-[5cqw]" loop="sway-b" />
+      <Art name="banana-small" w={13} shadow="soft" flip className="v-in bottom-[27cqw] right-[6cqw]" loop="sway-b [animation-delay:-3s]" />
+      <Art name="firework-a" w={11} shadow={false} className="left-[17cqw] top-[24cqw]" loop="burst" />
+      <Art name="firework-b" w={13} shadow={false} className="right-[24cqw] top-[47cqw]" loop="burst [animation-delay:-1.6s]" />
 
-      <div className="absolute inset-x-[24cqw] top-[29cqw] text-center">
+      {/* the marble terrace and its lattice railing */}
+      <div className="v-in absolute inset-x-[6cqw] bottom-[17cqw] h-[11cqw] bg-[linear-gradient(180deg,#f3e6c8,#dcc493_70%,#b8955a)] shadow-[inset_0_0.5cqw_0_#c9a45c]" />
+      {[18, 33, 48, 63].map((x) => (
+        <Art key={x} name="lattice" w={15.2} shadow="soft" className="v-in bottom-[26cqw]" style={{ left: `${x}cqw` }} />
+      ))}
+
+      {/* sofa on the left, a quarter behind the pillar; urli beside it */}
+      <Art name="sofa" w={40} shadow="deep" className="v-in -left-[2cqw] bottom-[19cqw]" />
+      <Art name="urli" w={12} shadow="deep" className="v-in bottom-[19.5cqw] left-[35cqw]" />
+      {/* the peacock on a pedestal at the railing's end */}
+      <Art name="pedestal" w={9} shadow="deep" className="v-in bottom-[21cqw] right-[14cqw]" />
+      <Art name="peacock" w={14} shadow="deep" className="v-in bottom-[21.5cqw] right-[11.5cqw]" />
+      <Art name="kalash" w={7} shadow="deep" className="v-in bottom-[20cqw] right-[26cqw]" />
+
+      {/* the lotus pond in front, its fountain in the middle */}
+      <Pool />
+      <Art name="lily-pads" w={24} shadow={false} className="v-in bottom-[3cqw] left-[9cqw]" />
+      <Art name="lily-pads" w={24} shadow={false} flip className="v-in bottom-[4cqw] right-[9cqw]" />
+      <Art name="fountain" w={26} shadow="soft" className="v-in bottom-[3.5cqw] left-[37cqw]" />
+      <Art name="lotus" w={6.5} className="v-in bottom-[12cqw] left-[24cqw]" loop="bob" />
+      <Art name="lotus" w={6} className="v-in bottom-[11cqw] right-[22cqw]" loop="bob [animation-delay:-1.5s]" />
+      <Art name="lotus" w={5} className="v-in bottom-[2cqw] left-[66cqw]" loop="bob [animation-delay:-2.5s]" />
+
+      <div className="absolute inset-x-[24cqw] top-[21cqw] text-center">
         <p className="v-line font-caps text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-soft/80">From our kitchen</p>
         <h1 className="v-line gold-text font-script text-[23px] font-bold leading-[1.05]">Dining</h1>
         <Flourish className="v-line mx-auto mt-1 h-2.5 w-24 text-[#e0c27e]" />
