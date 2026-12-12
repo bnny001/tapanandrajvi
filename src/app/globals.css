@@ -216,12 +216,6 @@ body {
     linear-gradient(180deg, #f5e6c4 0%, #e3c995 60%, #b89355 100%);
   box-shadow: 0 1.2cqw 2cqw -0.4cqw rgb(0 0 0 / 0.55);
 }
-/* Gold bullion fringe down a curtain's inner edge (outer edge on the right) */
-.curtain-fringe-v {
-  background:
-    linear-gradient(90deg, transparent calc(100% - 0.6cqw), #e6c983 0),
-    repeating-linear-gradient(180deg, #d9b673 0 0.45cqw, #9c7434 0.45cqw 0.7cqw, transparent 0.7cqw 1.1cqw);
-}
 /* Gold bullion fringe along the hem */
 .curtain-fringe {
   background:

@@ -41,7 +41,7 @@ function drape(seed) {
   return widths.map((_, k) => ({
     d: `M${down(k)} L${up(k + 1)} Z`,
     peak: 0.3 + r() * 0.4,
-    light: ["#8d1820", "#a1232a", "#b22e33", "#97202a"][Math.floor(r() * 4)],
+    light: ["#4b080d", "#560c12", "#631117", "#4f0a10"][Math.floor(r() * 4)],
     gloss: r() > 0.55,
   }));
 }
@@ -55,12 +55,12 @@ function Velvet({ side }) {
       <defs>
         {folds.map((fold, i) => (
           <linearGradient key={i} id={`f-${side}-${i}`} x1="0" x2="1">
-            <stop offset="0" stopColor="#2e0306" />
-            <stop offset={fold.peak - 0.18} stopColor="#5c0a0f" />
+            <stop offset="0" stopColor="#170203" />
+            <stop offset={fold.peak - 0.18} stopColor="#300407" />
             <stop offset={fold.peak} stopColor={fold.light} />
-            {fold.gloss && <stop offset={fold.peak + 0.06} stopColor="#c4474a" />}
-            <stop offset={Math.min(fold.peak + 0.24, 0.95)} stopColor="#5a0a0e" />
-            <stop offset="1" stopColor="#2a0205" />
+            {fold.gloss && <stop offset={fold.peak + 0.06} stopColor="#742126" />}
+            <stop offset={Math.min(fold.peak + 0.24, 0.95)} stopColor="#2c0406" />
+            <stop offset="1" stopColor="#150203" />
           </linearGradient>
         ))}
         <linearGradient id={`fall-${side}`} x1="0" y1="0" x2="0" y2="1">
@@ -71,7 +71,7 @@ function Velvet({ side }) {
         </linearGradient>
         {/* lit from the middle of the stage: the outer folds fall into shadow */}
         <linearGradient id={`lit-${side}`} x1={left ? "1" : "0"} x2={left ? "0" : "1"}>
-          <stop offset="0" stopColor="#ffb0a0" stopOpacity="0.07" />
+          <stop offset="0" stopColor="#ffb0a0" stopOpacity="0.04" />
           <stop offset="1" stopColor="#000" stopOpacity="0.35" />
         </linearGradient>
       </defs>
@@ -105,7 +105,7 @@ function Pillar({ side, w = 21 }) {
   );
 }
 
-// One half of the heavy velvet curtain: gold bullion fringe down the inner edge and along the hem
+// One half of the heavy velvet curtain, gold bullion fringe along the hem
 function Curtain({ side }) {
   const left = side === "left";
   return (
@@ -117,7 +117,6 @@ function Curtain({ side }) {
       }}
     >
       <Velvet side={side} />
-      <div className={`curtain-fringe-v absolute inset-y-0 w-[1.8cqw] ${left ? "right-0" : "left-0 -scale-x-100"}`} />
       <div className="curtain-fringe absolute inset-x-0 bottom-0 h-[3.4cqw]" />
     </div>
   );
