@@ -43,7 +43,7 @@ export const venues = {
 // Each day: art = arch banner cropped from that day's invitation page,
 // tone = that page's colour (olive / turmeric / maroon), toneInk = title colour on it.
 // Each event: t = start (local IST "HH:MM"), onwards = shows "onwards" after the time,
-// tone = optional colour for the event's icon tile.
+// tone = optional colour for the event's icon tile; poster = the banner art for a main ceremony.
 export const days = [
   {
     id: "d1",
@@ -59,7 +59,7 @@ export const days = [
     events: [
       { t: "13:00", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
       { t: "17:00", title: "Hi-Tea", venue: "dining", icon: "tea", meal: "hitea" }, // DUMMY
-      { t: "19:00", onwards: true, title: "Mehendi ki Shaam", note: "Followed by dinner", venue: "newLawn", icon: "flower", tone: "var(--color-olive)", meal: "dinner" },
+      { t: "19:00", onwards: true, title: "Mehendi ki Shaam", note: "Followed by dinner", venue: "newLawn", icon: "flower", poster: "/img/poster-mehendi.webp", tone: "var(--color-olive)", meal: "dinner" },
     ],
   },
   {
@@ -75,10 +75,10 @@ export const days = [
     toneInk: "#5a2508",
     events: [
       { t: "07:30", title: "Breakfast", venue: "dining", icon: "breakfast", meal: "breakfast" }, // DUMMY
-      { t: "09:00", onwards: true, title: "Mandap Muhrat & Haldi", venue: "magicalGarden", icon: "diya", tone: "var(--color-turmeric)" },
+      { t: "09:00", onwards: true, title: "Mandap Muhrat & Haldi", venue: "magicalGarden", icon: "diya", poster: "/img/poster-haldi.webp", tone: "var(--color-turmeric)" },
       { t: "13:00", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
       { t: "17:00", title: "Hi-Tea", venue: "dining", icon: "tea", meal: "hitea" }, // DUMMY
-      { t: "19:00", onwards: true, title: "Garba Utsav", note: "Followed by dinner", venue: "frangipani", icon: "sparkle", tone: "var(--color-teal)", meal: "dinner" },
+      { t: "19:00", onwards: true, title: "Garba Utsav", note: "Followed by dinner", venue: "frangipani", icon: "sparkle", poster: "/img/poster-sangeet.webp", tone: "var(--color-teal)", meal: "dinner" },
     ],
   },
   {

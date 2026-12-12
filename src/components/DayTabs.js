@@ -18,8 +18,8 @@ export default function DayTabs({ dayId, onChange, todayId }) {
   );
 
   return (
-    <nav ref={root} className="sticky top-0 z-30 border-b border-sand/60 bg-[#fbf4e6]/92 px-4 pb-2 pt-2 backdrop-blur-md">
-      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
+    <nav ref={root} className="sticky top-0 z-30 bg-[#fbf4e6]/92 px-4 pb-2.5 pt-3 backdrop-blur-md">
+      <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
         {days.map((d, i) => {
           const active = d.id === dayId;
           return (
@@ -28,29 +28,21 @@ export default function DayTabs({ dayId, onChange, todayId }) {
               data-day={d.id}
               onClick={() => onChange(d.id)}
               aria-pressed={active}
-              style={active ? { background: d.tone, color: d.toneInk } : undefined}
-              className={`relative flex flex-col items-center rounded-t-[18px] rounded-b-xl pb-1.5 pt-1.5 transition-all duration-300 ${
+              className={`relative flex flex-col items-center rounded-full px-1 py-1.5 transition-all duration-300 ${
                 active
-                  ? "shadow-[0_10px_22px_-12px_rgba(62,11,12,0.7)] ring-1 ring-gold/70"
-                  : "bg-paper text-umber ring-1 ring-sand/80"
+                  ? "bg-[linear-gradient(180deg,#f6e2a8,#d9b366_55%,#b98a3e)] text-ink shadow-[0_8px_18px_-8px_rgba(120,80,20,0.8)] ring-1 ring-[#a87a32]"
+                  : "bg-white text-ink ring-1 ring-[#d9bf86]"
               }`}
             >
-              {active && (
-                <span className="pointer-events-none absolute inset-[3px] rounded-t-[15px] rounded-b-[9px] border border-current opacity-30" aria-hidden />
-              )}
-              <span className="text-[7.5px] font-semibold uppercase tracking-[0.16em] opacity-85">
+              {active && <span className="pointer-events-none absolute inset-[2px] rounded-full border border-white/45" aria-hidden />}
+              <span className={`font-caps text-[15px] font-bold leading-none tracking-wide ${active ? "text-ink" : "text-primary"}`}>
                 {d.id === todayId ? "Today" : `Day ${i + 1}`}
               </span>
-              <span className={`font-caps text-[21px] font-semibold leading-none ${active ? "" : "text-ink"}`}>
+              <span className="mt-1 text-[9px] font-medium leading-none tracking-wide text-ink/75">
                 {d.day}
-                <sup className="ml-px text-[9px]">{d.sup}</sup>
+                {d.sup} {d.weekday.slice(0, 3).toUpperCase()} · {d.month.slice(0, 3).toUpperCase()}
               </span>
-              <span className="text-[8px] font-medium uppercase tracking-[0.14em] opacity-90">
-                {d.weekday.slice(0, 3)} · {d.month.slice(0, 3)}
-              </span>
-              {d.id === todayId && !active && (
-                <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-primary" />
-              )}
+              {d.id === todayId && !active && <span className="absolute right-3 top-1.5 h-1.5 w-1.5 rounded-full bg-primary" />}
             </button>
           );
         })}

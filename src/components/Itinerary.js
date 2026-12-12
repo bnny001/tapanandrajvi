@@ -51,34 +51,8 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
   return (
     <section ref={root} className="px-4">
-      <LiveBanner live={live} />
-
-      {/* Day banner: the arch from that day's invitation page */}
-      <div className="d-head relative mt-5 overflow-hidden rounded-[22px] shadow-[0_20px_40px_-24px_rgba(62,11,12,0.8)] ring-1 ring-gold/60">
-        <div className="relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={day.art} alt="" width={1080} height={440} className="block aspect-[1080/300] w-full object-cover object-top" />
-          <div
-            className="absolute inset-x-0 bottom-0 h-1/2"
-            style={{ background: `linear-gradient(to bottom, transparent, ${day.tone})` }}
-            aria-hidden
-          />
-        </div>
-        <div className="relative -mt-[1px] px-4 pb-3.5 pt-1 text-center" style={{ background: day.tone, color: day.toneInk }}>
-          <p className="flex items-center justify-center gap-2 font-caps text-[10px] font-semibold tracking-[0.18em] opacity-90">
-            <span className="h-px w-6 bg-current opacity-60" />
-            Day {String(dayIndex + 1).padStart(2, "0")} · {day.weekday}, {day.day}
-            {day.sup} {day.month.slice(0, 3)}
-            <span className="h-px w-6 bg-current opacity-60" />
-          </p>
-          <h2 className="mt-0.5 font-script text-[25px] font-bold leading-tight drop-shadow-[0_1px_6px_rgba(0,0,0,0.25)]">
-            {day.title}
-          </h2>
-        </div>
-        <span className="pointer-events-none absolute inset-[5px] rounded-[18px] border border-gold-soft/50" aria-hidden />
-      </div>
       {day.theme && (
-        <p className="d-head mx-auto mt-3 flex max-w-[330px] items-start gap-2 rounded-xl bg-ivory px-3 py-1.5 text-left text-[11px] leading-snug text-ink/80 ring-1 ring-sand/70">
+        <p className="d-head mx-auto mt-2 flex max-w-[330px] items-start gap-2 rounded-xl bg-ivory px-3 py-1.5 text-left text-[11px] leading-snug text-ink/80 ring-1 ring-sand/70">
           <Icon name="hanger" className="mt-px h-4 w-4 shrink-0 text-primary" />
           <span>
             <b className="font-semibold text-primary">Dress theme · </b>
@@ -88,9 +62,9 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
       )}
 
       {/* Timeline */}
-      <ol className="t-list relative mt-5 pl-6">
-        <span className="absolute bottom-8 left-[7px] top-8 w-[1.5px] rounded bg-sand/70" aria-hidden />
-        <span className="t-progress absolute bottom-8 left-[7px] top-8 w-[1.5px] origin-top rounded bg-gradient-to-b from-gold via-primary to-gold" aria-hidden />
+      <ol className="t-list relative mt-4 pl-7">
+        <span className="absolute bottom-8 left-[9px] top-8 w-[1.5px] rounded bg-sand/60" aria-hidden />
+        <span className="t-progress absolute bottom-8 left-[9px] top-8 w-[1.5px] origin-top rounded bg-gradient-to-b from-[#e8c97c] via-gold to-[#a87a32]" aria-hidden />
 
         {day.events.map((ev, i) => {
           const key = `${day.id}-${i}`;
@@ -105,14 +79,14 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
           return (
             <li key={key} className="t-item relative pb-3">
-              {/* rail dot */}
-              <span
-                className={`t-dot absolute -left-6 top-6 z-10 grid h-[15px] w-[15px] place-items-center rounded-full ${
-                  isLive ? "live-ring bg-primary" : isPast ? "bg-sand" : "bg-paper ring-[1.5px] ring-accent"
-                }`}
-                aria-hidden
-              >
-                {isLive && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+              {/* gold knot on the rail */}
+              <span className="t-dot absolute -left-7 top-[26px] z-10 grid h-[20px] w-[20px] place-items-center" aria-hidden>
+                <span
+                  className={`absolute h-[13px] w-[13px] rotate-45 rounded-[3px] ring-1 ${
+                    isLive ? "live-ring bg-primary ring-primary" : isPast ? "bg-sand ring-sand" : "bg-[linear-gradient(135deg,#fbe9b8,#c9a45c)] ring-[#a87a32]"
+                  }`}
+                />
+                <span className={`relative h-[5px] w-[5px] rounded-full ${isLive ? "bg-gold-soft" : "bg-white/90"}`} />
               </span>
 
               <div
@@ -121,27 +95,31 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                 aria-expanded={isOpen}
                 onClick={toggle}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())}
-                className={`t-card frame cursor-pointer rounded-[20px] bg-paper p-3 transition-shadow duration-300 active:scale-[0.985] ${
+                className={`t-card cursor-pointer rounded-[18px] bg-white p-3 transition-shadow duration-300 active:scale-[0.985] ${
                   isLive
                     ? "shadow-[0_18px_40px_-20px_rgba(122,16,20,0.6)] ring-[1.5px] ring-primary/60"
                     : isOpen
                       ? "shadow-[0_16px_36px_-22px_rgba(62,11,12,0.5)] ring-1 ring-sand"
-                      : "shadow-[0_10px_26px_-22px_rgba(62,11,12,0.55)] ring-1 ring-cream/90"
+                      : "shadow-[0_10px_24px_-16px_rgba(62,11,12,0.45)] ring-1 ring-[#ecdcb5]"
                 } ${isPast ? "opacity-60" : ""}`}
               >
                 <div className="flex items-start gap-3">
+                  {/* gold coin */}
                   <span
-                    style={!isLive && ev.tone ? { background: ev.tone } : undefined}
-                    className={`grid h-10 w-10 shrink-0 place-items-center rounded-t-[14px] rounded-b-lg ${
-                      isLive ? "bg-primary text-gold-soft" : ev.tone ? "text-gold-soft" : "bg-cream text-primary"
+                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_4px_8px_-4px_rgba(90,55,10,0.7)] ${
+                      isLive
+                        ? "bg-[radial-gradient(circle_at_35%_30%,#a3262b,#7a1014_60%,#4e080a)] text-gold-soft ring-[#c9a45c]"
+                        : "bg-[radial-gradient(circle_at_35%_30%,#fdf0c8,#e2bf72_50%,#b4873a)] text-[#5c3a0e] ring-[#a87a32]"
                     }`}
                   >
-                    <Icon name={ev.icon} className="h-5 w-5" />
+                    <span className="grid h-[34px] w-[34px] place-items-center rounded-full border border-[#8a6224]/35">
+                      <Icon name={ev.icon} className="h-[18px] w-[18px]" />
+                    </span>
                   </span>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-caps text-[11px] font-semibold tabular-nums tracking-wide text-primary">
+                      <span className="font-caps text-[11px] font-semibold tabular-nums tracking-wide text-[#9a7030]">
                         {time.hm} {time.ap}
                         {ev.onwards && <span className="font-medium text-umber"> onwards</span>}
                       </span>
@@ -155,7 +133,7 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-serif text-[18px] font-bold leading-[1.15] text-ink">{ev.title}</h3>
+                    <h3 className="font-serif text-[18px] font-bold leading-[1.15] text-primary">{ev.title}</h3>
                     {ev.note && <p className="font-serif text-[13.5px] italic leading-snug text-accent">{ev.note}</p>}
                     <p className="mt-1 flex items-center gap-1 text-[10.5px] text-ink/70">
                       <Icon name="pin" className="h-3 w-3 text-accent" />
