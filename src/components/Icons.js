@@ -1,182 +1,72 @@
-// Hand-drawn style line icons (consistent on every phone, unlike emoji).
-// Usage: <Icon name="diya" className="h-5 w-5" />
+// Icons come from Lucide (lucide-react). Components keep using names:
+// <Icon name="pin" className="h-5 w-5" />, so the data file stays readable.
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Clapperboard,
+  Clock,
+  Coffee,
+  ConciergeBell,
+  Crown,
+  DoorOpen,
+  Drama,
+  Droplet,
+  EggFried,
+  Flag,
+  Flame,
+  FlameKindling,
+  Flower,
+  Flower2,
+  Gift,
+  Heart,
+  HeartHandshake,
+  House,
+  Luggage,
+  MapPin,
+  Phone,
+  Shirt,
+  Sparkles,
+  TreePalm,
+  Trees,
+  Utensils,
+  UtensilsCrossed,
+} from "lucide-react";
 
-const P = {
-  diya: (
-    <>
-      <path d="M4 13c0 3.3 3.6 5 8 5s8-1.7 8-5H4z" />
-      <path d="M12 3c1.6 2 2 3.4 2 4.6a2 2 0 0 1-4 0C10 6.4 10.4 5 12 3z" />
-      <path d="M20 13l2-1.5M9 21h6" />
-    </>
-  ),
-  breakfast: (
-    <>
-      <path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" />
-      <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H15.6M3 21h15" />
-      <path d="M8 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3" />
-    </>
-  ),
-  tea: (
-    <>
-      <path d="M5 10h11v3.5A5.5 5.5 0 0 1 10.5 19 5.5 5.5 0 0 1 5 13.5V10z" />
-      <path d="M16 11.5h1.2a2.3 2.3 0 0 1 0 4.6H15M3.5 21h14M9 4.5l1 2.5M12.5 4.5l1 2.5" />
-    </>
-  ),
-  lunch: (
-    <>
-      <circle cx="12" cy="13" r="6" />
-      <circle cx="12" cy="13" r="3" />
-      <path d="M3 4v5a1.5 1.5 0 0 0 3 0V4M4.5 9v11M21 4c-2 1-2.5 4-2.5 6h2.5v10" />
-    </>
-  ),
-  dinner: (
-    <>
-      <path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6.5M10.5 6.5h3M2.5 20h19" />
-    </>
-  ),
-  mask: (
-    <>
-      <path d="M2.5 8.5c3-1 6-1 9.5 1 3.5-2 6.5-2 9.5-1-.2 5-2.5 8-5.5 8-1.8 0-3-1.2-4-2.7-1 1.5-2.2 2.7-4 2.7-3 0-5.3-3-5.5-8z" />
-      <path d="M6 11.5c.8-.6 1.9-.6 2.7 0M15.3 11.5c.8-.6 1.9-.6 2.7 0M17 7c1-2.5 2.5-3.5 4-4" />
-    </>
-  ),
-  film: (
-    <>
-      <rect x="3" y="8" width="14" height="11" rx="2" />
-      <path d="M17 12l4-2.5v8L17 15M3 8l3-4.5M8.5 8l3-4.5M14 8l3-4.5" />
-    </>
-  ),
-  palm: (
-    <>
-      <path d="M12 21c0-5 .5-8 1.5-11" />
-      <path d="M13.5 10C12 6 8.5 4.5 5 5.5c2.5.3 5 1.8 8.5 4.5zM13.5 10c1-4 4.5-5.5 7.5-4.5-2.3.3-4.8 1.7-7.5 4.5zM13.5 10c-3.5-.5-6.5 1-8 4 2.5-1.5 5-2.3 8-4zM13.5 10c3 0 5.5 2 6.5 5-2-1.8-4.2-3.3-6.5-5z" />
-      <path d="M8 21h9" />
-    </>
-  ),
-  gift: (
-    <>
-      <rect x="4" y="9" width="16" height="11" rx="1.5" />
-      <path d="M3 9h18M12 9v11M12 9c-1-3-5-4.5-5.5-2S10 9 12 9zM12 9c1-3 5-4.5 5.5-2S14 9 12 9z" />
-    </>
-  ),
-  tilak: (
-    <>
-      <path d="M12 3c2.5 4 4.5 7 4.5 10a4.5 4.5 0 0 1-9 0C7.5 10 9.5 7 12 3z" />
-      <path d="M12 11v4" />
-    </>
-  ),
-  sparkle: (
-    <>
-      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
-      <path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2zM5 16l.5 1.4 1.4.5-1.4.5L5 19.8l-.5-1.4-1.4-.5 1.4-.5L5 16z" />
-    </>
-  ),
-  flower: (
-    <>
-      <circle cx="12" cy="11" r="2.2" />
-      <path d="M12 8.8C10.5 6 11 3.5 12 3c1 .5 1.5 3 0 5.8zM14.1 10.3c1.6-2.8 4-3.5 4.8-2.9.1 1.2-1.7 3-4.8 2.9zM13.3 13c3.1.4 4.6 2.5 4.3 3.5-1.1.6-3.4-.3-4.3-3.5zM10.7 13c-.9 3.2-3.2 4.1-4.3 3.5-.3-1 1.2-3.1 4.3-3.5zM9.9 10.3C6.8 10.4 5 8.6 5.1 7.4c.8-.6 3.2.1 4.8 2.9z" />
-      <path d="M12 13.5V21M12 18c-1.5-1.5-3-1.8-4.5-1.5" />
-    </>
-  ),
-  lotus: (
-    <>
-      <path d="M12 5c2 2.5 2.5 5.5 0 10-2.5-4.5-2-7.5 0-10z" />
-      <path d="M12 15c-3 0-6.5-1.5-8-5 3 0 6 1.2 8 5zM12 15c3 0 6.5-1.5 8-5-3 0-6 1.2-8 5z" />
-      <path d="M4 18c2.5 1.3 5.2 2 8 2s5.5-.7 8-2" />
-    </>
-  ),
-  crown: (
-    <>
-      <path d="M4 17l-1-9 5 4 4-6 4 6 5-4-1 9H4z" />
-      <path d="M4 20h16" />
-    </>
-  ),
-  procession: (
-    <>
-      <path d="M5 21V4M5 4.5c3-1.5 5.5 1.5 9 0v7c-3.5 1.5-6-1.5-9 0" />
-      <path d="M16 15.5c1.2-.8 2.8-.8 4 0M17 18.5c.7-.4 1.3-.4 2 0" />
-    </>
-  ),
-  door: (
-    <>
-      <path d="M5 21V10a7 7 0 0 1 14 0v11" />
-      <path d="M3 21h18M12 3v18M9.5 13v1.5M14.5 13v1.5" />
-    </>
-  ),
-  garland: (
-    <>
-      <path d="M5 4c0 9 3 14 7 14s7-5 7-14" />
-      {[[5.3, 7], [6.2, 10.5], [8, 14], [12, 16.6], [16, 14], [17.8, 10.5], [18.7, 7]].map(([x, y]) => (
-        <circle key={`${x}`} cx={x} cy={y} r="1.3" />
-      ))}
-      <path d="M12 18v3" />
-    </>
-  ),
-  cheers: (
-    <>
-      <path d="M5 3h5l-.5 5a2 2 0 0 1-4 0L5 3zM7.5 10v7M5.5 17h4M14 3h5l.5 5a2 2 0 0 1-4 0L14 3zM16.5 10v7M14.5 17h4" />
-      <path d="M11 4.5l1-1.5M12.5 6l1.5-.5" />
-    </>
-  ),
-  fire: (
-    <>
-      <path d="M12 3c3 3.5 6 6.5 6 10.5a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3.5.8-6 2-9z" />
-      <path d="M12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.5 1.3-2.5 2.5-4 1.2 1.5 2.5 2.5 2.5 4A2.5 2.5 0 0 1 12 21z" />
-    </>
-  ),
-  luggage: (
-    <>
-      <rect x="6" y="7" width="12" height="12" rx="2" />
-      <path d="M9.5 7V4.5h5V7M10 7v12M14 7v12M8.5 19v2M15.5 19v2" />
-    </>
-  ),
+const ICONS = {
+  // events
+  diya: Flame,
+  breakfast: EggFried,
+  tea: Coffee,
+  lunch: Utensils,
+  dinner: ConciergeBell,
+  mask: Drama,
+  film: Clapperboard,
+  palm: TreePalm,
+  trees: Trees,
+  gift: Gift,
+  tilak: Droplet,
+  sparkle: Sparkles,
+  flower: Flower2,
+  lotus: Flower,
+  crown: Crown,
+  procession: Flag,
+  door: DoorOpen,
+  garland: HeartHandshake,
+  fire: FlameKindling,
+  luggage: Luggage,
   // UI
-  heart: <path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2-1.5 4.7-9 9.3-9 9.3z" />,
-  pin: (
-    <>
-      <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
-      <circle cx="12" cy="9" r="2.6" />
-    </>
-  ),
-  menu: (
-    <>
-      <rect x="4.5" y="3" width="15" height="18" rx="2.5" />
-      <path d="M8.5 8h7M8.5 12h7M8.5 16h4" />
-    </>
-  ),
-  phone: (
-    <path d="M21 16.4v2.7a1.8 1.8 0 0 1-2 1.8A17.8 17.8 0 0 1 3.1 5a1.8 1.8 0 0 1 1.8-2h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.4 10a14.4 14.4 0 0 0 5.6 5.6l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.5 1.7z" />
-  ),
-  hanger: (
-    <>
-      <path d="M12 8.5V8a2 2 0 1 1 2-2" />
-      <path d="M12 8.5L3 15.5a1 1 0 0 0 .6 1.8h16.8a1 1 0 0 0 .6-1.8L12 8.5z" />
-    </>
-  ),
-  clock: (
-    <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </>
-  ),
-  chevron: <path d="M6 9l6 6 6-6" />,
-  arrow: <path d="M7 17L17 7M9 7h8v8" />,
+  home: House,
+  heart: Heart,
+  pin: MapPin,
+  menu: UtensilsCrossed,
+  phone: Phone,
+  hanger: Shirt,
+  clock: Clock,
+  chevron: ChevronDown,
+  arrow: ArrowUpRight,
 };
 
-export default function Icon({ name, className = "h-5 w-5", strokeWidth = 1.5, filled = false }) {
-  const content = P[name] ?? P.sparkle;
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill={filled ? "currentColor" : "none"}
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      {content}
-    </svg>
-  );
+export default function Icon({ name, className = "h-5 w-5", strokeWidth = 1.5, filled = false, style }) {
+  const Glyph = ICONS[name] ?? Sparkles;
+  return <Glyph className={className} style={style} strokeWidth={strokeWidth} fill={filled ? "currentColor" : "none"} aria-hidden />;
 }

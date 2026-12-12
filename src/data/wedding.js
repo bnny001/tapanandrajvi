@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 //  ALL SITE CONTENT LIVES HERE.
-//  Everything below is SAMPLE data (taken from sample.jpg).
-//  Replace dates, numbers, links and menus when the client sends finals.
+//  Events, dates & venues come from the invitation (public/TapanRajvi.pdf).
+//  Anything marked DUMMY (meals, menus, contacts, map pins, hashtag) is a
+//  placeholder until the client sends finals.
 //  Times are India Standard Time (+05:30).
 // ─────────────────────────────────────────────────────────────
 
@@ -9,238 +10,190 @@
 export const siteUrl = "https://tapanandrajvi.vercel.app";
 
 export const couple = {
-  bride: "Komal",
-  groom: "Yash",
-  hashtag: "#YashKom",
-  monogram: "/img/monogram.webp",
-  location: "Ramoji Film City, Hyderabad",
-  dateLine: "23 · 24 · 25 November 2026",
+  bride: "Rajvi",
+  groom: "Tapan",
+  initials: "TR",
+  hashtag: "#TapanWedsRajvi", // DUMMY: confirm with the client
+  families: "Bhatu & Chavda Family",
+  motif: "/img/motif.webp", // gold paisley on maroon, from the invitation
+  location: "ITC Mementos, Udaipur",
+  dateLine: "26 · 27 · 28 January 2027",
   welcome: "We wish you a pleasant & memorable stay",
 };
 
-// Sample numbers — replace with real ones.
+// DUMMY numbers: replace with real ones.
 export const contacts = [
-  { label: "Wedding Planner", sub: "RSVP & any help", phone: "+91 98765 43210" },
-  { label: "Hospitality Desk", sub: "Rooms, travel, cabs", phone: "+91 98765 43211" },
-  { label: "Help Desk", sub: "Dial from your room phone", phone: "9", short: true },
-  { label: "Reception · Sitara Hotel", sub: "Ext. 32 / 34", phone: "32", short: true },
-  { label: "Reception · Tara Hotel", sub: "Ext. 21 / 22", phone: "21", short: true },
+  { label: "Wedding Planner", sub: "RSVP & any help", phone: "+91 98765 43210", icon: "heart" },
+  { label: "Hospitality Desk", sub: "Rooms, travel, cabs", phone: "+91 98765 43211", icon: "luggage" },
+  { label: "Help Desk", sub: "Dial from your room phone", phone: "9", short: true, icon: "phone" },
+  { label: "Reception · ITC Mementos", sub: "Dial from your room phone", phone: "0", short: true, icon: "home" },
 ];
 
-// Sample Google Maps links (search links work everywhere; swap for exact pins later).
-const maps = (q) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + ", Ramoji Film City, Hyderabad")}`;
+// DUMMY map links: every venue points at the hotel until exact pins arrive.
+export const HOTEL_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("ITC Mementos, Udaipur")}`;
 
 export const venues = {
-  samarkhand: { name: "Samarkhand Banquet", area: "Sitara Hotel", map: maps("Sitara Luxury Hotel") },
-  terrace: { name: "Terrace Hallway", area: "Sitara Hotel", map: maps("Sitara Luxury Hotel") },
-  pool: { name: "Pool Side", area: "Sitara Hotel", map: maps("Sitara Luxury Hotel") },
-  banyan: { name: "Banyan Tree Garden", area: "Ramoji Film City", map: maps("Banyan Tree") },
-  sitaraLobby: { name: "Sitara Lobby", area: "Sitara Hotel", map: maps("Sitara Luxury Hotel") },
-  princess: { name: "Princess Street", area: "Ramoji Film City", map: maps("Princess Street") },
-  convention: { name: "Convention Centre", area: "Halls 1 & 2", map: maps("Ramoji Convention Centre") },
-  limelight: { name: "Lime Light Garden", area: "Ramoji Film City", map: maps("Lime Light Garden") },
-  tajmahal: { name: "Taj Mahal Banquet", area: "Ramoji Film City", map: maps("Taj Mahal Banquet") },
-  mughal: { name: "Mughal Garden", area: "Ramoji Film City", map: maps("Mughal Garden") },
-  lobby: { name: "Hotel Lobby", area: "Sitara & Tara Hotels", map: maps("Tara Comfort Hotel") },
+  newLawn: { name: "New Lawn", area: "Phase 2 · ITC Mementos", icon: "palm", map: HOTEL_MAP },
+  magicalGarden: { name: "Magical Garden", area: "ITC Mementos", icon: "flower", map: HOTEL_MAP },
+  frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", icon: "lotus", map: HOTEL_MAP },
+  magicalForest: { name: "Magical Forest", area: "ITC Mementos", icon: "trees", map: HOTEL_MAP },
+  dining: { name: "All-Day Dining", area: "ITC Mementos", icon: "menu", map: HOTEL_MAP }, // DUMMY venue for meals
 };
 
-// Each event: t = start (local IST "HH:MM"), onwards = shows "ONWARDS" under time.
+// Each day: art = arch banner cropped from that day's invitation page,
+// tone = that page's colour (olive / turmeric / maroon), toneInk = title colour on it.
+// Each event: t = start (local IST "HH:MM"), onwards = shows "onwards" after the time,
+// tone = optional colour for the event's icon tile; poster = the banner art for a main ceremony.
 export const days = [
   {
     id: "d1",
-    date: "2026-11-23",
-    day: "23",
-    sup: "rd",
-    month: "Nov 2026",
-    weekday: "Monday",
-    title: "Welcome & Blessings",
-    theme: "Pastels & florals by day · carnival glam by night",
+    date: "2027-01-26",
+    day: "26",
+    sup: "th",
+    month: "Jan 2027",
+    weekday: "Tuesday",
+    title: "Mehendi ki Shaam",
+    art: "/img/day-mehendi.webp",
+    tone: "var(--color-olive)",
+    toneInk: "var(--color-gold-soft)",
     events: [
-      { t: "07:00", onwards: true, title: "Vinayak Puja & Ghrit Paan", note: "Kasat Family", venue: "samarkhand", icon: "diya", dress: "Traditional pastels" },
-      { t: "07:00", onwards: true, title: "Vinayak Puja & Ghrit Paan", note: "Chandak Family", venue: "terrace", icon: "diya", dress: "Traditional pastels" },
-      { t: "07:30", title: "Breakfast", venue: "pool", icon: "breakfast", meal: "breakfast" },
-      { t: "11:15", title: "Dakshin Swagatam", note: "A South-Indian welcome", venue: "banyan", icon: "palm", dress: "Kanjeevaram & veshti vibes" },
-      { t: "15:30", title: "Ramoji Tour", note: "Buses leave on time", venue: "sitaraLobby", icon: "film", dress: "Comfortable casuals" },
-      { t: "17:15", onwards: true, title: "Hi-Tea", venue: "pool", icon: "tea", meal: "hitea" },
-      { t: "19:15", title: "Carnival de Rio", note: "Dinner & dance under the lights", venue: "princess", icon: "mask", dress: "Carnival glam — sequins & masks", meal: "dinner" },
+      { t: "13:00", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
+      { t: "17:00", title: "Hi-Tea", venue: "dining", icon: "tea", meal: "hitea" }, // DUMMY
+      { t: "19:00", onwards: true, title: "Mehendi ki Shaam", note: "Followed by dinner", venue: "newLawn", icon: "flower", poster: "/img/poster-mehendi.webp", tone: "var(--color-olive)", meal: "dinner" },
     ],
   },
   {
     id: "d2",
-    date: "2026-11-24",
-    day: "24",
+    date: "2027-01-27",
+    day: "27",
     sup: "th",
-    month: "Nov 2026",
-    weekday: "Tuesday",
-    title: "Mamera & Sangeet",
-    theme: "Rajasthani colours by day · starry glamour by night",
+    month: "Jan 2027",
+    weekday: "Wednesday",
+    title: "Haldi & Garba Utsav",
+    art: "/img/day-haldi.webp",
+    tone: "var(--color-turmeric)",
+    toneInk: "#5a2508",
     events: [
-      { t: "07:15", onwards: true, title: "Coffee Rave Party", note: "Followed by breakfast", venue: "pool", icon: "breakfast", dress: "Bright casuals", meal: "breakfast" },
-      { t: "10:30", onwards: true, title: "Mamera Ri Mithas", note: "Groom side", venue: "convention", icon: "gift", dress: "Rajasthani traditional — bandhej & leheriya" },
-      { t: "10:30", onwards: true, title: "Mamera Ri Mithas", note: "Bride side · Sitara Pool Side", venue: "pool", icon: "gift", dress: "Rajasthani traditional — bandhej & leheriya" },
-      { t: "12:30", title: "Lunch", note: "Convention Centre & Pool Side", venue: "convention", icon: "lunch", meal: "lunch" },
-      { t: "17:00", title: "Hi-Tea", venue: "pool", icon: "tea", meal: "hitea" },
-      { t: "18:15", title: "Tilak", venue: "limelight", icon: "tilak", dress: "Indian festive" },
-      { t: "19:15", onwards: true, title: "Starry Night Sangeet", note: "Performances, dinner & dance", venue: "limelight", icon: "sparkle", dress: "Indo-western sparkle — black, silver & gold", meal: "dinner" },
+      { t: "07:30", title: "Breakfast", venue: "dining", icon: "breakfast", meal: "breakfast" }, // DUMMY
+      { t: "09:00", onwards: true, title: "Mandap Muhrat & Haldi", venue: "magicalGarden", icon: "diya", poster: "/img/poster-haldi.webp", tone: "var(--color-turmeric)" },
+      { t: "13:00", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
+      { t: "17:00", title: "Hi-Tea", venue: "dining", icon: "tea", meal: "hitea" }, // DUMMY
+      { t: "19:00", onwards: true, title: "Garba Utsav", note: "Followed by dinner", venue: "frangipani", icon: "sparkle", poster: "/img/poster-sangeet.webp", tone: "var(--color-teal)", meal: "dinner" },
     ],
   },
   {
     id: "d3",
-    date: "2026-11-25",
-    day: "25",
+    date: "2027-01-28",
+    day: "28",
     sup: "th",
-    month: "Nov 2026",
-    weekday: "Wednesday",
-    title: "The Wedding Day",
-    theme: "Florals by morning · royal regalia by evening",
-    events: [
-      { t: "07:30", title: "Breakfast", venue: "pool", icon: "breakfast", meal: "breakfast" },
-      { t: "08:15", title: "Barna & Bari", venue: "tajmahal", icon: "lotus", dress: "Traditional Indian" },
-      { t: "10:15", onwards: true, title: "Kesariya Vrindavan", note: "Phoolon ki Holi", venue: "convention", icon: "flower", dress: "Whites & yellows" },
-      { t: "12:30", onwards: true, title: "Sahaji ki Manwaar & Lunch", note: "Convention Centre – 2", venue: "convention", icon: "lunch", meal: "lunch" },
-      { t: "16:00", title: "Safabandhi with Hi-Tea", venue: "pool", icon: "crown", dress: "Men: kurta & safa (provided)", meal: "hitea" },
-      { t: "17:15", title: "The Royal Procession", note: "Baraat", venue: "sitaraLobby", icon: "procession", dress: "Royal Indian — sherwanis & lehengas" },
-      { t: "18:30", title: "Baraat Swagat & Toran", venue: "mughal", icon: "door" },
-      { t: "19:15", title: "Grand Varmala", venue: "mughal", icon: "garland" },
-      { t: "20:00", title: "The Grand Affair", note: "Reception & dinner", venue: "mughal", icon: "cheers", dress: "Black-tie Indian", meal: "dinner" },
-      { t: "22:30", title: "Mangal Phera", venue: "mughal", icon: "fire" },
-    ],
-  },
-  {
-    id: "d4",
-    date: "2026-11-26",
-    day: "26",
-    sup: "th",
-    month: "Nov 2026",
+    month: "Jan 2027",
     weekday: "Thursday",
-    title: "Farewell",
-    theme: "Comfortable travel wear",
+    title: "Shubh Vivah",
+    art: "/img/day-vivah.webp",
+    tone: "var(--color-primary)",
+    toneInk: "var(--color-gold-soft)",
     events: [
-      { t: "07:30", onwards: true, title: "Breakfast", venue: "pool", icon: "breakfast", meal: "breakfast" },
-      { t: "08:00", title: "Bidaai", venue: "samarkhand", icon: "heart", dress: "Light traditional" },
-      { t: "10:00", title: "Check Out", note: "Please hand over room keys", venue: "lobby", icon: "luggage" },
+      { t: "07:30", title: "Breakfast", venue: "dining", icon: "breakfast", meal: "breakfast" }, // DUMMY
+      { t: "12:30", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
+      { t: "15:00", title: "Baraat Procession", note: "Shubh Vivah", venue: "magicalForest", icon: "procession", tone: "var(--color-primary)" },
+      { t: "16:30", title: "Varmala", note: "Shubh Vivah", venue: "magicalForest", icon: "garland", tone: "var(--color-primary)" },
+      { t: "17:30", title: "Baraat Swagat", note: "Shubh Vivah", venue: "magicalForest", icon: "door", tone: "var(--color-primary)" },
+      { t: "18:30", title: "Hast Milap", note: "Shubh Vivah", venue: "magicalForest", icon: "fire", tone: "var(--color-primary)" },
+      { t: "20:00", title: "Dinner", venue: "magicalForest", icon: "dinner", meal: "dinner" }, // DUMMY
     ],
   },
 ];
 
-// Sample menus — "buy your own" style placeholders.
+// DUMMY menus: placeholders until the client sends the real ones.
 // tags: "jain" = Jain option available, "live" = live counter
 export const menus = {
   d1: [
     {
-      meal: "Breakfast", time: "07:30 – 10:30", venue: "pool",
+      meal: "Lunch", time: "13:00 – 15:00", venue: "dining",
       sections: [
-        { name: "Indian", items: ["Poha with sev & pomegranate", "Aloo paratha with white butter", "Idli, medu vada & chutneys", "Masala dosa (live)"] },
-        { name: "Continental", items: ["Pancakes with maple syrup", "Croissants & Danish pastries", "Cut fruits & yogurt parfait"] },
-        { name: "Beverages", items: ["Masala chai", "Filter coffee", "Fresh juices"] },
-      ],
-      tags: ["jain", "live"],
-    },
-    {
-      meal: "Lunch", time: "12:30 – 15:00", venue: "banyan",
-      sections: [
-        { name: "South Indian Sadhya", items: ["Bisi bele bath", "Avial & thoran", "Sambar, rasam & curd rice", "Banana chips & papad"] },
-        { name: "Dessert", items: ["Payasam", "Mysore pak"] },
+        { name: "Gujarati Thali", items: ["Undhiyu", "Sev tameta nu shaak", "Dal, bhaat & rotli", "Khaman & khandvi"] },
+        { name: "Dessert", items: ["Shrikhand", "Mohanthal"] },
       ],
       tags: ["jain"],
     },
     {
-      meal: "Hi-Tea", time: "17:15 onwards", venue: "pool",
+      meal: "Hi-Tea", time: "17:00 onwards", venue: "dining",
       sections: [
         { name: "Chaat Corner", items: ["Pani puri", "Dahi bhalla", "Raj kachori"] },
-        { name: "Bites", items: ["Paneer tikka sliders", "Mini samosas", "Tea cakes & cookies"] },
+        { name: "Bites", items: ["Mini samosas", "Dhokla", "Masala chai & cookies"] },
       ],
       tags: ["live"],
     },
     {
-      meal: "Dinner · Carnival de Rio", time: "19:15 onwards", venue: "princess",
+      meal: "Dinner · Mehendi ki Shaam", time: "19:00 onwards", venue: "newLawn",
       sections: [
-        { name: "Brazilian Street", items: ["Pão de queijo", "Grilled corn with lime butter", "Veg feijoada with rice"] },
-        { name: "Mexican Cart", items: ["Tacos & nachos (live)", "Quesadillas", "Burrito bowls"] },
-        { name: "Indian", items: ["Dal makhani", "Paneer lababdar", "Assorted breads", "Jeera rice"] },
-        { name: "Dessert", items: ["Churros with chocolate", "Kulfi falooda", "Mini cheesecakes"] },
+        { name: "Rajasthani", items: ["Dal baati churma", "Gatte ki sabzi", "Ker sangri", "Bajre ki roti"] },
+        { name: "Chaat & Live", items: ["Pav bhaji (live)", "Aloo tikki chaat", "Dabeli"] },
+        { name: "Dessert", items: ["Ghevar", "Kulfi falooda", "Paan station"] },
       ],
       tags: ["jain", "live"],
     },
   ],
   d2: [
     {
-      meal: "Breakfast · Coffee Rave", time: "07:15 – 10:30", venue: "pool",
+      meal: "Breakfast", time: "07:30 – 10:30", venue: "dining",
       sections: [
-        { name: "Coffee Bar", items: ["Espresso, cappuccino & cold brew", "Hazelnut & caramel lattes"] },
-        { name: "Breakfast", items: ["Kachori with aloo sabzi", "Upma & sheera", "Eggless waffles", "Avocado toast"] },
+        { name: "Indian", items: ["Poha with sev & pomegranate", "Methi thepla & chunda", "Aloo paratha with white butter"] },
+        { name: "Continental", items: ["Pancakes & waffles", "Croissants", "Cut fruits & yogurt"] },
+        { name: "Beverages", items: ["Masala chai", "Filter coffee", "Fresh juices"] },
       ],
       tags: ["jain", "live"],
     },
     {
-      meal: "Lunch · Rajasthani Thaal", time: "12:30 – 15:00", venue: "convention",
+      meal: "Lunch", time: "13:00 – 15:00", venue: "dining",
       sections: [
-        { name: "Thaal", items: ["Dal baati churma", "Gatte ki sabzi", "Ker sangri", "Bajre ki roti with gud & ghee", "Kadhi & rice"] },
-        { name: "Dessert", items: ["Ghevar", "Moong dal halwa"] },
+        { name: "Kathiyawadi", items: ["Sev tameta", "Ringan no olo", "Bajra rotla with gud & ghee", "Kadhi khichdi"] },
+        { name: "Dessert", items: ["Basundi", "Malpua"] },
       ],
       tags: ["jain"],
     },
     {
-      meal: "Hi-Tea", time: "17:00 onwards", venue: "pool",
+      meal: "Hi-Tea", time: "17:00 onwards", venue: "dining",
       sections: [
-        { name: "Snacks", items: ["Mirchi vada", "Pyaaz kachori", "Dhokla & khandvi", "Masala chai"] },
+        { name: "Snacks", items: ["Mirchi vada", "Pyaaz kachori", "Fafda jalebi", "Masala chai"] },
       ],
       tags: [],
     },
     {
-      meal: "Dinner · Starry Night", time: "19:15 onwards", venue: "limelight",
+      meal: "Dinner · Garba Utsav", time: "19:00 onwards", venue: "frangipani",
       sections: [
-        { name: "Pan-Asian", items: ["Dim sums (live)", "Hakka noodles", "Thai green curry with rice"] },
-        { name: "Italian", items: ["Wood-fired pizzas (live)", "Pasta arrabbiata & alfredo"] },
-        { name: "Indian", items: ["Paneer makhani", "Dal tadka", "Biryani", "Naan & kulcha"] },
-        { name: "Dessert", items: ["Chocolate fountain", "Rasmalai", "Gelato station"] },
+        { name: "Street Food", items: ["Dabeli & vada pav", "Pani puri (live)", "Chole kulche"] },
+        { name: "Indian", items: ["Paneer makhani", "Dal tadka", "Veg biryani", "Naan & kulcha"] },
+        { name: "Dessert", items: ["Jalebi with rabdi (live)", "Gelato station"] },
       ],
       tags: ["jain", "live"],
     },
   ],
   d3: [
     {
-      meal: "Breakfast", time: "07:30 – 10:00", venue: "pool",
+      meal: "Breakfast", time: "07:30 – 10:00", venue: "dining",
       sections: [
-        { name: "Indian", items: ["Methi thepla & chunda", "Mini idli in podi", "Puri bhaji"] },
+        { name: "Indian", items: ["Puri bhaji", "Idli & chutneys", "Upma & sheera"] },
         { name: "Continental", items: ["French toast", "Granola bar", "Fresh fruit platter"] },
       ],
       tags: ["jain"],
     },
     {
-      meal: "Lunch · Sahaji ki Manwaar", time: "12:30 – 15:00", venue: "convention",
+      meal: "Lunch", time: "12:30 – 14:30", venue: "dining",
       sections: [
-        { name: "Marwari Feast", items: ["Panchmel dal", "Papad mangodi ki sabzi", "Missi roti", "Bajra khichdi"] },
-        { name: "Dessert", items: ["Malpua with rabdi", "Mohanthal"] },
+        { name: "Marwari Feast", items: ["Panchmel dal", "Papad mangodi ki sabzi", "Missi roti", "Jeera rice"] },
+        { name: "Dessert", items: ["Moong dal halwa", "Rasgulla"] },
       ],
       tags: ["jain"],
     },
     {
-      meal: "Hi-Tea · Safabandhi", time: "16:00 onwards", venue: "pool",
-      sections: [
-        { name: "Snacks", items: ["Samosa chaat", "Veg cutlets", "Kesar chai & cold coffee"] },
-      ],
-      tags: [],
-    },
-    {
-      meal: "Dinner · The Grand Affair", time: "20:00 onwards", venue: "mughal",
+      meal: "Dinner · Shubh Vivah", time: "20:00 onwards", venue: "magicalForest",
       sections: [
         { name: "Royal Indian", items: ["Shahi paneer", "Dal Bukhara", "Subz dum biryani", "Assorted tandoori breads"] },
         { name: "Global", items: ["Mezze platter", "Risotto (live)", "Asian stir-fry"] },
-        { name: "Dessert", items: ["Jalebi with rabdi (live)", "Wedding cake", "Paan station"] },
+        { name: "Dessert", items: ["Kesar jalebi (live)", "Wedding cake", "Paan station"] },
       ],
       tags: ["jain", "live"],
-    },
-  ],
-  d4: [
-    {
-      meal: "Farewell Breakfast", time: "07:30 – 10:00", venue: "pool",
-      sections: [
-        { name: "Breakfast", items: ["Aloo puri", "Poha & jalebi", "Eggless omelette station", "Fresh fruit"] },
-        { name: "For the road", items: ["Packed snack box at the lobby"] },
-      ],
-      tags: ["jain"],
     },
   ],
 };

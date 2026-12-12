@@ -8,34 +8,41 @@ import Icon from "./Icons";
 gsap.registerPlugin(useGSAP);
 
 const items = [
+  { id: "home", label: "Home", icon: "home" },
   { id: "itinerary", label: "Itinerary", icon: "heart" },
   { id: "venues", label: "Venues", icon: "pin" },
   { id: "dining", label: "Dining", icon: "menu" },
   { id: "help", label: "Help", icon: "phone" },
 ];
 
-export default function BottomNav({ tab, onChange, onHelp }) {
+// Floating velvet capsule, icons only. The active item sits on a gold pill.
+export default function BottomNav({ tab, onChange, onHelp, ready = true }) {
   const root = useRef(null);
 
-  // Little heartbeat pop on the active icon
   useGSAP(
     () => {
-      gsap.fromTo(
-        `[data-nav="${tab}"] .nav-icon`,
-        { scale: 0.6 },
-        { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.45)" }
-      );
-      gsap.fromTo(`[data-nav="${tab}"] .nav-label`, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" });
+      gsap.fromTo(`[data-nav="${tab}"] .nav-pill`, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" });
     },
     { scope: root, dependencies: [tab] }
+  );
+
+  // Capsule rises in once the invitation has opened
+  useGSAP(
+    () => {
+      if (!ready) return;
+      gsap.from(root.current, { y: 90, opacity: 0, duration: 0.9, ease: "back.out(1.4)", delay: 0.9 });
+    },
+    { scope: root, dependencies: [ready] }
   );
 
   return (
     <nav
       ref={root}
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] rounded-t-[22px] bg-white/95 px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-6px_24px_-8px_rgba(30,47,79,0.22)] backdrop-blur-xl"
+      aria-label="Sections"
+      className="fixed inset-x-0 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto w-[calc(100%-24px)] max-w-[440px]"
     >
-      <ul className="flex items-end justify-around">
+      <ul className="velvet relative flex items-center justify-between gap-1 rounded-full p-1.5 shadow-[0_14px_30px_-10px_rgba(20,2,3,0.75)] ring-1 ring-gold/80">
+        <span className="pointer-events-none absolute inset-[3px] rounded-full border border-gold-soft/25" aria-hidden />
         {items.map(({ id, label, icon }) => {
           const active = tab === id;
           return (
@@ -45,12 +52,15 @@ export default function BottomNav({ tab, onChange, onHelp }) {
                 onClick={() => (id === "help" ? onHelp() : onChange(id))}
                 aria-current={active ? "page" : undefined}
                 aria-label={label}
-                className="flex h-[52px] w-full flex-col items-center justify-center gap-0.5"
+                title={label}
+                className="relative flex h-11 w-full items-center justify-center rounded-full"
               >
-                <span className={`nav-icon transition-colors duration-300 ${active ? "text-primary" : "text-[#8f9bb0]"}`}>
-                  <Icon name={icon} className={active ? "h-7 w-7" : "h-6 w-6"} strokeWidth={active ? 1.7 : 1.5} />
+                {active && (
+                  <span className="nav-pill absolute inset-y-0 left-1/2 w-[58px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#f6dfaa] to-[#d3ac62] shadow-[inset_0_1px_0_#fff3d0,0_4px_10px_-4px_rgba(0,0,0,0.5)]" />
+                )}
+                <span className={`relative ${active ? "text-maroon" : "text-gold-soft/70"}`}>
+                  <Icon name={icon} className="h-[21px] w-[21px]" strokeWidth={active ? 1.8 : 1.5} />
                 </span>
-                {active && <span className="nav-label text-[10.5px] font-semibold text-primary">{label}</span>}
               </button>
             </li>
           );

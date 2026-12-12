@@ -3,28 +3,161 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { couple } from "@/data/wedding";
-import { Petals, Posy } from "./Decor";
+import { Petals } from "./Decor";
+import { Art } from "./Art";
+import { Flourish } from "./Ornate";
 
 gsap.registerPlugin(useGSAP);
 
-// Wavy wax-seal outline (deterministic, so server & client markup match)
-const SEAL_PATH = (() => {
-  let d = "";
-  const n = 96;
-  for (let i = 0; i <= n; i++) {
-    const t = (i / n) * Math.PI * 2;
-    const r = 45 + 3 * Math.sin(t * 13) + 1.4 * Math.sin(t * 5 + 1);
-    d += `${i ? "L" : "M"}${(50 + r * Math.cos(t)).toFixed(2)},${(50 + r * Math.sin(t)).toFixed(2)}`;
+// Deterministic random (so server and client markup match), one stream per curtain
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Velvet drape: uneven folds whose edges sway as they fall, each with its own sheen
+function drape(seed) {
+  const r = rng(seed);
+  const widths = [];
+  for (let sum = 0; sum < 100; ) {
+    const w = 5 + r() * 11;
+    widths.push(w);
+    sum += w;
   }
-  return d + "Z";
-})();
+  const scale = 100 / widths.reduce((a, b) => a + b, 0);
+  const bot = [0];
+  widths.forEach((w) => bot.push(bot[bot.length - 1] + w * scale));
+  const inner = (k) => k > 0 && k < bot.length - 1;
+  // the pleats sit off-line at the rail, so the folds fan and lean as they fall
+  const top = bot.map((x, k) => (inner(k) ? x + (r() - 0.5) * 5 : x));
+  const sway = bot.map((_, k) => (inner(k) ? [(r() - 0.5) * 9, (r() - 0.5) * 7] : [0, 0]));
+  const f = (n) => n.toFixed(2);
+  const down = (k) => `${f(top[k])},0 C${f(top[k] + sway[k][0])},140 ${f(bot[k] + sway[k][1])},270 ${f(bot[k])},400`;
+  const up = (k) => `${f(bot[k])},400 C${f(bot[k] + sway[k][1])},270 ${f(top[k] + sway[k][0])},140 ${f(top[k])},0`;
+  return widths.map((_, k) => ({
+    d: `M${down(k)} L${up(k + 1)} Z`,
+    peak: 0.3 + r() * 0.4,
+    light: ["#4b080d", "#560c12", "#631117", "#4f0a10"][Math.floor(r() * 4)],
+    gloss: r() > 0.55,
+  }));
+}
+const DRAPES = { left: drape(7), right: drape(23) };
 
-const AUTO_OPEN_AFTER = 2.6; // seconds — guests can also tap the seal
+function Velvet({ side }) {
+  const folds = DRAPES[side];
+  const left = side === "left";
+  return (
+    <svg viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden className="absolute inset-0 h-full w-full">
+      <defs>
+        {folds.map((fold, i) => (
+          <linearGradient key={i} id={`f-${side}-${i}`} x1="0" x2="1">
+            <stop offset="0" stopColor="#170203" />
+            <stop offset={fold.peak - 0.18} stopColor="#300407" />
+            <stop offset={fold.peak} stopColor={fold.light} />
+            {fold.gloss && <stop offset={fold.peak + 0.06} stopColor="#742126" />}
+            <stop offset={Math.min(fold.peak + 0.24, 0.95)} stopColor="#2c0406" />
+            <stop offset="1" stopColor="#150203" />
+          </linearGradient>
+        ))}
+        <linearGradient id={`fall-${side}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#000" stopOpacity="0.45" />
+          <stop offset="0.2" stopColor="#000" stopOpacity="0" />
+          <stop offset="0.75" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.4" />
+        </linearGradient>
+        {/* lit from the middle of the stage: the outer folds fall into shadow */}
+        <linearGradient id={`lit-${side}`} x1={left ? "1" : "0"} x2={left ? "0" : "1"}>
+          <stop offset="0" stopColor="#ffb0a0" stopOpacity="0.04" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.35" />
+        </linearGradient>
+      </defs>
+      {folds.map((fold, i) => (
+        <path key={i} d={fold.d} fill={`url(#f-${side}-${i})`} />
+      ))}
+      <rect width="100" height="400" fill={`url(#fall-${side})`} />
+      <rect width="100" height="400" fill={`url(#lit-${side})`} />
+    </svg>
+  );
+}
 
-export default function Intro({ onDone }) {
+// Carved pillar, full height, a third of it off the screen edge: the capital and base keep
+// their shape, only the fluted shaft stretches
+const PILLAR = { w: 40, top: 38, bottom: 81 };
+function Pillar({ side, w = 21 }) {
+  const k = w / PILLAR.w;
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute bottom-0 -top-[20cqw]"
+      style={{
+        [side]: `${-w / 3}cqw`,
+        width: `${w}cqw`,
+        borderStyle: "solid",
+        borderWidth: `${PILLAR.top * k}cqw 0 ${PILLAR.bottom * k}cqw`,
+        borderImage: `url(/img/art/pillar-carved.webp) ${PILLAR.top} 0 ${PILLAR.bottom} fill / ${PILLAR.top * k}cqw 0 ${PILLAR.bottom * k}cqw stretch`,
+        filter: "drop-shadow(1cqw 1.6cqw 1.6cqw rgb(12 3 2 / 0.7))",
+      }}
+    />
+  );
+}
+
+// One half of the heavy velvet curtain, gold bullion fringe along the hem
+function Curtain({ side }) {
+  const left = side === "left";
+  return (
+    <div
+      className={`i-curtain i-curtain-${left ? "l" : "r"} absolute inset-y-0 w-1/2 ${left ? "left-0 origin-left" : "right-0 origin-right"}`}
+      style={{
+        filter: "drop-shadow(0 2cqw 3cqw rgb(0 0 0 / 0.55))",
+        clipPath: left ? "polygon(0% 0%, 100% 0%, 100% 58%, 100% 100%, 0% 100%)" : "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 58%)",
+      }}
+    >
+      <Velvet side={side} />
+      <div className="curtain-fringe absolute inset-x-0 bottom-0 h-[3.4cqw]" />
+    </div>
+  );
+}
+
+// Gold rope tieback with a pair of tassels, shown once the curtain is gathered
+function Tieback({ side }) {
+  const left = side === "left";
+  return (
+    <svg
+      viewBox="0 0 40 90"
+      aria-hidden
+      className={`i-tie absolute top-[calc(58%-3cqw)] w-[12cqw] opacity-0 drop-shadow-[0_1cqw_1cqw_rgba(0,0,0,0.6)] ${left ? "left-[10cqw]" : "right-[10cqw] -scale-x-100"}`}
+    >
+      <defs>
+        <linearGradient id={`rope-${side}`} x1="0" x2="1">
+          <stop offset="0" stopColor="#8c6424" />
+          <stop offset="0.5" stopColor="#f0d48a" />
+          <stop offset="1" stopColor="#8c6424" />
+        </linearGradient>
+      </defs>
+      <path d="M2 8 C 14 22, 26 22, 36 10" fill="none" stroke="#e0c27e" strokeWidth="3.2" strokeDasharray="3 1.4" />
+      <circle cx="36" cy="10" r="3.4" fill="#c9a45c" stroke="#8c6424" />
+      {[24, 32].map((x, i) => (
+        <g key={x} transform={`translate(${x} ${20 + i * 6})`}>
+          <line x1="0" y1="-4" x2="0" y2="2" stroke="#c9a45c" strokeWidth="1.4" />
+          <ellipse cx="0" cy="5" rx="3.6" ry="4" fill={`url(#rope-${side})`} />
+          <rect x="-2.6" y="9" width="5.2" height="3" rx="1" fill="#c9a45c" />
+          <path d="M-4 12 L-6 40 L6 40 L4 12 Z" fill={`url(#rope-${side})`} />
+          <path d="M-4 16 L-5 40 M-1.5 16 L-2 40 M1.5 16 L2 40 M4 16 L5 40" stroke="#8c6424" strokeWidth="0.6" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// Velvet curtains over the site: a tap parts them onto the Home page,
+// which plays its own entrance as they open.
+export default function Intro({ onOpen }) {
   const root = useRef(null);
-  const s = useRef({ opened: false, tl: null, float: null, auto: null, open: null });
+  const s = useRef({ opened: false, tl: null, open: null });
   const tap = () => s.current.open?.();
 
   useGSAP(
@@ -36,175 +169,85 @@ export default function Intro({ onDone }) {
           return;
         }
         st.opened = true;
-        st.auto?.kill();
-        st.float?.kill();
 
         st.tl = gsap
-          .timeline({ defaults: { ease: "power3.inOut" }, onComplete: onDone })
-          .to(".e-env", { y: 0, rotate: 0, duration: 0.3 }, 0)
+          .timeline({ defaults: { ease: "power3.inOut" } })
           .to(".e-hint", { opacity: 0, y: 8, duration: 0.3 }, 0)
-          // 2. Seal breaks
-          .to(".e-seal", { scale: 1.18, duration: 0.18, ease: "power2.out" }, 0)
-          .to(".e-seal", { scale: 0, rotate: 140, opacity: 0, duration: 0.5, ease: "back.in(2)" })
-          // 3. Flap swings open
-          .to(".e-flap", { rotateX: 180, duration: 0.9 }, "-=0.15")
-          .set(".e-flap", { zIndex: 1 }, "-=0.45")
-          // 4. Card slides out
-          .to(".e-top", { opacity: 0, y: -24, duration: 0.6, stagger: 0.05 }, "-=0.2")
-          .to(".e-card", { yPercent: -72, duration: 1.05, ease: "power3.out" }, "<")
-          // 5. Envelope drops away, card comes to centre
-          .to(".e-body", { y: "130%", opacity: 0, duration: 0.9, ease: "power3.in" }, "+=0.2")
-          .to(".e-card", { yPercent: 0, scale: 1.1, duration: 1.1, ease: "power3.inOut" }, "<")
-          .to(".e-card", { boxShadow: "0 40px 80px -30px rgba(30,47,79,0.55)", duration: 1 }, "<")
-          .fromTo(".e-shine", { xPercent: -130 }, { xPercent: 330, duration: 1.1, ease: "power2.inOut" }, "-=0.3")
-          .to({}, { duration: 0.6 })
-          // 6. Reveal the site
-          .to(".e-card", { scale: 1.25, opacity: 0, duration: 0.7, ease: "power2.in" })
-          .to(root.current, { autoAlpha: 0, duration: 0.6, ease: "power2.out" }, "-=0.35");
+          .to(".e-top", { opacity: 0, y: -16, duration: 0.5, stagger: 0.05 }, 0)
+          .to(".e-floor", { opacity: 0, y: 10, duration: 0.5 }, 0.1)
+          // the site behind is released (Home starts its own entrance) as the curtains
+          // sweep apart, draw in at the waist and are tied back; then it all fades away
+          .add(() => onOpen(), 0.35)
+          .addLabel("sweep", "<")
+          .to(".i-curtain", { scaleX: 0.46, duration: 1.5, ease: "power3.inOut" }, "sweep")
+          .to(".i-curtain-l", { clipPath: "polygon(0% 0%, 100% 0%, 72% 58%, 100% 100%, 0% 100%)", duration: 1.1 }, "sweep+=0.3")
+          .to(".i-curtain-r", { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 28% 58%)", duration: 1.1 }, "sweep+=0.3")
+          .to(".i-tie", { opacity: 1, duration: 0.4 }, "sweep+=0.6")
+          .to(root.current, { autoAlpha: 0, duration: 0.8, ease: "power2.out" }, "sweep+=1.4");
       });
       s.current.open = open;
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.to(root.current, { autoAlpha: 0, duration: 0.8, delay: 2.4, onComplete: onDone });
-        return;
-      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      // 1. Scene arrives
+      // the closed curtains arrive
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .from(".e-posy", { scale: 0.3, opacity: 0, rotate: -20, duration: 1.1, ease: "back.out(1.7)", stagger: 0.08 })
-        .from(".e-top", { y: 18, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.15)
-        .from(".e-env", { y: 90, opacity: 0, rotate: -5, duration: 1.1 }, 0.25)
-        .from(".e-seal", { scale: 0, rotate: -120, duration: 0.8, ease: "back.out(2.2)" }, "-=0.45")
-        .from(".e-hint", { y: 10, opacity: 0, duration: 0.5 }, "-=0.2");
-
-      // gentle floating while waiting
-      s.current.float = gsap.to(".e-env", { y: -7, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.4 });
-      s.current.auto = gsap.delayedCall(AUTO_OPEN_AFTER, open);
+        .from(".i-curtain", { scaleY: 0.92, transformOrigin: "50% 0", duration: 1.2, ease: "elastic.out(1, 0.6)" })
+        .from(".i-hang", { y: -40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "back.out(1.6)" }, 0.1)
+        .from(".e-floor", { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.3)
+        .from(".e-top", { y: 18, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.4)
+        .from(".e-hint", { y: 10, opacity: 0, duration: 0.5 }, 1.1);
     },
     { scope: root }
   );
-
 
   return (
     <div
       ref={root}
       onClick={tap}
-      className="intro hero-wash fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center overflow-hidden px-6"
+      className="intro fixed inset-0 z-50 cursor-pointer overflow-hidden [container-type:inline-size]"
       role="dialog"
       aria-label="Welcome — tap to open your invitation"
     >
+      {/* the velvet curtains, closed */}
+      <Curtain side="left" />
+      <Curtain side="right" />
+
+      {/* carved pillars at the edges; peacock diyas hang between them, a jasmine toran across the top */}
+      <Pillar side="left" />
+      <Pillar side="right" />
+      <Art name="peacock-diya" w={11} className="i-hang left-[30cqw] top-[6cqw]" loop="swing" />
+      <Art name="peacock-diya" w={11} flip className="i-hang right-[30cqw] top-[6cqw]" loop="swing [animation-delay:-2s]" />
+      <Art name="jasmine-toran" w={102} shadow="deep" className="i-hang -left-[1cqw] -top-[1cqw]" />
+      <Tieback side="left" />
+      <Tieback side="right" />
       <Petals count={6} />
-      <Posy className="e-posy absolute -left-10 -top-4 h-32 w-40" />
-      <Posy flip className="e-posy absolute -right-10 -top-4 h-32 w-40" />
-      <div className="absolute -bottom-6 -left-10 h-32 w-40 rotate-180">
-        <Posy flip className="e-posy h-full w-full" />
-      </div>
-      <div className="absolute -bottom-6 -right-10 h-32 w-40 rotate-180">
-        <Posy className="e-posy h-full w-full" />
+
+      {/* at each foot: a banana plant in bloom with a brass urli of flowers, kumkum and a lota */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0">
+        <Art name="banana-urli" w={38} shadow="deep" className="e-floor -bottom-[1cqw] -left-[2cqw]" />
+        <Art name="banana-urli" w={38} flip shadow="deep" className="e-floor -bottom-[1cqw] -right-[2cqw]" />
       </div>
 
-      {/* Heading */}
-      <p className="e-top label relative text-[10px] text-mauve">A celebration of love</p>
-      <h1 className="e-top relative mt-1 font-script text-[52px] leading-tight text-ink">You&apos;re Invited</h1>
-
-      {/* Envelope (all sizes in cqw = % of envelope width) */}
-      <div className="e-env relative mt-10 w-[min(84vw,340px)] [container-type:inline-size]">
-        <div className="relative h-[68cqw]" style={{ perspective: "1000px" }}>
-          {/* card lives between the envelope back and the front pocket */}
-          <div className="e-card absolute left-[5cqw] right-[5cqw] top-[4cqw] z-[2] h-[60cqw] overflow-hidden rounded-[2.4cqw] bg-white shadow-[0_10px_30px_-18px_rgba(30,47,79,0.5)]">
-            <span className="pointer-events-none absolute inset-[2cqw] rounded-[1.6cqw] border border-gold/45" />
-            <span className="pointer-events-none absolute inset-[2.8cqw] rounded-[1.2cqw] border border-sky-2/70" />
-            <span className="e-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent mix-blend-overlay" />
-            <div className="relative flex h-full flex-col items-center justify-center px-[5cqw] text-center">
-              <p className="text-[2.4cqw] font-semibold uppercase tracking-[0.3em] text-mauve">Together with their families</p>
-              <div className="mt-[2.2cqw] h-[17cqw] w-[17cqw] overflow-hidden rounded-full ring-1 ring-gold/50 ring-offset-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={couple.monogram} alt="" className="h-full w-full object-cover" />
-              </div>
-              <p className="mt-[1.6cqw] font-script text-[10cqw] leading-none text-ink">
-                {couple.groom} <span className="text-accent">&</span> {couple.bride}
-              </p>
-              <p className="mt-[2.4cqw] text-[2.7cqw] font-semibold uppercase tracking-[0.22em] text-primary">
-                {couple.dateLine}
-              </p>
-              <p className="mt-[0.8cqw] font-serif text-[3.6cqw] italic text-ink/75">{couple.location}</p>
-            </div>
-          </div>
-
-          <div className="e-body absolute inset-0">
-            {/* back of the envelope */}
-            <div className="absolute inset-0 z-0 rounded-[2.4cqw] bg-gradient-to-b from-[#b9d0ec] to-[#c9dcf2] shadow-[0_30px_60px_-28px_rgba(30,47,79,0.6)]" />
-
-            {/* front pocket */}
-            <svg viewBox="0 0 100 68" preserveAspectRatio="none" className="absolute inset-0 z-[3] h-full w-full overflow-visible" aria-hidden>
-              <defs>
-                <linearGradient id="pk-side" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#d2e3f7" />
-                  <stop offset="1" stopColor="#e1edfb" />
-                </linearGradient>
-                <linearGradient id="pk-bottom" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#e6f0fc" />
-                  <stop offset="1" stopColor="#d6e6f8" />
-                </linearGradient>
-              </defs>
-              <path d="M2.4,0 L47,36 L2.4,68 Q0,68 0,65.6 L0,2.4 Q0,0 2.4,0Z" fill="url(#pk-side)" />
-              <path d="M97.6,0 L53,36 L97.6,68 Q100,68 100,65.6 L100,2.4 Q100,0 97.6,0Z" fill="url(#pk-side)" />
-              <path d="M0,65.6 L48,31 Q50,29.6 52,31 L100,65.6 Q100,68 97.6,68 L2.4,68 Q0,68 0,65.6Z" fill="url(#pk-bottom)" />
-              <path d="M0,65.6 L48,31 Q50,29.6 52,31 L100,65.6" fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="0.35" />
-            </svg>
-
-            {/* top flap */}
-            <div className="e-flap absolute inset-x-0 top-0 z-[4] h-[40cqw] origin-top" style={{ transformStyle: "preserve-3d" }}>
-              <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="h-full w-full overflow-visible drop-shadow-[0_6px_6px_rgba(30,47,79,0.18)]" aria-hidden>
-                <defs>
-                  <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#c6daf2" />
-                    <stop offset="1" stopColor="#dcebfa" />
-                  </linearGradient>
-                </defs>
-                <path d="M2.4,0 L97.6,0 Q100,0 98,1.6 L54,37.4 Q50,40.4 46,37.4 L2,1.6 Q0,0 2.4,0Z" fill="url(#flap)" />
-                <path d="M2,1.6 L46,37.4 Q50,40.4 54,37.4 L98,1.6" fill="none" stroke="var(--color-gold)" strokeOpacity="0.55" strokeWidth="0.35" />
-              </svg>
-            </div>
-          </div>
-
-          {/* wax seal */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              tap();
-            }}
-            className="e-seal absolute left-1/2 top-[29cqw] z-[5] -ml-[9cqw] h-[18cqw] w-[18cqw]"
-            aria-label="Open invitation"
-          >
-            <span className="absolute inset-0 animate-ping rounded-full bg-primary/25 [animation-duration:2.2s]" />
-            <svg viewBox="0 0 100 100" className="relative h-full w-full drop-shadow-[0_6px_10px_rgba(30,47,79,0.45)]" aria-hidden>
-              <defs>
-                <radialGradient id="wax" cx="38%" cy="32%" r="75%">
-                  <stop offset="0" stopColor="#4d6fa3" />
-                  <stop offset="0.55" stopColor="#2c4673" />
-                  <stop offset="1" stopColor="#1b2d4d" />
-                </radialGradient>
-              </defs>
-              <path d={SEAL_PATH} fill="url(#wax)" />
-              <circle cx="50" cy="50" r="33" fill="none" stroke="#d9bd86" strokeOpacity="0.7" strokeWidth="1.2" />
-              <circle cx="50" cy="50" r="29" fill="none" stroke="#0f1d36" strokeOpacity="0.35" strokeWidth="2" />
-              <text x="50" y="59" textAnchor="middle" fontFamily="var(--font-serif)" fontSize="28" fontWeight="600" fill="#e4c993" letterSpacing="1">
-                YK
-              </text>
-              <ellipse cx="36" cy="28" rx="12" ry="5" fill="#ffffff" opacity="0.18" transform="rotate(-30 36 28)" />
-            </svg>
-          </button>
-        </div>
+      {/* on the closed curtains */}
+      <div className="pointer-events-none absolute inset-x-0 top-[max(30%,62cqw)] text-center drop-shadow-[0_2px_6px_rgba(40,0,0,0.85)]">
+        <p className="e-top font-caps text-[11px] font-semibold tracking-[0.24em] text-gold-soft/90">|| Shri Ganeshay Namah ||</p>
+        <p className="e-top gold-text mt-2 font-script text-[34px] font-bold leading-tight">You&apos;re Invited</p>
+        <Flourish className="e-top mx-auto mt-1 h-3 w-32 text-[#e0c27e]" />
       </div>
 
-      {/* hint */}
-      <p className="e-hint relative mt-10 flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-[11px] font-semibold tracking-wide text-primary ring-1 ring-sky-2 backdrop-blur">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
-        Tap the seal to open
-      </p>
+      {/* hint, also the keyboard way in */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          tap();
+        }}
+        className="e-hint absolute bottom-[12cqw] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-maroon/80 px-4 py-2 text-[11px] font-semibold tracking-wide text-gold-soft ring-1 ring-gold/60 backdrop-blur"
+      >
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-soft" />
+        Tap anywhere to open
+      </button>
     </div>
   );
 }
