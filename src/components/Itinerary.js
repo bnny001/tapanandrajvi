@@ -63,8 +63,8 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
       {/* Timeline */}
       <ol className="t-list relative mt-4 pl-7">
-        <span className="absolute bottom-8 left-[9px] top-8 w-[1.5px] rounded bg-sand/60" aria-hidden />
-        <span className="t-progress absolute bottom-8 left-[9px] top-8 w-[1.5px] origin-top rounded bg-gradient-to-b from-[#e8c97c] via-gold to-[#a87a32]" aria-hidden />
+        <span className="absolute bottom-8 left-[7px] top-8 w-[6px] border-x border-[#e3cf9c]" aria-hidden />
+        <span className="t-progress absolute bottom-8 left-[7px] top-8 w-[6px] origin-top border-x border-[#c49a4e]" aria-hidden />
 
         {day.events.map((ev, i) => {
           const key = `${day.id}-${i}`;
@@ -79,14 +79,14 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
           return (
             <li key={key} className="t-item relative pb-3">
-              {/* gold knot on the rail */}
-              <span className="t-dot absolute -left-7 top-[26px] z-10 grid h-[20px] w-[20px] place-items-center" aria-hidden>
-                <span
-                  className={`absolute h-[13px] w-[13px] rotate-45 rounded-[3px] ring-1 ${
-                    isLive ? "live-ring bg-primary ring-primary" : isPast ? "bg-sand ring-sand" : "bg-[linear-gradient(135deg,#fbe9b8,#c9a45c)] ring-[#a87a32]"
-                  }`}
-                />
-                <span className={`relative h-[5px] w-[5px] rounded-full ${isLive ? "bg-gold-soft" : "bg-white/90"}`} />
+              {/* gold ring on the rail */}
+              <span
+                className={`t-dot absolute -left-7 top-[38px] z-10 h-[20px] w-[20px] rounded-full border-2 shadow-[0_1px_3px_rgba(90,55,10,0.35)] ${
+                  isLive ? "live-ring border-primary bg-gold-soft" : isPast ? "border-sand bg-[#fbf4e6]" : "border-[#c49a4e] bg-[#fffaf0]"
+                }`}
+                aria-hidden
+              >
+                <span className="absolute inset-[3px] rounded-full border border-[#c49a4e]/50" />
               </span>
 
               <div
@@ -95,33 +95,22 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                 aria-expanded={isOpen}
                 onClick={toggle}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())}
-                className={`t-card cursor-pointer rounded-[18px] bg-white p-3 transition-shadow duration-300 active:scale-[0.985] ${
+                style={CARD}
+                className={`t-card cursor-pointer rounded-[6px] px-[24px] py-[18px] transition-[filter] duration-300 active:scale-[0.985] ${
                   isLive
-                    ? "shadow-[0_18px_40px_-20px_rgba(122,16,20,0.6)] ring-[1.5px] ring-primary/60"
-                    : isOpen
-                      ? "shadow-[0_16px_36px_-22px_rgba(62,11,12,0.5)] ring-1 ring-sand"
-                      : "shadow-[0_10px_24px_-16px_rgba(62,11,12,0.45)] ring-1 ring-[#ecdcb5]"
+                    ? "drop-shadow-[0_8px_16px_rgba(122,16,20,0.35)]"
+                    : "drop-shadow-[0_6px_10px_rgba(110,75,25,0.16)]"
                 } ${isPast ? "opacity-60" : ""}`}
               >
-                <div className="flex items-start gap-3">
-                  {/* gold coin */}
-                  <span
-                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_4px_8px_-4px_rgba(90,55,10,0.7)] ${
-                      isLive
-                        ? "bg-[radial-gradient(circle_at_35%_30%,#a3262b,#7a1014_60%,#4e080a)] text-gold-soft ring-[#c9a45c]"
-                        : "bg-[radial-gradient(circle_at_35%_30%,#fdf0c8,#e2bf72_50%,#b4873a)] text-[#5c3a0e] ring-[#a87a32]"
-                    }`}
-                  >
-                    <span className="grid h-[34px] w-[34px] place-items-center rounded-full border border-[#8a6224]/35">
-                      <Icon name={ev.icon} className="h-[18px] w-[18px]" />
-                    </span>
-                  </span>
+                <div className="flex items-center gap-3">
+                  {/* gold medallion */}
+                  <Medallion icon={ev.icon} live={isLive} />
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-caps text-[11px] font-semibold tabular-nums tracking-wide text-[#9a7030]">
+                      <span className="font-caps text-[12px] font-bold tabular-nums tracking-wide text-primary">
                         {time.hm} {time.ap}
-                        {ev.onwards && <span className="font-medium text-umber"> onwards</span>}
+                        {ev.onwards && <span className="font-semibold text-[#9a7030]"> ONWARDS</span>}
                       </span>
                       {(isLive || isNext) && (
                         <span
@@ -133,23 +122,23 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-serif text-[18px] font-bold leading-[1.15] text-primary">{ev.title}</h3>
-                    {ev.note && <p className="font-serif text-[13.5px] italic leading-snug text-accent">{ev.note}</p>}
-                    <p className="mt-1 flex items-center gap-1 text-[10.5px] text-ink/70">
-                      <Icon name="pin" className="h-3 w-3 text-accent" />
+                    <h3 className="font-serif text-[19px] font-bold leading-[1.15] text-primary">{ev.title}</h3>
+                    {ev.note && <p className="font-serif text-[13.5px] italic leading-snug text-[#8a6a3c]">{ev.note}</p>}
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink/60">
+                      <Icon name="pin" className="h-3.5 w-3.5 text-ink/50" />
                       {v.name}
                     </p>
                   </div>
 
                   <Icon
                     name="chevron"
-                    className={`mt-1 h-4 w-4 shrink-0 text-accent transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                    className={`h-4 w-4 shrink-0 text-[#a8823f] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                   />
                 </div>
 
                 <div className="acc" data-open={isOpen}>
                   <div>
-                    <div className="mt-3 space-y-2 border-t border-dashed border-gold/50 pt-3">
+                    <div className="mt-3 space-y-2 border-t border-[#d9bf86]/70 pt-3">
                       {ev.dress && (
                         <p className="flex items-start gap-2 text-[11.5px] leading-snug text-ink/80">
                           <Icon name="hanger" className="h-4 w-4 shrink-0 text-primary" />
@@ -197,6 +186,51 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
         })}
       </ol>
     </section>
+  );
+}
+
+// The card art from /img/card-frame.webp (1052x288): the filigree corners keep their size,
+// the plain edges and middle stretch to fit the card.
+const CARD = {
+  borderStyle: "solid",
+  borderWidth: 0,
+  borderImage: "url(/img/card-frame.webp) 80 100 fill / 27px 34px stretch",
+};
+
+// Scalloped gold medallion, as on the card art, with the event's icon inside
+const LOBES = 14;
+const SCALLOP = (() => {
+  const c = 24, r = 21.5, bump = 2.2;
+  let d = "";
+  for (let i = 0; i <= LOBES * 8; i++) {
+    const t = (i / (LOBES * 8)) * Math.PI * 2;
+    const rr = r + bump * Math.abs(Math.cos((t * LOBES) / 2));
+    d += `${i ? "L" : "M"}${(c + rr * Math.cos(t)).toFixed(2)} ${(c + rr * Math.sin(t)).toFixed(2)}`;
+  }
+  return d + "Z";
+})();
+
+function Medallion({ icon, live }) {
+  return (
+    <span className="relative grid h-[52px] w-[52px] shrink-0 place-items-center">
+      <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full drop-shadow-[0_2px_3px_rgba(110,75,25,0.3)]" aria-hidden>
+        <defs>
+          <radialGradient id="med-fill" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stopColor="#fffaf0" />
+            <stop offset="1" stopColor="#f1e1bb" />
+          </radialGradient>
+          <linearGradient id="med-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#e9cd8a" />
+            <stop offset="0.5" stopColor="#b98a3e" />
+            <stop offset="1" stopColor="#8c6424" />
+          </linearGradient>
+        </defs>
+        <path d={SCALLOP} fill={live ? "#7a1014" : "url(#med-fill)"} stroke="url(#med-gold)" strokeWidth="1.6" />
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="url(#med-gold)" strokeWidth="1" />
+        <circle cx="24" cy="24" r="14.8" fill="none" stroke="url(#med-gold)" strokeWidth="0.5" strokeOpacity="0.7" />
+      </svg>
+      <Icon name={icon} className={`relative h-[20px] w-[20px] ${live ? "text-gold-soft" : "text-[#8c6424]"}`} strokeWidth={1.6} />
+    </span>
   );
 }
 
