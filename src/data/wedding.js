@@ -30,14 +30,14 @@ export const contacts = [
 ];
 
 // DUMMY map links: every venue points at the hotel until exact pins arrive.
-const HOTEL_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("ITC Mementos, Udaipur")}`;
+export const HOTEL_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("ITC Mementos, Udaipur")}`;
 
 export const venues = {
-  newLawn: { name: "New Lawn", area: "Phase 2 · ITC Mementos", map: HOTEL_MAP },
-  magicalGarden: { name: "Magical Garden", area: "ITC Mementos", map: HOTEL_MAP },
-  frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", map: HOTEL_MAP },
-  magicalForest: { name: "Magical Forest", area: "ITC Mementos", map: HOTEL_MAP },
-  dining: { name: "All-Day Dining", area: "ITC Mementos", map: HOTEL_MAP }, // DUMMY venue for meals
+  newLawn: { name: "New Lawn", area: "Phase 2 · ITC Mementos", icon: "palm", map: HOTEL_MAP },
+  magicalGarden: { name: "Magical Garden", area: "ITC Mementos", icon: "flower", map: HOTEL_MAP },
+  frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", icon: "lotus", map: HOTEL_MAP },
+  magicalForest: { name: "Magical Forest", area: "ITC Mementos", icon: "trees", map: HOTEL_MAP },
+  dining: { name: "All-Day Dining", area: "ITC Mementos", icon: "menu", map: HOTEL_MAP }, // DUMMY venue for meals
 };
 
 // Each day: art = arch banner cropped from that day's invitation page,

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { days, venues } from "@/data/wedding";
 import { fmtTime } from "@/lib/time";
+import { Flourish } from "./Ornate";
 
 gsap.registerPlugin(useGSAP);
 
@@ -93,15 +94,5 @@ export default function DayPoster({ dayId, ready }) {
     {/* gold edge with a row of small hanging drops, as on the invitation */}
     <div className="lace h-[15px] bg-[#fbf4e6]" aria-hidden />
     </>
-  );
-}
-
-function Flourish({ className }) {
-  return (
-    <svg viewBox="0 0 144 12" className={className} fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
-      <path d="M2 6h50M92 6h50" strokeOpacity="0.7" />
-      <path d="M52 6c6-5 12-5 14 0-2 5-8 5-14 0zM92 6c-6-5-12-5-14 0 2 5 8 5 14 0z" />
-      <path d="M72 1.5l3 4.5-3 4.5-3-4.5z" fill="currentColor" />
-    </svg>
   );
 }

@@ -4,22 +4,23 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { days, venues } from "@/data/wedding";
+import { couple, days, venues, HOTEL_MAP } from "@/data/wedding";
 import { fmtTime } from "@/lib/time";
 import Icon from "./Icons";
+import { CARD, Flourish, Medallion } from "./Ornate";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Group every event under its venue, in schedule order.
+// Every venue with its events, grouped by day, in schedule order.
 const byVenue = Object.entries(venues)
   .map(([id, v]) => ({
     id,
     ...v,
-    events: days.flatMap((d) =>
-      d.events.filter((e) => e.venue === id).map((e) => ({ ...e, day: d }))
-    ),
+    days: days
+      .map((d) => ({ day: d, events: d.events.filter((e) => e.venue === id) }))
+      .filter((g) => g.events.length > 0),
   }))
-  .filter((v) => v.events.length > 0);
+  .filter((v) => v.days.length > 0);
 
 export default function Venues() {
   const root = useRef(null);
@@ -27,68 +28,103 @@ export default function Venues() {
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      gsap.set(".v-card", { opacity: 0, y: 40, scale: 0.97 });
+      gsap.from(".v-line", { opacity: 0, duration: 0.9, stagger: 0.07, ease: "power1.out" });
+      gsap.fromTo(".v-img", { scale: 1.08 }, { scale: 1, duration: 5, ease: "power1.out" });
+      gsap.set(".v-card", { opacity: 0, y: 30 });
       ScrollTrigger.batch(".v-card", {
-        start: "top 92%",
+        start: "top 94%",
         once: true,
-        onEnter: (els) =>
-          gsap.to(els, { opacity: 1, y: 0, scale: 1, duration: 0.75, stagger: 0.1, ease: "power3.out" }),
+        onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }),
       });
     },
     { scope: root }
   );
 
   return (
-    <section ref={root} className="space-y-3 px-4 pt-4">
-      {byVenue.map((v, i) => (
-        <article key={v.id} className="v-card frame overflow-hidden rounded-[20px] bg-paper ring-1 ring-sand shadow-[0_18px_40px_-26px_rgba(62,11,12,0.55)]">
-          <div className="relative flex items-center gap-4 border-b border-gold/40 bg-gradient-to-br from-cream via-ivory to-paper px-4 py-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-t-[14px] rounded-b-lg bg-primary text-gold-soft shadow-[0_8px_18px_-12px_rgba(122,16,20,0.8)]">
-              <Icon name="pin" className="h-[18px] w-[18px]" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-serif text-[20px] font-bold leading-tight text-ink">{v.name}</h2>
-              <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-primary">{v.area}</p>
+    <section ref={root}>
+      {/* the courtyard, with the hotel set on it */}
+      <header className="relative aspect-[756/470] w-full overflow-hidden bg-forest">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/poster-mehendi.webp" alt="" className="v-img absolute inset-0 h-full w-full object-cover object-top" />
+        <div className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-b from-transparent via-[rgba(28,20,8,0.55)] to-[rgba(20,12,4,0.88)]" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-[4.5%] text-center">
+          <p className="v-line font-caps text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#f7ead0] drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]">
+            {couple.dateLine}
+          </p>
+          <h1 className="v-line gold-text mt-1 font-script text-[32px] font-bold leading-[1.05] drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]">
+            Our Venues
+          </h1>
+          <Flourish className="v-line mx-auto mt-1.5 h-3 w-36 text-[#e9cf93]" />
+          <a
+            href={HOTEL_MAP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="v-line mt-1.5 inline-flex items-center gap-1 font-caps text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#f7ead0]/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]"
+          >
+            <Icon name="pin" className="h-3.5 w-3.5" /> {couple.location}
+          </a>
+        </div>
+      </header>
+      <div className="lace h-[15px] bg-[#fbf4e6]" aria-hidden />
+
+      <div className="space-y-3.5 px-4 pt-3">
+        {byVenue.map((v) => (
+          <article key={v.id} style={CARD} className="v-card px-[20px] pb-[18px] pt-[16px] drop-shadow-[0_6px_10px_rgba(110,75,25,0.16)]">
+            <div className="flex items-center gap-3">
+              <Medallion icon={v.icon} />
+              <div className="min-w-0 flex-1">
+                <h2 className="font-serif text-[20px] font-bold leading-tight text-primary">{v.name}</h2>
+                <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink/60">
+                  <Icon name="pin" className="h-3.5 w-3.5 text-ink/50" />
+                  {v.area}
+                </p>
+              </div>
             </div>
-            <span className="font-script text-[24px] font-bold leading-none text-accent/60">{i + 1}</span>
-          </div>
 
-          <ul className="divide-y divide-sand/60 px-4 py-1">
-            {v.events.map((e, j) => {
-              const t = fmtTime(e.t);
-              return (
-                <li key={j} className="flex items-center gap-3 py-2">
-                  <Icon name={e.icon} className="h-4 w-4 shrink-0 text-accent" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-serif text-[15px] font-semibold leading-tight text-ink">{e.title}</p>
-                    {e.note && <p className="truncate font-serif text-[12.5px] italic text-ink/60">{e.note}</p>}
-                  </div>
-                  <div className="text-right">
-                    <p className="font-caps text-[9px] font-semibold tracking-[0.1em] text-accent">
-                      {e.day.day}
-                      <sup>{e.day.sup}</sup> {e.day.month.slice(0, 3)}
-                    </p>
-                    <p className="text-[10px] font-semibold tabular-nums text-ink/80">
-                      {t.hm} {t.ap}
-                    </p>
-                  </div>
+            {/* what happens here, day by day */}
+            <ul className="mt-3 space-y-2 border-t border-[#d9bf86]/70 pt-3">
+              {v.days.map(({ day, events }) => (
+                <li key={day.id} className="flex items-start gap-3">
+                  <span className="w-[52px] shrink-0 text-center leading-none">
+                    <span className="block font-caps text-[17px] font-bold text-primary">
+                      {day.day}
+                      <sup className="text-[8px]">{day.sup}</sup>
+                    </span>
+                    <span className="mt-1 block text-[8.5px] font-semibold uppercase leading-[1.25] tracking-[0.12em] text-[#9a7030]">
+                      {day.weekday.slice(0, 3)}
+                      <br />
+                      {day.month.slice(0, 3)}
+                    </span>
+                  </span>
+                  <span className="min-w-0 flex-1 space-y-0.5 pt-px">
+                    {events.map((e) => {
+                      const t = fmtTime(e.t);
+                      return (
+                        <span key={e.t + e.title} className="flex items-baseline gap-2">
+                          <span className="font-serif text-[15px] font-semibold leading-snug text-ink">{e.title}</span>
+                          <span className="h-px flex-1 translate-y-[-3px] border-b border-dotted border-[#c9a45c]/70" aria-hidden />
+                          <span className="font-caps text-[10.5px] font-semibold tabular-nums text-[#9a7030]">
+                            {t.hm} {t.ap}
+                          </span>
+                        </span>
+                      );
+                    })}
+                  </span>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
 
-          <div className="px-4 pb-4 pt-1">
             <a
               href={v.map}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2.5 text-[11.5px] font-semibold text-gold-soft shadow-[0_10px_20px_-12px_rgba(62,11,12,0.9)] transition active:scale-[0.97]"
+              className="mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-[11.5px] font-semibold text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] active:scale-[0.97]"
             >
-              <Icon name="arrow" className="h-4 w-4" strokeWidth={2} /> Open in Google Maps
+              <Icon name="arrow" className="h-4 w-4" strokeWidth={2} /> Directions
             </a>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

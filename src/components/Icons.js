@@ -27,6 +27,7 @@ import {
   Shirt,
   Sparkles,
   TreePalm,
+  Trees,
   Utensils,
   UtensilsCrossed,
 } from "lucide-react";
@@ -41,6 +42,7 @@ const ICONS = {
   mask: Drama,
   film: Clapperboard,
   palm: TreePalm,
+  trees: Trees,
   gift: Gift,
   tilak: Droplet,
   sparkle: Sparkles,
