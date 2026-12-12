@@ -224,13 +224,10 @@ export default function Intro({ onOpen }) {
       <Tieback side="right" />
       <Petals count={6} />
 
-      {/* on the floor: a brass urli of flowers between lit diyas, a kalash at each pillar */}
+      {/* at each foot: a banana plant in bloom with a brass urli of flowers, kumkum and a lota */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0">
-        <Art name="kalash" w={15} shadow="deep" className="e-floor bottom-[1cqw] left-[9cqw]" />
-        <Art name="kalash" w={15} flip shadow="deep" className="e-floor bottom-[1cqw] right-[9cqw]" />
-        <Art name="diya-2" w={14} shadow="deep" className="e-floor bottom-[1.5cqw] left-[22cqw]" />
-        <Art name="diya-2" w={14} flip shadow="deep" className="e-floor bottom-[1.5cqw] right-[22cqw]" />
-        <Art name="urli" w={30} shadow="deep" className="e-floor bottom-[1.5cqw] left-[35cqw]" />
+        <Art name="banana-urli" w={38} shadow="deep" className="e-floor -bottom-[1cqw] -left-[2cqw]" />
+        <Art name="banana-urli" w={38} flip shadow="deep" className="e-floor -bottom-[1cqw] -right-[2cqw]" />
       </div>
 
       {/* on the closed curtains */}
@@ -247,7 +244,7 @@ export default function Intro({ onOpen }) {
           e.stopPropagation();
           tap();
         }}
-        className="e-hint absolute bottom-[26cqw] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-maroon/80 px-4 py-2 text-[11px] font-semibold tracking-wide text-gold-soft ring-1 ring-gold/60 backdrop-blur"
+        className="e-hint absolute bottom-[12cqw] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-maroon/80 px-4 py-2 text-[11px] font-semibold tracking-wide text-gold-soft ring-1 ring-gold/60 backdrop-blur"
       >
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-soft" />
         Tap anywhere to open
