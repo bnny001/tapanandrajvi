@@ -216,31 +216,17 @@ body {
     linear-gradient(180deg, #f5e6c4 0%, #e3c995 60%, #b89355 100%);
   box-shadow: 0 1.2cqw 2cqw -0.4cqw rgb(0 0 0 / 0.55);
 }
-/* Intro stage curtain: deep velvet folds, darker at the top and hem */
-.velvet-curtain {
+/* Gold bullion fringe down a curtain's inner edge (outer edge on the right) */
+.curtain-fringe-v {
   background:
-    linear-gradient(180deg, rgb(0 0 0 / 0.4), transparent 22%, transparent 78%, rgb(0 0 0 / 0.35)),
-    repeating-linear-gradient(90deg, #4a0609 0, #6e0d11 2.4cqw, #a01d22 4.2cqw, #76100f 5.8cqw, #4a0609 7.6cqw);
+    linear-gradient(90deg, transparent calc(100% - 0.6cqw), #e6c983 0),
+    repeating-linear-gradient(180deg, #d9b673 0 0.45cqw, #9c7434 0.45cqw 0.7cqw, transparent 0.7cqw 1.1cqw);
 }
 /* Gold bullion fringe along the hem */
 .curtain-fringe {
   background:
     linear-gradient(180deg, #e6c983 0 0.5cqw, transparent 0.5cqw),
     repeating-linear-gradient(90deg, #d9b673 0 0.45cqw, #9c7434 0.45cqw 0.7cqw, transparent 0.7cqw 1.1cqw);
-}
-/* Valance: velvet folds with a scalloped hem picked out in gold */
-.valance {
-  background:
-    linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 60%),
-    repeating-linear-gradient(90deg, #4a0609 0, #7a1014 3cqw, #9c1c20 5cqw, #4a0609 10cqw);
-  -webkit-mask: radial-gradient(5cqw 5cqw at 50% 0, #000 98%, transparent) 0 100% / 10cqw 5cqw repeat-x,
-    linear-gradient(#000, #000) top / 100% calc(100% - 5cqw) no-repeat;
-  mask: radial-gradient(5cqw 5cqw at 50% 0, #000 98%, transparent) 0 100% / 10cqw 5cqw repeat-x,
-    linear-gradient(#000, #000) top / 100% calc(100% - 5cqw) no-repeat;
-}
-/* the mask would clip a filter on the same element, so the gold edge and shadow go on a wrapper */
-.valance-edge {
-  filter: drop-shadow(0 0.6cqw 0 #c9a45c) drop-shadow(0 1.6cqw 1.6cqw rgb(0 0 0 / 0.5));
 }
 /* Firework: blooms out from a point, glows, then fades; stagger with animation-delay.
    Loop classes use longhands so Tailwind [animation-delay:…] utilities can still apply. */
