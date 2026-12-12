@@ -43,7 +43,7 @@ export default function Dining({ dayId }) {
 
   return (
     <section ref={root} className="px-4 pt-4">
-      <p className="text-center font-serif text-base italic text-accent">
+      <p className="text-center font-caps text-[13px] font-semibold tracking-[0.12em] text-accent">
         {day.weekday}, {day.day}
         <sup>{day.sup}</sup> {day.month}
       </p>
@@ -56,17 +56,17 @@ export default function Dining({ dayId }) {
             <article
               key={`${dayId}-${i}`}
               data-menu={i}
-              className={`m-card overflow-hidden rounded-[20px] bg-white ring-1 transition-shadow duration-300 ${
-                isOpen ? "ring-sky-2 shadow-[0_18px_40px_-24px_rgba(30,47,79,0.6)]" : "ring-sky"
+              className={`m-card frame overflow-hidden rounded-[20px] bg-paper ring-1 transition-shadow duration-300 ${
+                isOpen ? "ring-gold/60 shadow-[0_18px_40px_-24px_rgba(62,11,12,0.6)]" : "ring-sand/80"
               }`}
             >
               <button onClick={() => toggle(i)} className="flex w-full items-center gap-3 px-3 py-3 text-left" aria-expanded={isOpen}>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky text-primary">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-t-[14px] rounded-b-lg bg-cream text-primary">
                   <Icon name={mealIcon(m.meal)} className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-[17px] font-semibold leading-tight text-ink">{m.meal}</span>
-                  <span className="label block text-[8px] text-mauve">
+                  <span className="block font-serif text-[18px] font-bold leading-tight text-ink">{m.meal}</span>
+                  <span className="label block text-[8px] text-umber">
                     {m.time} · {v.name}
                   </span>
                 </span>
@@ -77,12 +77,11 @@ export default function Dining({ dayId }) {
 
               <div className="acc" data-open={isOpen}>
                 <div>
-                  <div className="border-t border-dashed border-sky-2 px-4 pb-4 pt-3">
+                  <div className="border-t border-dashed border-gold/50 px-4 pb-4 pt-3">
                     {m.tags?.length > 0 && (
                       <div className="mb-3 flex gap-2">
                         {m.tags.map((t) => (
-                          <span key={t} className={`label rounded-full px-2.5 py-1 text-[8px] ${t === "jain" ? "bg-sage/25 text-[#56806a]" : "bg-accent/15 text-accent"}`}>
-                            
+                          <span key={t} className={`label rounded-full px-2.5 py-1 text-[8px] ${t === "jain" ? "bg-forest/12 text-forest" : "bg-primary/10 text-primary"}`}>
                             {mealLabels[t]}
                           </span>
                         ))}
@@ -92,7 +91,7 @@ export default function Dining({ dayId }) {
                       <div key={s.name} className="mb-3 last:mb-0">
                         <p className="label mb-1 flex items-center gap-2 text-[9.5px] text-primary">
                           {s.name}
-                          <span className="h-px flex-1 bg-sky-2" />
+                          <span className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
                         </p>
                         <ul>
                           {s.items.map((it) => (

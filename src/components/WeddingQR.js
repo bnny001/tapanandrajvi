@@ -14,11 +14,11 @@ function sealPath(r) {
 
 /**
  * Custom-styled QR code (server component, pure SVG):
- * - round "pearl" modules in a navy gradient
+ * - rounded modules in deep maroon
  * - rounded frame finder eyes with a solid pearl centre
- * - navy wax seal with gold "YK" in the middle (error correction H keeps it scannable)
+ * - gold wax seal with the couple's initials in the middle (error correction H keeps it scannable)
  */
-export default function WeddingQR({ url, className = "", id = "yk" }) {
+export default function WeddingQR({ url, className = "", id = "tr", initials = "TR" }) {
   const qr = QRCode.create(url, { errorCorrectionLevel: "H" });
   const n = qr.modules.size;
   const data = qr.modules.data;
@@ -57,13 +57,13 @@ export default function WeddingQR({ url, className = "", id = "yk" }) {
     >
       <defs>
         <linearGradient id={`${id}-ink`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1e2f4f" />
-          <stop offset="1" stopColor="#1e2f4f" />
+          <stop offset="0" stopColor="#4a0709" />
+          <stop offset="1" stopColor="#3d0c0d" />
         </linearGradient>
         <radialGradient id={`${id}-wax`} cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#4d6fa3" />
-          <stop offset="0.55" stopColor="#2c4673" />
-          <stop offset="1" stopColor="#1b2d4d" />
+          <stop offset="0" stopColor="#f4dca6" />
+          <stop offset="0.55" stopColor="#c9a05a" />
+          <stop offset="1" stopColor="#8e6a2f" />
         </radialGradient>
       </defs>
 
@@ -77,17 +77,17 @@ export default function WeddingQR({ url, className = "", id = "yk" }) {
       <g transform={`translate(${c} ${c})`}>
         <circle r={sealR + 0.9} fill="#ffffff" />
         <path d={sealPath(sealR)} fill={`url(#${id}-wax)`} />
-        <circle r={sealR * 0.74} fill="none" stroke="#d9bd86" strokeWidth={0.14} />
+        <circle r={sealR * 0.74} fill="none" stroke="#6a0a0c" strokeOpacity={0.6} strokeWidth={0.14} />
         <text
           y={sealR * 0.3}
           textAnchor="middle"
-          fontFamily="var(--font-serif), Georgia, serif"
-          fontWeight="600"
-          fontSize={sealR * 0.86}
-          fill="#e4c993"
+          fontFamily="var(--font-caps), Georgia, serif"
+          fontWeight="700"
+          fontSize={sealR * 0.78}
+          fill="#6a0a0c"
           letterSpacing="0.05"
         >
-          YK
+          {initials}
         </text>
         <ellipse cx={-sealR * 0.32} cy={-sealR * 0.45} rx={sealR * 0.3} ry={sealR * 0.12} fill="#fff" opacity="0.2" transform="rotate(-30)" />
       </g>
