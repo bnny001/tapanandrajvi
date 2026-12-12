@@ -15,9 +15,9 @@ const BEADS = Array.from({ length: 30 }, (_, i) => {
   return [24 + 19.6 * Math.cos(t), 24 + 19.6 * Math.sin(t)];
 });
 
-export function Medallion({ icon, live = false }) {
+export function Medallion({ icon, live = false, size = 42 }) {
   return (
-    <span className="relative grid h-[52px] w-[52px] shrink-0 place-items-center">
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full drop-shadow-[0_2px_3px_rgba(110,75,25,0.3)]" aria-hidden>
         <defs>
           <radialGradient id="med-fill" cx="40%" cy="35%" r="70%">
@@ -37,7 +37,7 @@ export function Medallion({ icon, live = false }) {
         <circle cx="24" cy="24" r="16.8" fill="none" stroke="url(#med-gold)" strokeWidth="1.1" />
         <circle cx="24" cy="24" r="15.2" fill="none" stroke="url(#med-gold)" strokeWidth="0.5" strokeOpacity="0.7" />
       </svg>
-      <Icon name={icon} className={`relative h-[20px] w-[20px] ${live ? "text-gold-soft" : "text-[#8c6424]"}`} strokeWidth={1.6} />
+      <Icon name={icon} style={{ width: size * 0.385, height: size * 0.385 }} className={`relative ${live ? "text-gold-soft" : "text-[#8c6424]"}`} strokeWidth={1.6} />
     </span>
   );
 }

@@ -66,7 +66,7 @@ const ICONS = {
   arrow: ArrowUpRight,
 };
 
-export default function Icon({ name, className = "h-5 w-5", strokeWidth = 1.5, filled = false }) {
+export default function Icon({ name, className = "h-5 w-5", strokeWidth = 1.5, filled = false, style }) {
   const Glyph = ICONS[name] ?? Sparkles;
-  return <Glyph className={className} strokeWidth={strokeWidth} fill={filled ? "currentColor" : "none"} aria-hidden />;
+  return <Glyph className={className} style={style} strokeWidth={strokeWidth} fill={filled ? "currentColor" : "none"} aria-hidden />;
 }

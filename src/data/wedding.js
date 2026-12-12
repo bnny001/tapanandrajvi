@@ -23,10 +23,10 @@ export const couple = {
 
 // DUMMY numbers: replace with real ones.
 export const contacts = [
-  { label: "Wedding Planner", sub: "RSVP & any help", phone: "+91 98765 43210" },
-  { label: "Hospitality Desk", sub: "Rooms, travel, cabs", phone: "+91 98765 43211" },
-  { label: "Help Desk", sub: "Dial from your room phone", phone: "9", short: true },
-  { label: "Reception · ITC Mementos", sub: "Dial from your room phone", phone: "0", short: true },
+  { label: "Wedding Planner", sub: "RSVP & any help", phone: "+91 98765 43210", icon: "heart" },
+  { label: "Hospitality Desk", sub: "Rooms, travel, cabs", phone: "+91 98765 43211", icon: "luggage" },
+  { label: "Help Desk", sub: "Dial from your room phone", phone: "9", short: true, icon: "phone" },
+  { label: "Reception · ITC Mementos", sub: "Dial from your room phone", phone: "0", short: true, icon: "home" },
 ];
 
 // DUMMY map links: every venue points at the hotel until exact pins arrive.
