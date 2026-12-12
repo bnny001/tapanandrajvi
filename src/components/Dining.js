@@ -47,8 +47,10 @@ export function DiningHeader() {
       <Art name="palace" w={42} shadow={false} className="v-in bottom-[27cqw] left-[29cqw]" />
       <Art name="banana-big" w={17} shadow="soft" className="v-in bottom-[27cqw] left-[5cqw]" loop="sway-b" />
       <Art name="banana-small" w={13} shadow="soft" flip className="v-in bottom-[27cqw] right-[6cqw]" loop="sway-b [animation-delay:-3s]" />
-      <Art name="firework-a" w={11} shadow={false} className="left-[17cqw] top-[24cqw]" loop="burst" />
-      <Art name="firework-b" w={13} shadow={false} className="right-[24cqw] top-[47cqw]" loop="burst [animation-delay:-1.6s]" />
+      {/* fireworks high in the sky: either side of the title and in the crown */}
+      <Art name="firework-a" w={12} shadow={false} className="left-[19cqw] top-[30cqw]" loop="burst" />
+      <Art name="firework-b" w={13} shadow={false} className="right-[19cqw] top-[27cqw]" loop="burst [animation-delay:-1.1s]" />
+      <Art name="firework-a" w={8} shadow={false} className="left-[46cqw] top-[9cqw]" loop="burst [animation-delay:-2.2s]" />
 
       {/* the marble terrace and its lattice railing */}
       <div className="v-in absolute inset-x-[6cqw] bottom-[17cqw] h-[11cqw] bg-[linear-gradient(180deg,#f3e6c8,#dcc493_70%,#b8955a)] shadow-[inset_0_0.5cqw_0_#c9a45c]" />
