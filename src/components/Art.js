@@ -28,11 +28,11 @@ const SHADOW = {
   deep: "drop-shadow(1.1cqw 2cqw 1.6cqw rgb(12 3 2 / 0.75)) drop-shadow(0.3cqw 0.4cqw 0.3cqw rgb(12 3 2 / 0.5))",
   water: "drop-shadow(0 0.9cqw 0.8cqw rgb(3 10 18 / 0.75))",
 };
-export function Art({ name, w, h, className = "", loop = "", shadow = "soft", flip = false }) {
+export function Art({ name, w, h, className = "", loop = "", shadow = "soft", flip = false, style }) {
   return (
     <span
       className={`absolute block ${className}`}
-      style={{ width: `${w}cqw`, height: h ? `${h}cqw` : undefined, filter: shadow ? SHADOW[shadow] : undefined }}
+      style={{ width: `${w}cqw`, height: h ? `${h}cqw` : undefined, filter: shadow ? SHADOW[shadow] : undefined, ...style }}
       aria-hidden
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
