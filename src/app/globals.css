@@ -289,3 +289,15 @@ body {
     border-radius: 0;
   }
 }
+
+/* Under the day poster: a gold rule with small gold drops hanging from it */
+.lace {
+  background:
+    linear-gradient(#a8853c, #e8cd8a 50%, #a8853c) top / 100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cg fill='%23c4a259'%3E%3Cpath d='M7 1.5c1.7 1.8 1.9 3.8 0 6.6-1.9-2.8-1.7-4.8 0-6.6z'/%3E%3Ccircle cx='3.6' cy='3.2' r='1.15'/%3E%3Ccircle cx='10.4' cy='3.2' r='1.15'/%3E%3Ccircle cx='7' cy='10' r='0.9'/%3E%3C/g%3E%3C/svg%3E") 0 3px / 14px 12px repeat-x;
+}
+
+/* Itinerary rail: a little gold chain. .chain-lit is the same chain in deeper gold,
+   revealed (clip-path) as you scroll so the links never stretch. */
+.chain { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cellipse cx='4' cy='3.4' rx='2.5' ry='3' fill='none' stroke='%23dcc58e' stroke-width='1.2'/%3E%3Crect x='3.2' y='6.4' width='1.6' height='5.2' rx='0.8' fill='none' stroke='%23dcc58e' stroke-width='0.9'/%3E%3C/svg%3E") center top / 8px 12px repeat-y; }
+.chain-lit { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cellipse cx='4' cy='3.4' rx='2.5' ry='3' fill='none' stroke='%23b08636' stroke-width='1.2'/%3E%3Crect x='3.2' y='6.4' width='1.6' height='5.2' rx='0.8' fill='none' stroke='%23b08636' stroke-width='0.9'/%3E%3C/svg%3E") center top / 8px 12px repeat-y; }

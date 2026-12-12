@@ -31,15 +31,15 @@ export default function DayPoster({ dayId, ready }) {
 
   useEffect(() => {
     if (slides.length < 2) return;
-    const id = setInterval(() => setIdx((i) => (i + 1) % slides.length), 5500);
+    const id = setInterval(() => setIdx((i) => (i + 1) % slides.length), 3500);
     return () => clearInterval(id);
   }, [dayId, slides.length]);
 
   useGSAP(
     () => {
       if (!ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      gsap.from(".p-line", { y: 14, opacity: 0, duration: 0.7, stagger: 0.09, ease: "power3.out" });
-      gsap.fromTo(".p-img", { scale: 1.08 }, { scale: 1, duration: 6, ease: "power1.out" });
+      gsap.from(".p-line", { opacity: 0, duration: 0.9, stagger: 0.06, ease: "power1.out" });
+      gsap.fromTo(".p-img", { scale: 1.08 }, { scale: 1, duration: 4.5, ease: "power1.out" });
     },
     { scope: root, dependencies: [dayId, idx, ready], revertOnUpdate: true }
   );
@@ -49,6 +49,7 @@ export default function DayPoster({ dayId, ready }) {
   const dateLine = `Day ${String(dayIndex + 1).padStart(2, "0")} · ${day.weekday}, ${day.day}${day.sup} ${day.month.replace(" ", "uary, ")}`;
 
   return (
+    <>
     <header ref={root} className="relative aspect-[756/545] w-full overflow-hidden bg-forest">
       {slides.map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
@@ -56,7 +57,7 @@ export default function DayPoster({ dayId, ready }) {
           key={s.poster}
           src={s.poster}
           alt=""
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ${i === idx ? "p-img opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1200ms] ease-in-out ${i === idx ? "p-img opacity-100" : "opacity-0"}`}
         />
       ))}
       {/* darken the floor so the words read */}
@@ -89,6 +90,9 @@ export default function DayPoster({ dayId, ready }) {
         </div>
       )}
     </header>
+    {/* gold edge with a row of small hanging drops, as on the invitation */}
+    <div className="lace h-[15px] bg-[#fbf4e6]" aria-hidden />
+    </>
   );
 }
 

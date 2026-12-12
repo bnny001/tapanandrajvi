@@ -23,11 +23,11 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
       gsap.from(".d-head", { y: 20, opacity: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" });
 
-      // Rail draws as you scroll
+      // Rail fills as you scroll, reaching the last card at the very bottom of the page
       gsap.fromTo(
         ".t-progress",
-        { scaleY: 0 },
-        { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".t-list", start: "top 70%", end: "bottom 60%", scrub: 0.6 } }
+        { clipPath: "inset(0 0 100% 0)" },
+        { clipPath: "inset(0 0 0% 0)", ease: "none", scrollTrigger: { trigger: ".t-list", start: "top 75%", end: "max", scrub: 0.6 } }
       );
 
       // Cards glide in from the right as they enter
@@ -63,8 +63,8 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
       {/* Timeline */}
       <ol className="t-list relative mt-4 pl-7">
-        <span className="absolute bottom-8 left-[7px] top-8 w-[6px] border-x border-[#e3cf9c]" aria-hidden />
-        <span className="t-progress absolute bottom-8 left-[7px] top-8 w-[6px] origin-top border-x border-[#c49a4e]" aria-hidden />
+        <span className="chain absolute bottom-3 left-[6px] top-0 w-[8px]" aria-hidden />
+        <span className="t-progress chain-lit absolute bottom-3 left-[6px] top-0 w-[8px]" aria-hidden />
 
         {day.events.map((ev, i) => {
           const key = `${day.id}-${i}`;
@@ -79,14 +79,14 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
 
           return (
             <li key={key} className="t-item relative pb-3">
-              {/* gold ring on the rail */}
+              {/* double gold ring on the chain */}
               <span
-                className={`t-dot absolute -left-7 top-[38px] z-10 h-[20px] w-[20px] rounded-full border-2 shadow-[0_1px_3px_rgba(90,55,10,0.35)] ${
-                  isLive ? "live-ring border-primary bg-gold-soft" : isPast ? "border-sand bg-[#fbf4e6]" : "border-[#c49a4e] bg-[#fffaf0]"
+                className={`t-dot absolute -left-7 top-[36px] z-10 grid h-[22px] w-[22px] -translate-x-px place-items-center rounded-full border-[2.5px] bg-[#fbf4e6] shadow-[0_1px_3px_rgba(90,55,10,0.35)] ${
+                  isLive ? "live-ring border-primary" : isPast ? "border-[#dcc58e]" : "border-[#b08636]"
                 }`}
                 aria-hidden
               >
-                <span className="absolute inset-[3px] rounded-full border border-[#c49a4e]/50" />
+                <span className={`h-[12px] w-[12px] rounded-full border-2 ${isLive ? "border-primary bg-gold-soft" : isPast ? "border-[#dcc58e]" : "border-[#b08636]"}`} />
               </span>
 
               <div
@@ -96,7 +96,7 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                 onClick={toggle}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())}
                 style={CARD}
-                className={`t-card cursor-pointer rounded-[6px] px-[24px] py-[18px] transition-[filter] duration-300 active:scale-[0.985] ${
+                className={`t-card cursor-pointer px-[20px] py-[16px] transition-[filter] duration-300 active:scale-[0.985] ${
                   isLive
                     ? "drop-shadow-[0_8px_16px_rgba(122,16,20,0.35)]"
                     : "drop-shadow-[0_6px_10px_rgba(110,75,25,0.16)]"
@@ -189,26 +189,19 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
   );
 }
 
-// The card art from /img/card-frame.webp (1052x288): the filigree corners keep their size,
-// the plain edges and middle stretch to fit the card.
+// /img/card-frame.webp (1050x300): notched corners with a double gold line and filigree
+// top-right and bottom-left. The 130px corners keep their size; edges and middle stretch.
 const CARD = {
   borderStyle: "solid",
   borderWidth: 0,
-  borderImage: "url(/img/card-frame.webp) 80 100 fill / 27px 34px stretch",
+  borderImage: "url(/img/card-frame.webp) 130 fill / 40px stretch",
 };
 
-// Scalloped gold medallion, as on the card art, with the event's icon inside
-const LOBES = 14;
-const SCALLOP = (() => {
-  const c = 24, r = 21.5, bump = 2.2;
-  let d = "";
-  for (let i = 0; i <= LOBES * 8; i++) {
-    const t = (i / (LOBES * 8)) * Math.PI * 2;
-    const rr = r + bump * Math.abs(Math.cos((t * LOBES) / 2));
-    d += `${i ? "L" : "M"}${(c + rr * Math.cos(t)).toFixed(2)} ${(c + rr * Math.sin(t)).toFixed(2)}`;
-  }
-  return d + "Z";
-})();
+// Beaded gold medallion with the event's icon inside
+const BEADS = Array.from({ length: 30 }, (_, i) => {
+  const t = (i / 30) * Math.PI * 2;
+  return [24 + 19.6 * Math.cos(t), 24 + 19.6 * Math.sin(t)];
+});
 
 function Medallion({ icon, live }) {
   return (
@@ -225,9 +218,12 @@ function Medallion({ icon, live }) {
             <stop offset="1" stopColor="#8c6424" />
           </linearGradient>
         </defs>
-        <path d={SCALLOP} fill={live ? "#7a1014" : "url(#med-fill)"} stroke="url(#med-gold)" strokeWidth="1.6" />
-        <circle cx="24" cy="24" r="16.5" fill="none" stroke="url(#med-gold)" strokeWidth="1" />
-        <circle cx="24" cy="24" r="14.8" fill="none" stroke="url(#med-gold)" strokeWidth="0.5" strokeOpacity="0.7" />
+        <circle cx="24" cy="24" r="22.6" fill={live ? "#7a1014" : "url(#med-fill)"} stroke="url(#med-gold)" strokeWidth="1.3" />
+        {BEADS.map(([x, y], i) => (
+          <circle key={i} cx={x.toFixed(2)} cy={y.toFixed(2)} r="1.05" fill="url(#med-gold)" />
+        ))}
+        <circle cx="24" cy="24" r="16.8" fill="none" stroke="url(#med-gold)" strokeWidth="1.1" />
+        <circle cx="24" cy="24" r="15.2" fill="none" stroke="url(#med-gold)" strokeWidth="0.5" strokeOpacity="0.7" />
       </svg>
       <Icon name={icon} className={`relative h-[20px] w-[20px] ${live ? "text-gold-soft" : "text-[#8c6424]"}`} strokeWidth={1.6} />
     </span>
