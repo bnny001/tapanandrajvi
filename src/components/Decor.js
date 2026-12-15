@@ -1,4 +1,4 @@
-// Decorative SVGs: Mughal arches, lotus posies, gold dividers and petals.
+// Decorative SVGs: Mughal arches, lotus posies, and gold dividers.
 // Everything is deterministic (no Math.random) so server & client markup match.
 
 export const ARCH_PATH =
@@ -84,27 +84,3 @@ export function Divider({ className = "", tone = "var(--color-accent)" }) {
 // Mughal multifoil arch outline (viewBox 0 0 100 60): used to crown day banners & cards.
 export const FOIL_ARCH =
   "M0,60 L0,34 C0,26 6,22 12,21 C14,15 20,12 26,13 C29,7 35,4 41,5 C44,1 47,0 50,0 C53,0 56,1 59,5 C65,4 71,7 74,13 C80,12 86,15 88,21 C94,22 100,26 100,34 L100,60";
-
-export function Petals({ count = 8 }) {
-  const cfg = [
-    [6, 14, 0], [18, 18, 4], [31, 12, 8], [47, 20, 2],
-    [59, 16, 11], [72, 13, 6], [84, 19, 9], [93, 15, 13],
-  ].slice(0, count);
-  return (
-    <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden" aria-hidden>
-      {cfg.map(([left, dur, delay], i) => (
-        <span
-          key={i}
-          className="petal"
-          style={{
-            left: `${left}%`,
-            animationDuration: `${dur}s`,
-            animationDelay: `-${delay}s`,
-            scale: i % 2 ? "0.75" : "1",
-            opacity: i % 3 === 0 ? 0.5 : 0.75,
-          }}
-        />
-      ))}
-    </div>
-  );
-}

@@ -15,7 +15,6 @@ import Venues from "./Venues";
 import Dining, { DiningHeader } from "./Dining";
 import BottomNav from "./BottomNav";
 import ContactSheet from "./ContactSheet";
-import { Petals } from "./Decor";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -62,7 +61,6 @@ export default function WeddingApp() {
   return (
     <>
       <Intro onOpen={() => setReady(true)} />
-      <Petals />
 
       <div ref={main} className={`paper relative z-10 mx-auto min-h-dvh overflow-x-clip max-w-[480px] ${tab === "home" ? "" : "pb-[92px]"} shadow-[0_0_60px_rgba(62,11,12,0.12)]`}>
         {tab === "dining" && <DiningHeader />}

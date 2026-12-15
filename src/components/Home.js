@@ -4,17 +4,22 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { couple } from "@/data/wedding";
-import { Divider } from "./Decor";
 import { LiveBanner } from "./Itinerary";
-import { Arch, Art } from "./Art";
 
 gsap.registerPlugin(useGSAP);
 
-// Home = the invitation's last page, rebuilt from separate pieces:
-// CSS walls and ledge, the velvet dome and painted water, and the cut-out artwork in /img/art.
-// Every word is live text. Units are cqw (% of screen width): the floor and pond are
-// anchored to the bottom, the walls and arch crown to the top, and the arch body
-// stretches in between, so taller phones simply get a taller arch.
+// Home = the invitation's first page (after the cover), exactly as printed: rendered from the client's
+// 8x11 artwork (design/invitation-8x11.eps), its lettering included.
+// The card is 1281 x 1761, a little wider than a phone screen; its pond carries on below
+// it down to the menu, with the countdown floating on the water.
+
+const NAV = "(84px + env(safe-area-inset-bottom))"; // room the fixed menu bar takes
+const WATER = "76px"; // open water kept between the card and the menu
+// The card is drawn as large as the screen allows, so only a strip of water shows: wider
+// than the screen if need be, trimming at most 6% off each side (the outer window edges).
+const CARD_W = `clamp(100cqw, (100cqh - ${NAV} - ${WATER}) * 1281 / 1761, 113cqw)`;
+const CARD_H = `(${CARD_W} * 1761 / 1281)`;
+const FREE = `(100cqh - ${CARD_H} - ${NAV})`; // pond showing between the card and the menu
 
 export default function Home({ ready, live, onGo }) {
   const root = useRef(null);
@@ -25,91 +30,59 @@ export default function Home({ ready, live, onGo }) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .from(".s-arch", { opacity: 0, y: 24, duration: 1.1 }, 0)
-        .from(".s-garland", { yPercent: -40, opacity: 0, duration: 1.2 }, 0.2)
-        .from(".s-jharokha", { x: 40, opacity: 0, duration: 1.1 }, 0.2)
-        .from(".s-left", { x: -60, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.3)
-        .from(".s-right", { x: 60, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.3)
-        .from(".s-peacock", { y: 18, opacity: 0, duration: 1 }, 0.6)
-        .from(".s-float", { y: 10, opacity: 0, duration: 0.8, stagger: 0.06 }, 0.7)
-        .from(".s-line", { y: 14, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.8)
-        .from(".s-live", { y: 16, opacity: 0, duration: 0.7 }, 1.3);
+        .from(".s-card", { opacity: 0, scale: 1.04, duration: 1.2 }, 0)
+        .from(".s-live", { y: 16, opacity: 0, duration: 0.7 }, 0.8);
     },
     { scope: root, dependencies: [ready] }
   );
 
   return (
-    // The scene needs a height of 224 widths. On a screen shorter than that it is narrowed until it
-    // fits (keeping its proportions), so Home never scrolls; the wall and the pond carry on to the edges.
-    <div ref={root} className="wall-green relative h-dvh overflow-hidden [container-type:size]">
-      <div className="water absolute inset-x-0 bottom-0 h-[calc(min(100cqw,100cqh/2.24)*0.45)]" />
-      <div className="relative mx-auto h-full w-[min(100cqw,100cqh/2.24)] [container-type:inline-size]">
-      <section className="wall-green relative h-full overflow-hidden">
-        {/* left: gold-vine border strip and the maroon/ivory checker wall */}
-        <div className="vine-border absolute bottom-[56.6cqw] left-0 top-0 w-[4cqw]" />
-        <div className="wall-checker absolute bottom-[56.6cqw] left-[4cqw] top-0 w-[41cqw]" />
-        {/* the second, deeper arch opening under the checker wall */}
-        <Arch className="s-arch bottom-[56.6cqw] left-[4cqw] h-[70cqw]" width={58} dim />
+    <div ref={root} className="relative h-dvh overflow-hidden bg-[#26372d] [container-type:size]">
+      {/* the pond, continued below the card down to the menu: open water from the same
+          painting's larger page, faded in over the card's foot */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 z-10 [mask-image:linear-gradient(transparent,#000_6cqw)]"
+        style={{
+          top: `calc(${CARD_H} - 6cqw)`,
+          background: `url(/img/psd/home-pond.webp) 50% 0 / calc(${CARD_W}) auto repeat-y`,
+        }}
+      />
+      <div aria-hidden className="pond-ripple absolute z-10 inset-x-0 bottom-0" style={{ top: `calc(${CARD_H} * 0.9)` }} />
 
-        {/* the main arch */}
-        <Arch className="s-arch bottom-[56.6cqw] left-[19cqw] top-[14cqw]" width={60} />
-
-        {/* right: carved jharokha window, standing in front of the arch's edge */}
-        <Art name="jharokha" w={30} shadow="deep" className="s-jharokha left-[76cqw] top-[19cqw]" />
-
-        {/* jasmine vine hanging from the top-left corner */}
-        <Art name="garland-corner" w={33} shadow="deep" className="s-garland -top-[1cqw] left-[3cqw]" />
-
-        {/* ── live text inside the arch ── */}
-        <div className="absolute bottom-[107cqw] left-[22cqw] right-[24cqw] top-[31cqw] z-20 flex flex-col items-center text-center">
-          <p className="s-line font-caps text-[2.1cqw] font-semibold tracking-[0.14em] text-[#e6c483]">|| Shri Ganeshay Namah ||</p>
-          <div className="flex flex-1 flex-col items-center justify-center py-[2cqw]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/motif-gold.webp" alt="" className="s-line h-[14cqw] w-auto" />
-            <p className="s-line mt-[2.6cqw] font-caps text-[2.6cqw] font-semibold tracking-[0.16em] text-[#e6c483]">With love</p>
-            <h1 className="mt-[1cqw] font-script font-bold leading-[0.95]">
-              <span className="s-line gold-text block text-[8.2cqw]">{couple.groom}</span>
-              <span className="s-line block font-serif text-[5cqw] font-medium italic text-[#e6c483]">&amp;</span>
-              <span className="s-line gold-text block text-[8.2cqw]">{couple.bride}</span>
-            </h1>
-            <p className="s-line mt-[2.4cqw] font-caps text-[2.75cqw] font-semibold tracking-[0.08em] text-[#efd59f]">{couple.dateLine}</p>
-            <p className="s-line mt-[0.6cqw] font-caps text-[2.75cqw] font-semibold tracking-[0.1em] text-[#efd59f]/90">{couple.location}</p>
-            <Divider className="s-line mt-[1.6cqw] scale-[0.8]" tone="#e6c483" />
-          </div>
-          <button onClick={() => onGo("itinerary")} className="s-live block w-full text-left" aria-label="Open the itinerary">
-            <LiveBanner live={live} centered />
-          </button>
-        </div>
-
-        {/* right side greenery behind the railing */}
-        <Art name="banana-small" w={32} className="s-right -right-[6cqw] bottom-[53cqw]" loop="sway-b [animation-delay:-3s]" />
-        <Art name="lotus-plant-a" w={15} className="s-right bottom-[55.5cqw] left-[69cqw]" loop="sway-b [animation-delay:-1s]" />
-        <Art name="lattice" w={27} shadow="deep" className="s-right -right-[3cqw] bottom-[56cqw]" />
-
-        {/* peacock on its carved pedestal, lotuses beside it */}
-        <Art name="lotus-plant-a" w={19} className="s-right bottom-[55.5cqw] left-[55cqw]" loop="sway-b [animation-delay:-4s]" />
-        <Art name="lotus-plant-b" w={19} className="s-right bottom-[55cqw] left-[62cqw]" loop="sway-b [animation-delay:-2.5s]" />
-        <Art name="pedestal" w={16} h={29} shadow="deep" className="s-peacock bottom-[56cqw] left-[44cqw]" />
-        <Art name="peacock" w={28} shadow="deep" className="s-peacock bottom-[52.6cqw] left-[31.8cqw]" />
-
-        {/* frieze + stone ledge */}
-        <div className="frieze absolute inset-x-0 bottom-[50.8cqw] h-[5.8cqw]" />
-        <div className="ledge absolute inset-x-0 bottom-[45cqw] h-[5.8cqw]" />
-
-        {/* the pond: painted water with lily pads and reflections */}
-        <div className="water absolute inset-x-0 bottom-0 h-[45cqw] overflow-hidden" />
-        <Art name="fountain" w={32} shadow="water" className="s-right bottom-[32cqw] left-[67cqw]" loop="shimmer" />
-
-        {/* left banana plant */}
-        <Art name="banana-big" w={46} shadow="deep" className="s-left -left-[9cqw] bottom-[34cqw]" loop="sway-b" />
-        {/* lotus bush in the front-left corner of the pond: leafy plants overlapped
-            so leaves fill the gaps between the flowers */}
-        <Art name="lotus-plant-b" w={22} flip className="s-left bottom-[24cqw] -left-[4cqw]" loop="sway-b [animation-delay:-1s]" />
-        <Art name="lotus-plant-a" w={20} className="s-left bottom-[17cqw] left-[3cqw]" loop="sway-b [animation-delay:-2s]" />
-        <Art name="lotus-plant-b" w={22} className="s-left bottom-[15cqw] left-[9cqw]" loop="sway-b [animation-delay:-3.5s]" />
-        <Art name="lotus-plant-b" w={18} flip className="s-left bottom-[13cqw] -left-[2cqw]" loop="sway-b" />
-      </section>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/img/psd/home-card.webp"
+        alt=""
+        draggable={false}
+        className="s-card absolute top-0 block max-w-none select-none"
+        style={{ width: `calc(${CARD_W})`, height: `calc(${CARD_H})`, left: `calc(50% - ${CARD_W} / 2)` }}
+      />
+      {/* the card's words, for screen readers (the printed lettering is part of the picture) */}
+      <div className="sr-only">
+        <p>Shri Ganeshay Namah</p>
+        <p>
+          With the divine blessings of Pithad Maa, we invite you to share with us a celebration of love &amp;
+          commitment on the joyous occasion of the wedding ceremony of
+        </p>
+        <h1>
+          {couple.groom} (son of Anju ben &amp; Devshi bhai Bhatu) &amp; {couple.bride} (daughter of Vijya ben
+          &amp; Kishor bhai Chavda)
+        </h1>
+        <p>
+          {couple.dateLine}, {couple.location}
+        </p>
       </div>
+
+      {/* the countdown: centred on the open water when there is room, else on the card's own pond */}
+      <button
+        onClick={() => onGo("itinerary")}
+        aria-label="Open the itinerary"
+        className="s-live absolute left-1/2 z-20 block w-[min(78%,340px)] -translate-x-1/2"
+        style={{ bottom: `calc(${NAV} + max(10px, (${FREE} - 64px) / 2))` }}
+      >
+        <LiveBanner live={live} centered />
+      </button>
     </div>
   );
 }

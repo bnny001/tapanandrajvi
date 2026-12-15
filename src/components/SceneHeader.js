@@ -7,10 +7,31 @@ import { Arch, Art } from "./Art";
 
 gsap.registerPlugin(useGSAP);
 
-// Page header scene shared by Venues and Dining: the damask wall, the velvet dome, carved
-// pillars half off each edge with garlands and lanterns, flowers at their feet, and the
+// Page header scene shared by Venues and Dining, a third of the screen: the damask wall, the velvet dome,
+// carved pillars half off each edge with lanterns, flowers at their feet, and the
 // maroon vine band below. `wide` tucks the dome's sides behind the pillars. Children go inside the dome (position them in cqw);
 // give dome art the class "v-in" and text lines "v-line" to animate them in.
+// Carved pillar, full height and half off the edge: the capital and base keep their shape,
+// only the fluted shaft stretches
+const PILLAR = { w: 40, top: 38, bottom: 81 };
+function Pillar({ side, w = 18.6 }) {
+  const k = w / PILLAR.w;
+  return (
+    <div
+      aria-hidden
+      className="v-side absolute inset-y-0"
+      style={{
+        [side]: `${-w / 2}cqw`,
+        width: `${w}cqw`,
+        borderStyle: "solid",
+        borderWidth: `${PILLAR.top * k}cqw 0 ${PILLAR.bottom * k}cqw`,
+        borderImage: `url(/img/art/pillar-carved.webp) ${PILLAR.top} 0 ${PILLAR.bottom} fill / ${PILLAR.top * k}cqw 0 ${PILLAR.bottom * k}cqw stretch`,
+        filter: "drop-shadow(1cqw 1.6cqw 1.6cqw rgb(12 3 2 / 0.7))",
+      }}
+    />
+  );
+}
+
 export default function SceneHeader({ children, wide = false }) {
   const root = useRef(null);
 
@@ -30,20 +51,17 @@ export default function SceneHeader({ children, wide = false }) {
 
   return (
     <div ref={root} className="[container-type:inline-size]">
-      <header className="wall-green relative h-[92cqw] overflow-hidden">
+      <header className="page-header wall-green relative overflow-hidden">
         <Arch
-          className={`v-arch bottom-0 top-[4cqw] ${wide ? "left-[6cqw]" : "left-[22cqw]"}`}
+          className={`v-arch bottom-0 top-[2cqw] ${wide ? "left-[6cqw]" : "left-[22cqw]"}`}
           width={wide ? 88 : 56} // wide: the dome's sides tuck behind the pillars
         />
         {children}
 
-        {/* carved pillars, full height and half off the edges; garlands start from them */}
-        <Art name="pillar" w={18.6} h={92} shadow="deep" className="v-side -left-[9.3cqw] top-0" />
-        <Art name="pillar" w={18.6} h={92} flip shadow="deep" className="v-side -right-[9.3cqw] top-0" />
-        <Art name="garland-corner" w={27} className="v-hang left-[7cqw] top-[1cqw]" />
-        <Art name="garland-corner" w={27} flip className="v-hang right-[7cqw] top-[1cqw]" />
-        <Art name="lantern" w={7} className="v-hang left-[12cqw] top-[12cqw]" loop="swing" />
-        <Art name="lantern-big" w={7.5} className="v-hang right-[12cqw] top-[12cqw]" loop="swing [animation-delay:-2s]" />
+        <Pillar side="left" />
+        <Pillar side="right" />
+        <Art name="lantern" w={7} className="v-hang left-[11cqw] -top-[1cqw]" loop="swing" />
+        <Art name="lantern-big" w={7.5} className="v-hang right-[11cqw] -top-[1cqw]" loop="swing [animation-delay:-2s]" />
 
         {/* flowers at the pillars' feet */}
         <Art name="lotus-plant-b" w={20} className="v-flower -left-[5cqw] bottom-0" loop="sway-b" />

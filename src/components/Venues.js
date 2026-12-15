@@ -56,20 +56,20 @@ export default function Venues() {
     <section ref={root} className="[container-type:inline-size]">
       {/* the hotel: Udaipur's palace among its cypress trees, at the foot of the dome */}
       <SceneHeader>
-        <Art name="palace-trees" w={53} shadow={false} className="v-in bottom-[0.6cqw] left-[23.5cqw]" />
-        <div className="absolute inset-x-[24cqw] top-[29cqw] text-center">
+        <Art name="palace-trees" w={48} shadow={false} className="v-in bottom-[0.6cqw] left-[26cqw]" />
+        <div className="absolute inset-x-[24cqw] top-[10cqw] text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/motif-gold.webp" alt="" className="v-line mx-auto h-[9cqw] w-[9cqw]" />
-          <p className="v-line mt-1 font-caps text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-soft/80">Welcome to</p>
-          <h1 className="v-line gold-text font-script text-[23px] font-bold leading-[1.05]">Our Venues</h1>
-          <Flourish className="v-line mx-auto mt-1 h-2.5 w-24 text-[#e0c27e]" />
+          <img src="/img/motif-gold.webp" alt="" className="v-line mx-auto h-[7cqw] w-auto" />
+          <p className="v-line mt-[0.8cqw] font-caps text-[2.2cqw] font-semibold uppercase tracking-[0.14em] text-gold-soft/85">Welcome to</p>
+          <h1 className="v-line gold-text whitespace-nowrap font-script text-[6cqw] font-bold leading-[1.05]">Our Venues</h1>
+          <Flourish className="v-line mx-auto mt-[0.4cqw] h-[2.4cqw] w-[24cqw] text-[#e0c27e]" />
           <a
             href={HOTEL_MAP}
             target="_blank"
             rel="noopener noreferrer"
-            className="v-line mt-1 inline-flex items-center gap-1 font-caps text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f3e3c3]/90"
+            className="v-line mt-[0.6cqw] inline-flex items-center gap-1 whitespace-nowrap font-caps text-[2.3cqw] font-semibold uppercase tracking-[0.08em] text-[#f3e3c3]/90"
           >
-            <Icon name="pin" className="h-3 w-3" /> {couple.location}
+            <Icon name="pin" className="h-[2.8cqw] w-[2.8cqw]" /> {couple.location}
           </a>
         </div>
       </SceneHeader>

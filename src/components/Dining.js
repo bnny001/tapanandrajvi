@@ -43,43 +43,46 @@ function Pool() {
 export function DiningHeader() {
   return (
     <SceneHeader wide>
-      {/* the far shore: the palace on the lake, banana palms at either side */}
-      <Art name="palace" w={42} shadow={false} className="v-in bottom-[27cqw] left-[29cqw]" />
-      <Art name="banana-big" w={17} shadow="soft" className="v-in bottom-[27cqw] left-[5cqw]" loop="sway-b" />
-      <Art name="banana-small" w={13} shadow="soft" flip className="v-in bottom-[27cqw] right-[6cqw]" loop="sway-b [animation-delay:-3s]" />
       {/* fireworks high in the sky: either side of the title and in the crown */}
-      <Art name="firework-a" w={12} shadow={false} className="left-[19cqw] top-[30cqw]" loop="burst" />
-      <Art name="firework-b" w={13} shadow={false} className="right-[19cqw] top-[27cqw]" loop="burst [animation-delay:-1.1s]" />
-      <Art name="firework-a" w={8} shadow={false} className="left-[46cqw] top-[9cqw]" loop="burst [animation-delay:-2.2s]" />
+      <Art name="firework-a" w={12} shadow={false} className="left-[19cqw] top-[19cqw]" loop="burst" />
+      <Art name="firework-b" w={13} shadow={false} className="right-[19cqw] top-[17cqw]" loop="burst [animation-delay:-1.1s]" />
+      <Art name="firework-a" w={8} shadow={false} className="left-[46cqw] top-[4cqw]" loop="burst [animation-delay:-2.2s]" />
 
-      {/* the marble terrace and its lattice railing */}
-      <div className="v-in absolute inset-x-[6cqw] bottom-[17cqw] h-[11cqw] bg-[linear-gradient(180deg,#f3e6c8,#dcc493_70%,#b8955a)] shadow-[inset_0_0.5cqw_0_#c9a45c]" />
-      {[18, 33, 48, 63].map((x) => (
-        <Art key={x} name="lattice" w={15.2} shadow="soft" className="v-in bottom-[26cqw]" style={{ left: `${x}cqw` }} />
-      ))}
+      {/* the terrace scene, set low so the pond's near edge runs off the header's foot */}
+      <div className="absolute inset-x-0 -bottom-[12cqw] top-0">
+        {/* the far shore: the palace on the lake, banana palms at either side */}
+        <Art name="palace" w={42} shadow={false} className="v-in bottom-[27cqw] left-[29cqw]" />
+        <Art name="banana-big" w={17} shadow="soft" className="v-in bottom-[27cqw] left-[5cqw]" loop="sway-b" />
+        <Art name="banana-small" w={13} shadow="soft" flip className="v-in bottom-[27cqw] right-[6cqw]" loop="sway-b [animation-delay:-3s]" />
+        {/* the marble terrace and its lattice railing */}
+        <div className="v-in absolute inset-x-[6cqw] bottom-[17cqw] h-[11cqw] bg-[linear-gradient(180deg,#f3e6c8,#dcc493_70%,#b8955a)] shadow-[inset_0_0.5cqw_0_#c9a45c]" />
+        {[18, 33, 48, 63].map((x) => (
+          <Art key={x} name="lattice" w={15.2} shadow="soft" className="v-in bottom-[26cqw]" style={{ left: `${x}cqw` }} />
+        ))}
 
-      {/* sofa on the left, a quarter behind the pillar; urli beside it */}
-      <Art name="sofa" w={40} shadow="deep" className="v-in -left-[2cqw] bottom-[19cqw]" />
-      <Art name="urli" w={12} shadow="deep" className="v-in bottom-[19.5cqw] left-[35cqw]" />
-      {/* the peacock on a pedestal at the railing's end */}
-      <Art name="pedestal" w={9} shadow="deep" className="v-in bottom-[21cqw] right-[14cqw]" />
-      <Art name="peacock" w={14} shadow="deep" className="v-in bottom-[21.5cqw] right-[11.5cqw]" />
-      <Art name="kalash" w={7} shadow="deep" className="v-in bottom-[20cqw] right-[26cqw]" />
+        {/* sofa on the left, a quarter behind the pillar; urli beside it */}
+        <Art name="sofa" w={40} shadow="deep" className="v-in -left-[2cqw] bottom-[19cqw]" />
+        <Art name="urli" w={12} shadow="deep" className="v-in bottom-[19.5cqw] left-[35cqw]" />
+        {/* the peacock on a pedestal at the railing's end */}
+        <Art name="pedestal" w={9} shadow="deep" className="v-in bottom-[21cqw] right-[14cqw]" />
+        <Art name="peacock" w={14} shadow="deep" className="v-in bottom-[21.5cqw] right-[11.5cqw]" />
+        <Art name="kalash" w={7} shadow="deep" className="v-in bottom-[20cqw] right-[26cqw]" />
 
-      {/* the lotus pond in front, its fountain in the middle */}
-      <Pool />
-      <Art name="lily-pads" w={24} shadow={false} className="v-in bottom-[3cqw] left-[9cqw]" />
-      <Art name="lily-pads" w={24} shadow={false} flip className="v-in bottom-[4cqw] right-[9cqw]" />
-      <Art name="fountain" w={26} shadow="soft" className="v-in bottom-[3.5cqw] left-[37cqw]" />
-      <Art name="lotus" w={6.5} className="v-in bottom-[12cqw] left-[24cqw]" loop="bob" />
-      <Art name="lotus" w={6} className="v-in bottom-[11cqw] right-[22cqw]" loop="bob [animation-delay:-1.5s]" />
-      <Art name="lotus" w={5} className="v-in bottom-[2cqw] left-[66cqw]" loop="bob [animation-delay:-2.5s]" />
+        {/* the lotus pond in front, its fountain in the middle */}
+        <Pool />
+        <Art name="lily-pads" w={24} shadow={false} className="v-in bottom-[3cqw] left-[9cqw]" />
+        <Art name="lily-pads" w={24} shadow={false} flip className="v-in bottom-[4cqw] right-[9cqw]" />
+        <Art name="fountain" w={20} shadow="soft" className="v-in bottom-[13cqw] left-[40cqw]" />
+        <Art name="lotus" w={6.5} className="v-in bottom-[12cqw] left-[24cqw]" loop="bob" />
+        <Art name="lotus" w={6} className="v-in bottom-[11cqw] right-[22cqw]" loop="bob [animation-delay:-1.5s]" />
+        <Art name="lotus" w={5} className="v-in bottom-[2cqw] left-[66cqw]" loop="bob [animation-delay:-2.5s]" />
+      </div>
 
-      <div className="absolute inset-x-[24cqw] top-[21cqw] text-center">
-        <p className="v-line font-caps text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-soft/80">From our kitchen</p>
-        <h1 className="v-line gold-text font-script text-[23px] font-bold leading-[1.05]">Dining</h1>
-        <Flourish className="v-line mx-auto mt-1 h-2.5 w-24 text-[#e0c27e]" />
-        <p className="v-line mt-1 font-caps text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f3e3c3]/90">
+      <div className="absolute inset-x-[24cqw] top-[14.8cqw] text-center">
+        <p className="v-line font-caps text-[2cqw] font-semibold uppercase tracking-[0.02em] text-gold-soft/85">From our kitchen</p>
+        <h1 className="v-line gold-text font-script text-[6cqw] font-bold leading-[1.05]">Dining</h1>
+        <Flourish className="v-line mx-auto h-[2.4cqw] w-[24cqw] text-[#e0c27e]" />
+        <p className="v-line mt-[0.6cqw] font-caps text-[2.3cqw] font-semibold uppercase tracking-[0.12em] text-[#f3e3c3]/90">
           Menus for every meal
         </p>
       </div>
@@ -195,7 +198,7 @@ export default function Dining({ dayId }) {
       </ol>
 
       <p className="mt-2 text-center text-[11px] leading-relaxed text-ink/60">
-        Allergies or special dietary needs? Speak to any server or call the hospitality desk.
+        Allergies or special dietary needs? Speak to any server or call the wedding planner.
       </p>
     </section>
   );

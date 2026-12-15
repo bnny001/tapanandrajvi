@@ -36,8 +36,8 @@ export default function ContactSheet({ open, onClose }) {
         <ul className="space-y-1.5">
           {contacts.map((c) => (
             <li key={c.label}>
-              <Row
-                href={c.short ? undefined : `tel:${c.phone.replace(/\s/g, "")}`}
+              <a
+                href={`tel:${c.phone.replace(/\s/g, "")}`}
                 style={CARD}
                 className="flex items-center gap-3 py-[13px] pl-[28px] pr-[30px] drop-shadow-[0_5px_8px_rgba(110,75,25,0.14)] transition active:scale-[0.98]"
               >
@@ -45,18 +45,12 @@ export default function ContactSheet({ open, onClose }) {
                 <span className="min-w-0 flex-1">
                   <span className="block font-serif text-[16.5px] font-bold leading-tight text-primary">{c.label}</span>
                   <span className="block text-[11px] text-ink/60">{c.sub}</span>
-                  {!c.short && <span className="mt-0.5 block font-caps text-[11.5px] font-bold tabular-nums tracking-wide text-[#9a7030]">{c.phone}</span>}
+                  <span className="mt-0.5 block font-caps text-[11.5px] font-bold tabular-nums tracking-wide text-[#9a7030]">{c.phone}</span>
                 </span>
-                {c.short ? (
-                  <span className="mt-2 shrink-0 rounded-full bg-[#fdf9f0] px-2.5 py-1 font-caps text-[10.5px] font-bold uppercase tracking-[0.1em] text-primary ring-1 ring-[#d4b878]">
-                    Dial {c.phone}
-                  </span>
-                ) : (
-                  <span className="mt-2 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] ring-2 ring-[#d4b878]/60">
-                    <Icon name="phone" className="h-3.5 w-3.5" strokeWidth={1.8} />
-                  </span>
-                )}
-              </Row>
+                <span className="mt-2 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] ring-2 ring-[#d4b878]/60">
+                  <Icon name="phone" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </span>
+              </a>
             </li>
           ))}
         </ul>
@@ -69,14 +63,5 @@ export default function ContactSheet({ open, onClose }) {
         </button>
       </div>
     </div>
-  );
-}
-
-// Room-phone extensions aren't callable from a mobile, so they render as plain rows.
-function Row({ href, children, className, style }) {
-  return href ? (
-    <a href={href} className={className} style={style}>{children}</a>
-  ) : (
-    <div className={className} style={style}>{children}</div>
   );
 }
