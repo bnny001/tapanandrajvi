@@ -108,6 +108,7 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-caps text-[12px] font-bold tabular-nums tracking-wide text-primary">
                         {time.hm} {time.ap}
+                        {ev.end && ` – ${fmtTime(ev.end).hm} ${fmtTime(ev.end).ap}`}
                         {ev.onwards && <span className="font-semibold text-[#9a7030]"> ONWARDS</span>}
                       </span>
                       {(isLive || isNext) && (

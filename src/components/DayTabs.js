@@ -19,7 +19,7 @@ export default function DayTabs({ dayId, onChange, todayId }) {
 
   return (
     <nav ref={root} className="sticky top-0 z-30 bg-[#fbf4e6]/92 px-4 pb-2.5 pt-1.5 backdrop-blur-md">
-      <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
+      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
         {days.map((d, i) => {
           const active = d.id === dayId;
           return (
@@ -37,8 +37,9 @@ export default function DayTabs({ dayId, onChange, todayId }) {
               {active && <span className="pointer-events-none absolute inset-[3px] rounded-[13px] border border-[#f3e2b0]/70" aria-hidden />}
               <span className="font-caps text-[15px] font-bold leading-none tracking-wide">Day {i + 1}</span>
               <span className={`mt-[5px] text-[9px] font-medium leading-none tracking-wide ${active ? "text-white/90" : "text-ink/70"}`}>
+                {/* every day is in January; with four tabs the month no longer fits */}
                 {d.day}
-                {d.sup} {d.weekday.slice(0, 3).toUpperCase()} - {d.month.slice(0, 3).toUpperCase()}
+                {d.sup} {d.weekday.slice(0, 3).toUpperCase()}
               </span>
               {d.id === todayId && <span className={`absolute right-2.5 top-2 h-1.5 w-1.5 rounded-full ${active ? "bg-white" : "bg-primary"}`} aria-label="Today" />}
             </button>

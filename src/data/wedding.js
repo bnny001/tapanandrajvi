@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 //  ALL SITE CONTENT LIVES HERE.
-//  Events, dates & venues come from the invitation (public/TapanRajvi.pdf).
-//  Anything marked DUMMY (meals, menus, contacts, map pins, hashtag) is a
+//  Events, times & venues come from the client's itinerary sheet
+//  (design/ITINERARY FOR COLLATERAL - TAPAN & RAJVI.xlsx, 450 guests).
+//  Anything marked DUMMY (menu dishes, map pins, hashtag) is a
 //  placeholder until the client sends finals.
 //  Times are India Standard Time (+05:30).
 // ─────────────────────────────────────────────────────────────
@@ -29,19 +30,25 @@ export const contacts = [
 export const HOTEL_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("ITC Mementos, Udaipur")}`;
 
 export const venues = {
+  itcLobby: { name: "ITC Lobby", area: "ITC Mementos", icon: "home", map: HOTEL_MAP },
   newLawn: { name: "New Lawn", area: "Phase 2 · ITC Mementos", icon: "palm", map: HOTEL_MAP },
+  udaiPavilion: { name: "Udai Pavilion", area: "ITC Mementos", icon: "crown", map: HOTEL_MAP },
   magicalGarden: { name: "Magical Garden", area: "ITC Mementos", icon: "flower", map: HOTEL_MAP },
+  poolSide: { name: "Pool Side", area: "ITC Mementos", icon: "lotus", map: HOTEL_MAP },
   frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", icon: "lotus", map: HOTEL_MAP },
+  gardenExtension: { name: "Magical Garden Extension", area: "ITC Mementos", icon: "flower", map: HOTEL_MAP },
+  itcBridge: { name: "ITC Bridge", area: "ITC Mementos", icon: "garland", map: HOTEL_MAP },
   magicalForest: { name: "Magical Forest", area: "ITC Mementos", icon: "trees", map: HOTEL_MAP },
-  dining: { name: "All-Day Dining", area: "ITC Mementos", icon: "menu", map: HOTEL_MAP }, // DUMMY venue for meals
+  resortLobby: { name: "Resort Lobby", area: "ITC Mementos", icon: "luggage", map: HOTEL_MAP },
 };
 
 // Each day: art = arch banner cropped from that day's invitation page,
 // tone = that page's colour (olive / turmeric / maroon), toneInk = title colour on it.
-// Each event: t = start (local IST "HH:MM"), onwards = shows "onwards" after the time,
+// Each event: t = start (local IST "HH:MM"), end = optional finish, onwards = shows "onwards" after the time,
 // tone = optional colour for the event's icon tile; poster = the banner art for a main ceremony
 // (cropped from the invitation PSD), posterInk = text colour where gold won't read on that arch;
-// posterMid = how far down the arch its words are centred (default 45%).
+// posterMid = how far down the arch its words are centred (default 45%),
+// posterTitle = the poster's title when it differs from the event's.
 export const days = [
   {
     id: "d1",
@@ -55,8 +62,7 @@ export const days = [
     tone: "var(--color-olive)",
     toneInk: "var(--color-gold-soft)",
     events: [
-      { t: "13:00", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
-      { t: "17:00", title: "Hi-Tea", venue: "dining", icon: "tea", meal: "hitea" }, // DUMMY
+      { t: "16:00", title: "Welcome Hi-Tea", venue: "itcLobby", icon: "tea", meal: "hitea" },
       { t: "19:00", onwards: true, title: "Mehendi ki Shaam", note: "Followed by dinner", venue: "newLawn", icon: "flower", poster: "/img/psd/day-mehendi.webp", posterInk: "#fff4dc", tone: "var(--color-olive)", meal: "dinner" },
     ],
   },
@@ -72,10 +78,11 @@ export const days = [
     tone: "var(--color-turmeric)",
     toneInk: "#5a2508",
     events: [
-      { t: "07:30", title: "Breakfast", venue: "dining", icon: "breakfast", meal: "breakfast" }, // DUMMY
-      { t: "09:00", onwards: true, title: "Mandap Muhrat & Haldi", venue: "magicalGarden", icon: "diya", poster: "/img/psd/day-haldi.webp", posterMid: "43%", posterInk: "#5a2508", tone: "var(--color-turmeric)" },
-      { t: "13:00", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
-      { t: "17:00", title: "Hi-Tea", venue: "dining", icon: "tea", meal: "hitea" }, // DUMMY
+      { t: "07:30", title: "Breakfast", venue: "udaiPavilion", icon: "breakfast", meal: "breakfast" },
+      { t: "09:00", title: "Mandap Muhrat", venue: "magicalGarden", icon: "diya", poster: "/img/psd/day-haldi.webp", posterTitle: "Mandap Muhrat & Haldi", posterMid: "43%", posterInk: "#5a2508", tone: "var(--color-turmeric)" },
+      { t: "11:00", title: "Haldi", venue: "magicalGarden", icon: "tilak", tone: "var(--color-turmeric)" },
+      { t: "12:30", title: "Lunch", venue: "magicalGarden", icon: "lunch", meal: "lunch" },
+      { t: "16:30", title: "Hi-Tea", venue: "poolSide", icon: "tea", meal: "hitea" },
       { t: "19:00", onwards: true, title: "Garba Utsav", note: "Followed by dinner", venue: "frangipani", icon: "sparkle", poster: "/img/psd/day-garba.webp", posterMid: "43%", tone: "var(--color-teal)", meal: "dinner" },
     ],
   },
@@ -92,31 +99,40 @@ export const days = [
     tone: "var(--color-primary)",
     toneInk: "var(--color-gold-soft)",
     events: [
-      { t: "07:30", title: "Breakfast", venue: "dining", icon: "breakfast", meal: "breakfast" }, // DUMMY
-      { t: "12:30", title: "Lunch", venue: "dining", icon: "lunch", meal: "lunch" }, // DUMMY
-      { t: "15:00", title: "Baraat Procession", note: "Shubh Vivah", venue: "magicalForest", icon: "procession", tone: "var(--color-primary)" },
-      { t: "16:30", title: "Varmala", note: "Shubh Vivah", venue: "magicalForest", icon: "garland", tone: "var(--color-primary)" },
-      { t: "17:30", title: "Baraat Swagat", note: "Shubh Vivah", venue: "magicalForest", icon: "door", tone: "var(--color-primary)" },
-      { t: "18:30", title: "Hast Milap", note: "Shubh Vivah", venue: "magicalForest", icon: "fire", tone: "var(--color-primary)" },
-      { t: "20:00", title: "Dinner", venue: "magicalForest", icon: "dinner", meal: "dinner" }, // DUMMY
+      { t: "07:30", title: "Breakfast", venue: "udaiPavilion", icon: "breakfast", meal: "breakfast" },
+      { t: "12:00", title: "Lunch", venue: "udaiPavilion", icon: "lunch", meal: "lunch" },
+      { t: "15:00", title: "Safa Bandhi & Baraat Procession", note: "Shubh Vivah", venue: "gardenExtension", icon: "procession", tone: "var(--color-primary)" },
+      { t: "15:00", title: "Hi-Tea", venue: "gardenExtension", icon: "tea", meal: "hitea" },
+      { t: "16:30", end: "17:30", title: "Varmala", note: "Shubh Vivah", venue: "itcBridge", icon: "garland", tone: "var(--color-primary)" },
+      { t: "17:30", title: "Baraat Swagat & Var Bediyu", note: "Shubh Vivah", venue: "magicalForest", icon: "door", tone: "var(--color-primary)" },
+      { t: "18:00", title: "Hast Melap", note: "Followed by dinner", venue: "magicalForest", icon: "fire", tone: "var(--color-primary)", meal: "dinner" },
+      { t: "21:32", title: "Vidaai", venue: "magicalForest", icon: "heart", tone: "var(--color-primary)" },
+    ],
+  },
+  {
+    id: "d4",
+    date: "2027-01-29",
+    day: "29",
+    sup: "th",
+    month: "Jan 2027",
+    weekday: "Friday",
+    title: "Farewell",
+    art: "/img/psd/day-farewell.webp",
+    tone: "var(--color-primary)",
+    toneInk: "var(--color-gold-soft)",
+    events: [
+      { t: "07:30", title: "Breakfast", venue: "udaiPavilion", icon: "breakfast", meal: "breakfast", tone: "var(--color-primary)" },
+      { t: "11:00", title: "Checkout", venue: "resortLobby", icon: "luggage" },
     ],
   },
 ];
 
-// DUMMY menus: placeholders until the client sends the real ones.
+// DUMMY dishes: placeholders until the client sends the real menus (meal times & venues are real).
 // tags: "jain" = Jain option available, "live" = live counter
 export const menus = {
   d1: [
     {
-      meal: "Lunch", time: "13:00 – 15:00", venue: "dining",
-      sections: [
-        { name: "Gujarati Thali", items: ["Undhiyu", "Sev tameta nu shaak", "Dal, bhaat & rotli", "Khaman & khandvi"] },
-        { name: "Dessert", items: ["Shrikhand", "Mohanthal"] },
-      ],
-      tags: ["jain"],
-    },
-    {
-      meal: "Hi-Tea", time: "17:00 onwards", venue: "dining",
+      meal: "Welcome Hi-Tea", time: "16:00 onwards", venue: "itcLobby",
       sections: [
         { name: "Chaat Corner", items: ["Pani puri", "Dahi bhalla", "Raj kachori"] },
         { name: "Bites", items: ["Mini samosas", "Dhokla", "Masala chai & cookies"] },
@@ -135,7 +151,7 @@ export const menus = {
   ],
   d2: [
     {
-      meal: "Breakfast", time: "07:30 – 10:30", venue: "dining",
+      meal: "Breakfast", time: "07:30 onwards", venue: "udaiPavilion",
       sections: [
         { name: "Indian", items: ["Poha with sev & pomegranate", "Methi thepla & chunda", "Aloo paratha with white butter"] },
         { name: "Continental", items: ["Pancakes & waffles", "Croissants", "Cut fruits & yogurt"] },
@@ -144,7 +160,7 @@ export const menus = {
       tags: ["jain", "live"],
     },
     {
-      meal: "Lunch", time: "13:00 – 15:00", venue: "dining",
+      meal: "Lunch", time: "12:30 onwards", venue: "magicalGarden",
       sections: [
         { name: "Kathiyawadi", items: ["Sev tameta", "Ringan no olo", "Bajra rotla with gud & ghee", "Kadhi khichdi"] },
         { name: "Dessert", items: ["Basundi", "Malpua"] },
@@ -152,7 +168,7 @@ export const menus = {
       tags: ["jain"],
     },
     {
-      meal: "Hi-Tea", time: "17:00 onwards", venue: "dining",
+      meal: "Hi-Tea", time: "16:30 onwards", venue: "poolSide",
       sections: [
         { name: "Snacks", items: ["Mirchi vada", "Pyaaz kachori", "Fafda jalebi", "Masala chai"] },
       ],
@@ -170,7 +186,7 @@ export const menus = {
   ],
   d3: [
     {
-      meal: "Breakfast", time: "07:30 – 10:00", venue: "dining",
+      meal: "Breakfast", time: "07:30 onwards", venue: "udaiPavilion",
       sections: [
         { name: "Indian", items: ["Puri bhaji", "Idli & chutneys", "Upma & sheera"] },
         { name: "Continental", items: ["French toast", "Granola bar", "Fresh fruit platter"] },
@@ -178,7 +194,7 @@ export const menus = {
       tags: ["jain"],
     },
     {
-      meal: "Lunch", time: "12:30 – 14:30", venue: "dining",
+      meal: "Lunch", time: "12:00 onwards", venue: "udaiPavilion",
       sections: [
         { name: "Marwari Feast", items: ["Panchmel dal", "Papad mangodi ki sabzi", "Missi roti", "Jeera rice"] },
         { name: "Dessert", items: ["Moong dal halwa", "Rasgulla"] },
@@ -186,13 +202,30 @@ export const menus = {
       tags: ["jain"],
     },
     {
-      meal: "Dinner · Shubh Vivah", time: "20:00 onwards", venue: "magicalForest",
+      meal: "Hi-Tea", time: "15:00 onwards", venue: "gardenExtension",
+      sections: [
+        { name: "Snacks", items: ["Kachori & chutneys", "Khandvi", "Masala chai & coffee"] },
+      ],
+      tags: [],
+    },
+    {
+      meal: "Dinner · Shubh Vivah", time: "18:00 onwards", venue: "magicalForest",
       sections: [
         { name: "Royal Indian", items: ["Shahi paneer", "Dal Bukhara", "Subz dum biryani", "Assorted tandoori breads"] },
         { name: "Global", items: ["Mezze platter", "Risotto (live)", "Asian stir-fry"] },
         { name: "Dessert", items: ["Kesar jalebi (live)", "Wedding cake", "Paan station"] },
       ],
       tags: ["jain", "live"],
+    },
+  ],
+  d4: [
+    {
+      meal: "Breakfast", time: "07:30 onwards", venue: "udaiPavilion",
+      sections: [
+        { name: "Indian", items: ["Aloo paratha", "Poha & jalebi", "Masala chai"] },
+        { name: "Continental", items: ["Eggs to order", "Breads & preserves", "Fresh fruit"] },
+      ],
+      tags: ["jain"],
     },
   ],
 };

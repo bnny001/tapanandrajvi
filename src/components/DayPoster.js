@@ -76,10 +76,10 @@ export default function DayPoster({ dayId, ready }) {
         {/* gold-text letters are transparent, so an inherited text-shadow would show through them */}
         <h1
           style={ink ? undefined : { textShadow: "none" }}
-          className={`p-line mt-[0.8cqw] whitespace-pre-line text-balance font-script ${ev.title.length > 18 ? "text-[4.7cqw]" : "text-[5.4cqw]"} font-bold leading-[1.05] ${ink ? "" : "gold-text drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
+          className={`p-line mt-[0.8cqw] whitespace-pre-line text-balance font-script ${(ev.posterTitle ?? ev.title).length > 18 ? "text-[4.7cqw]" : "text-[5.4cqw]"} font-bold leading-[1.05] ${ink ? "" : "gold-text drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
         >
           {/* a pair of ceremonies breaks before its "&", keeping the longer line above the pavilion */}
-          {ev.title.replace(" & ", "\n& ")}
+          {(ev.posterTitle ?? ev.title).replace(" & ", "\n& ")}
         </h1>
         <Flourish className={`p-line mx-auto mt-[0.8cqw] h-[2.6cqw] w-[30cqw] ${ink ? "" : "text-[#e9cf93]"}`} />
         <p className="p-line mt-[0.8cqw] whitespace-nowrap font-caps text-[2.4cqw] font-semibold uppercase tracking-[0.04em]">
