@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { days } from "@/data/wedding";
+import { Flourish } from "./Ornate";
 
 gsap.registerPlugin(useGSAP);
 
-// The day's poster (that ceremony's arch from the invitation PSD), full width and without
-// words, as in the PSD. The art is the poster with its plain middle taken out (900 x 700), so
+// The day's poster (that ceremony's arch from the invitation PSD), full width with
+// only the function's name on it. The art is the poster with its plain middle taken out (900 x 700), so
 // the header stays a little over a third of the screen.
 // A day with two ceremonies (Haldi, then Garba) cross-fades between their posters.
 export default function DayPoster({ dayId, ready }) {
@@ -20,7 +21,7 @@ export default function DayPoster({ dayId, ready }) {
   if (!slides.length) {
     // no poster yet for this day: fall back to its old banner and first ceremony
     const first = day.events.find((e) => e.tone) ?? day.events[0];
-    slides.push({ ...first, title: day.title, poster: day.art });
+    slides.push({ ...first, title: day.title, poster: day.art, posterMid: day.posterMid });
   }
 
   const [idx, setIdx] = useState(0);
@@ -40,9 +41,14 @@ export default function DayPoster({ dayId, ready }) {
     () => {
       if (!ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo(".p-img", { scale: 1.08 }, { scale: 1, duration: 4.5, ease: "power1.out" });
+      gsap.from(".p-line", { opacity: 0, duration: 0.9, stagger: 0.1, ease: "power1.out" });
     },
     { scope: root, dependencies: [dayId, idx, ready], revertOnUpdate: true }
   );
+
+  const ev = slides[idx] ?? slides[0];
+  const name = ev.posterTitle ?? ev.title;
+  const ink = ev.posterInk;
 
   return (
     <>
@@ -60,10 +66,20 @@ export default function DayPoster({ dayId, ready }) {
           className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1200ms] ease-in-out ${i === idx ? "p-img opacity-100" : "opacity-0"}`}
         />
       ))}
-      {/* the picture stands alone; its words are for screen readers (the cards below show them) */}
-      <h1 className="sr-only">
-        {slides.map((e) => e.posterTitle ?? e.title).join(", ")} · {day.weekday}, {day.day} {day.month}
-      </h1>
+      {/* only the function's name; its time and venue are on the cards below */}
+      <div
+        key={`${dayId}-${idx}`}
+        className="absolute left-[21%] right-[23%] -translate-y-1/2 text-center"
+        style={{ top: ev.posterMid ?? "44%", color: ink }}
+      >
+        <h1
+          style={ink ? { textShadow: ev.posterInkDark ? "0 1px 2px rgb(255 240 200 / 0.45)" : "0 1px 4px rgb(0 0 0 / 0.65)" } : undefined}
+          className={`p-line whitespace-pre-line font-script ${name.length > 18 ? "text-[4cqw]" : "text-[5.1cqw]"} font-bold leading-[1.12] ${ink ? "" : "gold-text drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
+        >
+          {name.replace(" & ", "\n& ").replace(" ki ", " ki\n")}
+        </h1>
+        <Flourish className={`p-line mx-auto mt-[0.8cqw] h-[2.3cqw] w-[26cqw] ${ink ? "" : "text-[#e9cf93]"}`} />
+      </div>
 
       {slides.length > 1 && (
         <div className="absolute right-3 top-3 flex gap-1.5 rounded-full bg-black/25 px-2 py-1.5 backdrop-blur-sm">

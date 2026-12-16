@@ -45,8 +45,9 @@ export const venues = {
 // tone = that page's colour (olive / turmeric / maroon), toneInk = title colour on it.
 // Each event: t = start (local IST "HH:MM"), end = optional finish, onwards = shows "onwards" after the time,
 // tone = optional colour for the event's icon tile; poster = the banner art for a main ceremony
-// (cropped from the invitation PSD); posterTitle = the poster's spoken title when it differs
-// from the event's.
+// (cropped from the invitation PSD); posterTitle = the name on the poster when it differs
+// from the event's; posterInk = its colour where gold won't read (posterInkDark = a dark one);
+// posterMid = how far down the picture it is centred.
 export const days = [
   {
     id: "d1",
@@ -61,7 +62,7 @@ export const days = [
     toneInk: "var(--color-gold-soft)",
     events: [
       { t: "16:00", title: "Welcome Hi-Tea", venue: "itcLobby", icon: "tea", meal: "hitea" },
-      { t: "19:00", onwards: true, title: "Mehendi ki Shaam", note: "Followed by dinner", venue: "newLawn", icon: "flower", poster: "/img/psd/day-mehendi.webp", tone: "var(--color-olive)", meal: "dinner" },
+      { t: "19:00", onwards: true, title: "Mehendi ki Shaam", note: "Followed by dinner", venue: "newLawn", icon: "flower", poster: "/img/psd/day-mehendi.webp", posterInk: "#fff4dc", posterMid: "42%", tone: "var(--color-olive)", meal: "dinner" },
     ],
   },
   {
@@ -77,7 +78,7 @@ export const days = [
     toneInk: "#5a2508",
     events: [
       { t: "07:30", title: "Breakfast", venue: "udaiPavilion", icon: "breakfast", meal: "breakfast" },
-      { t: "09:00", title: "Mandap Muhrat", venue: "magicalGarden", icon: "diya", poster: "/img/psd/day-haldi.webp", posterTitle: "Mandap Muhrat & Haldi", tone: "var(--color-turmeric)" },
+      { t: "09:00", title: "Mandap Muhrat", venue: "magicalGarden", icon: "diya", poster: "/img/psd/day-haldi.webp", posterTitle: "Mandap Muhrat & Haldi", posterInk: "#5a2508", posterInkDark: true, tone: "var(--color-turmeric)" },
       { t: "11:00", title: "Haldi", venue: "magicalGarden", icon: "tilak", tone: "var(--color-turmeric)" },
       { t: "12:30", title: "Lunch", venue: "magicalGarden", icon: "lunch", meal: "lunch" },
       { t: "16:30", title: "Hi-Tea", venue: "poolSide", icon: "tea", meal: "hitea" },
@@ -93,7 +94,7 @@ export const days = [
     weekday: "Thursday",
     title: "Shubh Vivah",
     art: "/img/psd/day-vivah.webp",
-   
+    posterMid: "47%",
     tone: "var(--color-primary)",
     toneInk: "var(--color-gold-soft)",
     events: [
@@ -117,7 +118,7 @@ export const days = [
     title: "Farewell",
     art: "/img/psd/day-farewell.webp",
     posterAspect: "900 / 520", // shorter than the other days: just the arch and its window
-   
+    posterMid: "52%",
     tone: "var(--color-primary)",
     toneInk: "var(--color-gold-soft)",
     events: [
