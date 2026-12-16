@@ -95,6 +95,9 @@ body {
   font-weight: 600;
 }
 
+/* The title font's own kerning pulls H and E on top of each other ("Mehendi") */
+.font-script { font-kerning: none; }
+
 .gold-text {
   background: linear-gradient(100deg, #b98d4c, #f1d9a4 40%, #c49a5a 65%, #f3dfb2);
   -webkit-background-clip: text;
