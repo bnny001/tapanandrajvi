@@ -9,7 +9,7 @@ import { LiveBanner } from "./Itinerary";
 gsap.registerPlugin(useGSAP);
 
 // Home = the invitation's cover page (its text-free artwork, 1284 x 2500) filling the screen,
-// with the client's motif and names set in the arch, and the countdown above the menu.
+// with the client's motif, names, dates and venue set in the arch, and the countdown above the menu.
 export default function Home({ ready, live, onGo }) {
   const root = useRef(null);
 
@@ -36,7 +36,7 @@ export default function Home({ ready, live, onGo }) {
           {couple.groom} &amp; {couple.bride}, {couple.dateLine}, {couple.location}
         </h1>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/psd/cover-names.webp" alt="" draggable={false} className="s-words absolute left-[32%] top-[21%] w-[43%] select-none" />
+        <img src="/img/psd/cover-lettering.webp" alt="" draggable={false} className="s-words absolute left-[32%] top-[17%] w-[43%] select-none" />
       </div>
 
       <button
