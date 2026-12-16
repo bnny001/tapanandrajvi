@@ -57,7 +57,11 @@ export default function DayPoster({ dayId, ready }) {
 
   return (
     <>
-    <header ref={root} className="relative aspect-[900/700] w-full overflow-hidden bg-forest [container-type:inline-size]">
+    <header
+      ref={root}
+      className="relative w-full overflow-hidden bg-forest [container-type:inline-size]"
+      style={{ aspectRatio: day.posterAspect ?? "900 / 700" }}
+    >
       {slides.map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img

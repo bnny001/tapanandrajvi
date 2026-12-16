@@ -2,7 +2,7 @@
 //  ALL SITE CONTENT LIVES HERE.
 //  Events, times & venues come from the client's itinerary sheet
 //  (design/ITINERARY FOR COLLATERAL - TAPAN & RAJVI.xlsx, 450 guests).
-//  Anything marked DUMMY (menu dishes, map pins, hashtag) is a
+//  Anything marked DUMMY (menu dishes, map pins) is a
 //  placeholder until the client sends finals.
 //  Times are India Standard Time (+05:30).
 // ─────────────────────────────────────────────────────────────
@@ -14,7 +14,6 @@ export const couple = {
   bride: "Rajvi",
   groom: "Tapan",
   initials: "TR",
-  hashtag: "#TapanWedsRajvi", // DUMMY: confirm with the client
   families: "Bhatu & Chavda Family",
   motif: "/img/motif.webp", // gold paisley on maroon, from the invitation
   location: "ITC Mementos, Udaipur",
@@ -118,6 +117,8 @@ export const days = [
     weekday: "Friday",
     title: "Farewell",
     art: "/img/psd/day-farewell.webp",
+    posterAspect: "900 / 520", // shorter than the other days: just the arch and its window
+    posterMid: "54%",
     tone: "var(--color-primary)",
     toneInk: "var(--color-gold-soft)",
     events: [

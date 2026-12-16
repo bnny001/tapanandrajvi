@@ -97,7 +97,6 @@ export default function WeddingApp() {
               <p className="font-caps text-[11px] font-semibold tracking-[0.2em] text-gold-soft/85">With love from</p>
               <p className="gold-text mt-1 font-caps text-[21px] font-bold leading-tight tracking-wide">{couple.families}</p>
               <p className="mt-2 font-serif text-[15px] italic leading-snug text-[#f3e3c3]/85">{couple.welcome}</p>
-              <p className="label mt-2.5 text-[9.5px] text-gold-soft/70">{couple.hashtag}</p>
             </div>
           </div>
         </footer>
