@@ -115,10 +115,10 @@ export const days = [
     sup: "th",
     month: "Jan 2027",
     weekday: "Friday",
-    title: "Farewell",
+    title: "Checkout\nWith Bags Full\nOf Memories",
     art: "/img/psd/day-farewell.webp",
-    posterAspect: "900 / 520", // shorter than the other days: just the arch and its window
     posterMid: "52%",
+    posterLeading: 1.6, // three lines here: give them room to breathe
     tone: "var(--color-primary)",
     toneInk: "var(--color-gold-soft)",
     events: [

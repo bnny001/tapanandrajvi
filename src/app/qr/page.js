@@ -1,6 +1,6 @@
 import { couple, siteUrl } from "@/data/wedding";
 import WeddingQR from "@/components/WeddingQR";
-import { ArchShape, Posy } from "@/components/Decor";
+import { ArchShape } from "@/components/Decor";
 import Icon from "@/components/Icons";
 import PrintButton from "./PrintButton";
 
@@ -33,15 +33,6 @@ export default function QrSticker() {
         <span className="absolute inset-[3mm] rounded-[4mm] border-[0.35mm] border-gold-soft/80" aria-hidden />
         <span className="absolute inset-[4.2mm] rounded-[3.2mm] border-[0.2mm] border-gold-soft/40" aria-hidden />
 
-        <Posy className="absolute -left-[7mm] -top-[3mm] h-[22mm] w-[29mm]" />
-        <Posy flip className="absolute -right-[7mm] -top-[3mm] h-[22mm] w-[29mm]" />
-        <div className="absolute -bottom-[3mm] -left-[7mm] h-[18mm] w-[24mm] rotate-180" aria-hidden>
-          <Posy flip className="h-full w-full" />
-        </div>
-        <div className="absolute -bottom-[3mm] -right-[7mm] h-[18mm] w-[24mm] rotate-180" aria-hidden>
-          <Posy className="h-full w-full" />
-        </div>
-
         <div className="relative flex h-full flex-col items-center px-[9mm] pt-[8mm]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/motif-gold.webp" alt="" className="h-[7mm] w-[7mm]" />
@@ -66,7 +57,7 @@ export default function QrSticker() {
               />
             </svg>
             <div className="rounded-b-[3mm] border-x-[0.35mm] border-b-[0.35mm] border-gold-soft bg-paper px-[3mm] pb-[3mm] pt-[1mm] shadow-[0_3mm_6mm_-4mm_rgba(0,0,0,0.5)]">
-              <WeddingQR url={siteUrl} initials={couple.initials} className="block h-auto w-full" />
+              <WeddingQR url={siteUrl} centerImg="/img/ganesh.webp" centerAspect={349 / 531} className="block h-auto w-full" />
             </div>
           </div>
 

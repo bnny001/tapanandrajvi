@@ -21,7 +21,7 @@ export default function DayPoster({ dayId, ready }) {
   if (!slides.length) {
     // no poster yet for this day: fall back to its old banner and first ceremony
     const first = day.events.find((e) => e.tone) ?? day.events[0];
-    slides.push({ ...first, title: day.title, poster: day.art, posterMid: day.posterMid });
+    slides.push({ ...first, title: day.title, poster: day.art, posterMid: day.posterMid, posterLeading: day.posterLeading });
   }
 
   const [idx, setIdx] = useState(0);
@@ -73,7 +73,10 @@ export default function DayPoster({ dayId, ready }) {
         style={{ top: ev.posterMid ?? "44%", color: ink }}
       >
         <h1
-          style={ink ? { textShadow: ev.posterInkDark ? "0 1px 2px rgb(255 240 200 / 0.45)" : "0 1px 4px rgb(0 0 0 / 0.65)" } : undefined}
+          style={{
+            ...(ink && { textShadow: ev.posterInkDark ? "0 1px 2px rgb(255 240 200 / 0.45)" : "0 1px 4px rgb(0 0 0 / 0.65)" }),
+            ...(ev.posterLeading && { lineHeight: ev.posterLeading }),
+          }}
           className={`p-line whitespace-pre-line font-script ${name.length > 18 ? "text-[4cqw]" : "text-[5.1cqw]"} font-bold leading-[1.12] ${ink ? "" : "gold-text drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
         >
           {name.replace(" & ", "\n& ").replace(" ki ", " ki\n")}

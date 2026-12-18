@@ -16,9 +16,10 @@ function sealPath(r) {
  * Custom-styled QR code (server component, pure SVG):
  * - rounded modules in deep maroon
  * - rounded frame finder eyes with a solid pearl centre
- * - gold wax seal with the couple's initials in the middle (error correction H keeps it scannable)
+ * - gold wax seal with the couple's initials in the middle (error correction H keeps it scannable),
+ *   or, with centerImg, that picture instead, with the dots cleared in a snug oval around it
  */
-export default function WeddingQR({ url, className = "", id = "tr", initials = "TR" }) {
+export default function WeddingQR({ url, className = "", id = "tr", initials = "TR", centerImg, centerAspect = 1 }) {
   const qr = QRCode.create(url, { errorCorrectionLevel: "H" });
   const n = qr.modules.size;
   const data = qr.modules.data;
@@ -30,7 +31,14 @@ export default function WeddingQR({ url, className = "", id = "tr", initials = "
 
   const inFinder = (x, y) =>
     (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
-  const inSeal = (x, y) => Math.hypot(x + 0.5 - c, y + 0.5 - c) < sealR + 1.1;
+  // centre picture: a bit taller than the seal, its width from its own proportions (centerAspect = w / h)
+  const imgH = sealR * 2.5;
+  const imgW = imgH * centerAspect;
+  const clearX = imgW / 2 + 0.9;
+  const clearY = imgH / 2 + 0.9;
+  const inSeal = centerImg
+    ? (x, y) => ((x + 0.5 - c) / clearX) ** 2 + ((y + 0.5 - c) / clearY) ** 2 < 1
+    : (x, y) => Math.hypot(x + 0.5 - c, y + 0.5 - c) < sealR + 1.1;
 
   const dots = [];
   for (let y = 0; y < n; y++) {
@@ -73,7 +81,9 @@ export default function WeddingQR({ url, className = "", id = "tr", initials = "
       {eye(n - 7, 0)}
       {eye(0, n - 7)}
 
-      {/* centre seal */}
+      {centerImg ? (
+        <image href={centerImg} x={c - imgW / 2} y={c - imgH / 2} width={imgW} height={imgH} />
+      ) : (
       <g transform={`translate(${c} ${c})`}>
         <circle r={sealR + 0.9} fill="#ffffff" />
         <path d={sealPath(sealR)} fill={`url(#${id}-wax)`} />
@@ -91,6 +101,7 @@ export default function WeddingQR({ url, className = "", id = "tr", initials = "
         </text>
         <ellipse cx={-sealR * 0.32} cy={-sealR * 0.45} rx={sealR * 0.3} ry={sealR * 0.12} fill="#fff" opacity="0.2" transform="rotate(-30)" />
       </g>
+      )}
     </svg>
   );
 }
