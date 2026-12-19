@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import Petals from "./Petals";
 
 gsap.registerPlugin(useGSAP);
 
@@ -35,6 +36,7 @@ export default function Intro({ onOpen }) {
         }
         st.opened = true;
         st.tl = gsap.timeline({ defaults: { ease: "power2.inOut" } }).to(".e-hint", { opacity: 0, duration: 0.3 }, 0);
+        st.tl.to(".e-petals", { opacity: 0, duration: 0.6 }, 0.2);
         if (!reduced) st.tl.to(".e-cover", { scale: 1.7, duration: 1.5 }, 0);
         st.tl.add(() => onOpen(), 0.5).to(root.current, { autoAlpha: 0, duration: 0.9 }, 0.6);
       });
@@ -82,6 +84,8 @@ export default function Intro({ onOpen }) {
         </div>
       </div>
 
+      <Petals className="e-petals z-[15]" />
+
       {/* hint, also the keyboard way in */}
       <button
         type="button"
@@ -92,7 +96,7 @@ export default function Intro({ onOpen }) {
         className="e-hint absolute inset-x-0 z-20 bottom-[max(28px,env(safe-area-inset-bottom))] mx-auto flex w-fit items-center gap-2 whitespace-nowrap rounded-full bg-maroon/80 px-4 py-2 text-[11px] font-semibold tracking-wide text-gold-soft ring-1 ring-gold/60 backdrop-blur"
       >
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-soft" />
-        Tap anywhere to open
+        Tap Anywhere To Open
       </button>
     </div>
   );

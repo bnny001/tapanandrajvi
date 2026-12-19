@@ -154,28 +154,17 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
                           {v.name}, {v.area}
                         </span>
                       </p>
-                      <div className="mx-[18px] mb-2 flex gap-2 pt-1">
-                        <a
-                          href={v.map}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-3 py-2 text-[11px] font-semibold text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] active:scale-95"
+                      {ev.meal && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onMenu(day.id);
+                          }}
+                          className="ml-6 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] ring-1 ring-gold/60 active:scale-95"
                         >
-                          <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2} /> Directions
-                        </a>
-                        {ev.meal && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onMenu(day.id);
-                            }}
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-cream px-3 py-2 text-[11px] font-semibold text-primary ring-1 ring-sand active:scale-95"
-                          >
-                            <Icon name="menu" className="h-3.5 w-3.5" strokeWidth={2} /> View menu
-                          </button>
-                        )}
-                      </div>
+                          <Icon name="menu" className="h-3.5 w-3.5" strokeWidth={2} /> View menu
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -238,14 +227,12 @@ export function LiveBanner({ live, compact = false, centered = false }) {
           </span>
         </span>
         <span className="relative min-w-0 flex-1 text-left">
-          <span className="flex items-center gap-1.5 font-caps text-[8.5px] font-semibold tracking-[0.12em] text-gold-soft/80">
+          <span className={`flex items-center gap-1.5 font-caps font-semibold tracking-[0.12em] ${before ? "text-[13px] text-gold-soft" : "text-[8.5px] text-gold-soft/80"}`}>
             {pulse && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-soft" />}
             {before ? "To the celebrations" : top}
           </span>
-          <span className="gold-text block truncate font-serif text-[17px] font-bold leading-tight">
-            {before ? `${days[0].day} ${days[0].month}` : main}
-          </span>
-          <span className="mt-[3px] flex items-center gap-1 font-caps text-[8.5px] font-semibold tracking-[0.1em] text-[#f3d798]">
+          {!before && <span className="gold-text block truncate font-serif text-[17px] font-bold leading-tight">{main}</span>}
+          <span className={`flex items-center gap-1 font-caps font-semibold tracking-[0.1em] text-[#f3d798] ${before ? "mt-[5px] text-[11px]" : "mt-[3px] text-[8.5px]"}`}>
             <span className="truncate">{before ? "View itinerary" : sub}</span>
             <span className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden>›</span>
           </span>

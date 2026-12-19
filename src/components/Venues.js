@@ -9,6 +9,7 @@ import { fmtTime } from "@/lib/time";
 import Icon from "./Icons";
 import { Art } from "./Art";
 import SceneHeader from "./SceneHeader";
+import VenueMap from "./VenueMap";
 import { CARD, Chain, ChainRing, Flourish, Medallion } from "./Ornate";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -24,11 +25,27 @@ const byVenue = Object.entries(venues)
   }))
   .filter((v) => v.days.length > 0);
 
+// map place id -> the venues there, for the maroon pins
+const eventPlaces = {};
+for (const v of byVenue) {
+  if (!v.place) continue;
+  const count = v.days.reduce((n, g) => n + g.events.length, 0);
+  (eventPlaces[v.place] ??= []).push({ id: v.id, name: v.name, count });
+}
+
 const shortDate = (d) => `${d.day} ${d.month.slice(0, 3)}`;
 
 export default function Venues() {
   const root = useRef(null);
   const [open, setOpen] = useState(byVenue[0].id); // first card starts open
+  const [place, setPlace] = useState(null); // the pin picked on the resort map
+  const map = useRef(null);
+
+  // a pin where events happen opens that venue's card below the map
+  const pickPlace = (id) => {
+    setPlace(id);
+    if (id && eventPlaces[id]) setOpen(eventPlaces[id][0].id);
+  };
 
   useGSAP(
     () => {
@@ -74,11 +91,16 @@ export default function Venues() {
         </div>
       </SceneHeader>
 
+      <VenueMap ref={map} selected={place} onSelect={pickPlace} eventPlaces={eventPlaces} />
+
       <ol className="t-list relative mx-4 mt-4 pl-7">
         <Chain />
         {byVenue.map((v) => {
           const isOpen = open === v.id;
-          const toggle = () => setOpen(isOpen ? null : v.id);
+          const toggle = () => {
+            setOpen(isOpen ? null : v.id);
+            if (!isOpen && v.place) setPlace(v.place); // light its pin on the map
+          };
           const count = v.days.reduce((n, g) => n + g.events.length, 0);
           const first = v.days[0].day;
           const last = v.days[v.days.length - 1].day;
@@ -112,21 +134,14 @@ export default function Venues() {
                 <div className="acc" data-open={isOpen}>
                   <div>
                     {/* what happens here, day by day */}
-                    <ul className="mt-3 space-y-2 border-t border-[#d9bf86]/70 pt-3">
+                    <ul className={`mt-3 space-y-3 border-t border-[#d9bf86]/70 pt-3 ${v.place ? "" : "pb-3"}`}>
                       {v.days.map(({ day, events }) => (
-                        <li key={day.id} className="flex items-start gap-3">
-                          <span className="w-[44px] shrink-0 text-center leading-none">
-                            <span className="block font-caps text-[17px] font-bold text-primary">
-                              {day.day}
-                              <sup className="text-[8px]">{day.sup}</sup>
-                            </span>
-                            <span className="mt-1 block text-[8.5px] font-semibold uppercase leading-[1.25] tracking-[0.12em] text-[#9a7030]">
-                              {day.weekday.slice(0, 3)}
-                              <br />
-                              {day.month.slice(0, 3)}
-                            </span>
-                          </span>
-                          <span className="min-w-0 flex-1 space-y-0.5 pt-px">
+                        <li key={day.id}>
+                          {/* the day, then what happens here that day */}
+                          <p className="font-caps text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9a7030]">
+                            {day.weekday.slice(0, 3)} · {day.day} {day.month.slice(0, 3)}
+                          </p>
+                          <span className="mt-0.5 block space-y-0.5">
                             {events.map((e) => {
                               const t = fmtTime(e.t);
                               return (
@@ -143,15 +158,19 @@ export default function Venues() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={v.map}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="mx-[18px] mb-2 mt-3 flex items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-[11px] font-semibold text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] active:scale-95"
-                    >
-                      <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2} /> Directions
-                    </a>
+                    {v.place && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setPlace(v.place);
+                          map.current?.show(v.place);
+                        }}
+                        className="mx-[18px] mb-2 mt-3 flex w-[calc(100%-36px)] items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-[11px] font-semibold text-gold-soft shadow-[0_8px_18px_-10px_rgba(122,16,20,0.9)] active:scale-95"
+                      >
+                        <Icon name="pin" className="h-3.5 w-3.5" strokeWidth={2} /> Show on resort map
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

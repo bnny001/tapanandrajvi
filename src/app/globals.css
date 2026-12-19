@@ -323,3 +323,37 @@ body {
    revealed (clip-path) as you scroll so the links never stretch. */
 .chain { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cellipse cx='4' cy='3.4' rx='2.5' ry='3' fill='none' stroke='%23dcc58e' stroke-width='1.2'/%3E%3Crect x='3.2' y='6.4' width='1.6' height='5.2' rx='0.8' fill='none' stroke='%23dcc58e' stroke-width='0.9'/%3E%3C/svg%3E") center top / 8px 12px repeat-y; }
 .chain-lit { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12'%3E%3Cellipse cx='4' cy='3.4' rx='2.5' ry='3' fill='none' stroke='%23b08636' stroke-width='1.2'/%3E%3Crect x='3.2' y='6.4' width='1.6' height='5.2' rx='0.8' fill='none' stroke='%23b08636' stroke-width='0.9'/%3E%3C/svg%3E") center top / 8px 12px repeat-y; }
+
+/* falling petals (Petals.js) */
+.petal {
+  animation: petal-fall var(--dur) linear var(--delay) infinite;
+}
+.petal-spin {
+  animation: petal-spin var(--flip) ease-in-out var(--delay) infinite alternate;
+  transform-style: preserve-3d;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: 0.55; }
+  25% { transform: translate3d(var(--sway), 25vh, 0); }
+  50% { transform: translate3d(calc(var(--sway) * -0.5), 50vh, 0); }
+  75% { transform: translate3d(var(--sway), 75vh, 0); }
+  92% { opacity: 0.5; }
+  100% { transform: translate3d(0, calc(100vh + 60px), 0); opacity: 0; }
+}
+@keyframes petal-spin {
+  from { transform: rotateZ(calc(-30deg * var(--spin))) rotateX(10deg) rotateY(-20deg); }
+  to { transform: rotateZ(calc(60deg * var(--spin))) rotateX(70deg) rotateY(50deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal { display: none; }
+}
+
+/* resort map: a ring pulsing out of the selected pin (VenueMap.js) */
+.map-ping {
+  animation: map-ping 1.6s ease-out infinite;
+}
+@keyframes map-ping {
+  0% { box-shadow: 0 0 0 0 rgb(243 215 152 / 0.9); }
+  100% { box-shadow: 0 0 0 14px rgb(243 215 152 / 0); }
+}

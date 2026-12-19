@@ -43,9 +43,9 @@ function Pool() {
 export function DiningHeader() {
   return (
     <SceneHeader wide>
-      {/* fireworks high in the sky: either side of the title and in the crown */}
-      <Art name="firework-a" w={12} shadow={false} className="left-[19cqw] top-[19cqw]" loop="burst" />
-      <Art name="firework-b" w={13} shadow={false} className="right-[19cqw] top-[17cqw]" loop="burst [animation-delay:-1.1s]" />
+      {/* fireworks high in the sky: in the arch's shoulders above the title, and in the crown */}
+      <Art name="firework-a" w={10} shadow={false} className="left-[27cqw] top-[10cqw]" loop="burst" />
+      <Art name="firework-b" w={11} shadow={false} className="right-[26cqw] top-[9cqw]" loop="burst [animation-delay:-1.1s]" />
       <Art name="firework-a" w={8} shadow={false} className="left-[46cqw] top-[4cqw]" loop="burst [animation-delay:-2.2s]" />
 
       {/* the terrace scene, set low so the pond's near edge runs off the header's foot */}
@@ -78,13 +78,9 @@ export function DiningHeader() {
         <Art name="lotus" w={5} className="v-in bottom-[2cqw] left-[66cqw]" loop="bob [animation-delay:-2.5s]" />
       </div>
 
-      <div className="absolute inset-x-[24cqw] top-[14.8cqw] text-center">
-        <p className="v-line font-caps text-[2cqw] font-semibold uppercase tracking-[0.02em] text-gold-soft/85">From our kitchen</p>
-        <h1 className="v-line gold-text font-script text-[6cqw] font-bold leading-[1.05]">Dining</h1>
-        <Flourish className="v-line mx-auto h-[2.4cqw] w-[24cqw] text-[#e0c27e]" />
-        <p className="v-line mt-[0.6cqw] font-caps text-[2.3cqw] font-semibold uppercase tracking-[0.12em] text-[#f3e3c3]/90">
-          Menus for every meal
-        </p>
+      <div className="absolute inset-x-[22cqw] top-[24.5cqw] z-10 text-center">
+        <h1 className="v-line gold-text whitespace-nowrap pb-[0.6cqw] font-script text-[3.8cqw] font-bold leading-[1.1]">Menus for every meal</h1>
+        <Flourish className="v-line mx-auto h-[2.4cqw] w-[26cqw] text-[#e0c27e]" />
       </div>
     </SceneHeader>
   );

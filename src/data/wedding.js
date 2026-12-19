@@ -30,15 +30,51 @@ export const HOTEL_MAP = `https://www.google.com/maps/search/?api=1&query=${enco
 
 export const venues = {
   itcLobby: { name: "ITC Lobby", area: "ITC Mementos", icon: "home", map: HOTEL_MAP },
-  newLawn: { name: "New Lawn", area: "Phase 2 · ITC Mementos", icon: "palm", map: HOTEL_MAP },
+  newLawn: { name: "Emerald Forest", area: "Phase 2 · ITC Mementos", icon: "palm", map: HOTEL_MAP },
   udaiPavilion: { name: "Udai Pavilion", area: "ITC Mementos", icon: "crown", map: HOTEL_MAP },
-  magicalGarden: { name: "Magical Garden", area: "ITC Mementos", icon: "flower", map: HOTEL_MAP },
-  poolSide: { name: "Pool Side", area: "ITC Mementos", icon: "lotus", map: HOTEL_MAP },
-  frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", icon: "lotus", map: HOTEL_MAP },
-  gardenExtension: { name: "Magical Garden Extension", area: "ITC Mementos", icon: "flower", map: HOTEL_MAP },
-  itcBridge: { name: "ITC Bridge", area: "ITC Mementos", icon: "garland", map: HOTEL_MAP },
-  magicalForest: { name: "Magical Forest", area: "ITC Mementos", icon: "trees", map: HOTEL_MAP },
-  resortLobby: { name: "Resort Lobby", area: "ITC Mementos", icon: "luggage", map: HOTEL_MAP },
+  magicalGarden: { name: "Magical Garden", area: "ITC Mementos", icon: "flower", place: "2", map: HOTEL_MAP },
+  poolSide: { name: "Pool Side", area: "ITC Mementos", icon: "lotus", place: "5", map: HOTEL_MAP },
+  frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", icon: "lotus", place: "9", map: HOTEL_MAP },
+  gardenExtension: { name: "Magical Garden Extension", area: "ITC Mementos", icon: "flower", place: "2", map: HOTEL_MAP },
+  itcBridge: { name: "ITC Bridge", area: "ITC Mementos", icon: "garland", place: "bridge", map: HOTEL_MAP },
+  magicalForest: { name: "Magical Forest", area: "ITC Mementos", icon: "trees", place: "3", map: HOTEL_MAP },
+  resortLobby: { name: "Resort Lobby", area: "ITC Mementos", icon: "luggage", place: "1", map: HOTEL_MAP },
+};
+
+// The resort map on the Venues page: the aerial photo from the hotel's villa-allotment sheet
+// ("Updated Floor Plan.pdf", page 1). x / y = where each place sits on the photo, in %.
+// A venue above points at its place with `place`; a place without a number (no) is not in
+// the hotel's legend. Venues with no `place` yet (ITC Lobby, Udai Pavilion, Emerald Forest)
+// get no pin until their spot is confirmed.
+export const resortMap = {
+  src: "/img/resort-map.webp",
+  width: 2000,
+  height: 826,
+  places: {
+    1: { no: "1", name: "Reception", x: 94.6, y: 77.5 },
+    2: { no: "2", name: "Magical Garden", x: 81.2, y: 83.2 },
+    3: { no: "3", name: "Magical Forest", x: 82.8, y: 65.1 },
+    4: { no: "4", name: "Mementos Hub", x: 22.4, y: 50.4 },
+    5: { no: "5", name: "Pool", x: 19.8, y: 61.5 },
+    6: { no: "6", name: "Spa", x: 6.9, y: 64.6 },
+    7: { no: "7", name: "Rock Bar Infinity Pool", x: 2.7, y: 52.5 },
+    8: { no: "8", name: "Udaipur State Room", x: 5.3, y: 47.8 },
+    9: { no: "9", name: "Frangipani Lawn", x: 16.0, y: 46.0 },
+    "9A": { no: "9A", name: "Lawn Tennis", x: 48.6, y: 46.0 },
+    bridge: { name: "ITC Bridge", x: 85.7, y: 76.1 },
+    10: { no: "10", name: "Villa 10", sub: "Presidential Villa", x: 13.9, y: 74.4 },
+    11: { no: "11", name: "Villa 11", sub: "Grand Presidential Villa", x: 36.9, y: 64.6 },
+    12: { no: "12", name: "Villa 12", sub: "8 keys", x: 39.0, y: 53.7 },
+    14: { no: "14", name: "Villa 14", sub: "17 keys", x: 55.6, y: 53.0 },
+    15: { no: "15", name: "Villa 15", sub: "6 keys", x: 67.8, y: 49.6 },
+    16: { no: "16", name: "Villa 16", sub: "29 keys", x: 70.5, y: 40.1 },
+    17: { no: "17", name: "Villa 17", sub: "6 keys", x: 28.8, y: 47.0 },
+    18: { no: "18", name: "Villa 18", sub: "8 keys", x: 31.0, y: 31.5 },
+    19: { no: "19", name: "Villa 19", sub: "10 keys", x: 36.3, y: 39.3 },
+    20: { no: "20", name: "Villa 20", sub: "8 keys", x: 37.4, y: 30.0 },
+    21: { no: "21", name: "Villa 21", sub: "12 keys", x: 50.2, y: 39.3 },
+    22: { no: "22", name: "Villa 22", sub: "11 keys", x: 44.9, y: 25.1 },
+  },
 };
 
 // Each day: art = arch banner cropped from that day's invitation page,
