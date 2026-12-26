@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { days } from "@/data/wedding";
 import { Flourish } from "./Ornate";
+import { POSTER_MOTION, PosterMotion, Sparkles } from "./Motion";
 
 gsap.registerPlugin(useGSAP);
 
@@ -57,15 +58,26 @@ export default function DayPoster({ dayId, ready }) {
       className="relative w-full overflow-hidden bg-forest [container-type:inline-size]"
       style={{ aspectRatio: day.posterAspect ?? "900 / 700" }}
     >
-      {slides.map((s, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={s.poster}
-          src={s.poster}
-          alt=""
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1200ms] ease-in-out ${i === idx ? "p-img opacity-100" : "opacity-0"}`}
-        />
-      ))}
+      {/* the pictures breathe slowly under their entrance zoom */}
+      <div className="breathe absolute inset-0">
+        {slides.map((s, i) => {
+          // pictures with chandeliers or lanterns show them swinging (cut out of a copy of the
+          // picture that has them painted out)
+          const motion = POSTER_MOTION[s.poster];
+          return (
+            <div
+              key={s.poster}
+              className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${i === idx ? "p-img opacity-100" : "opacity-0"}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={motion?.bg ?? s.poster} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+              {motion && <PosterMotion {...motion} />}
+            </div>
+          );
+        })}
+      </div>
+      {/* gold sparkles twinkling over the picture */}
+      <Sparkles className="inset-x-[12%] top-[6%] h-[70%]" />
       {/* only the function's name; its time and venue are on the cards below */}
       <div
         key={`${dayId}-${idx}`}
@@ -77,7 +89,7 @@ export default function DayPoster({ dayId, ready }) {
             ...(ink && { textShadow: ev.posterInkDark ? "0 1px 2px rgb(255 240 200 / 0.45)" : "0 1px 4px rgb(0 0 0 / 0.65)" }),
             ...(ev.posterLeading && { lineHeight: ev.posterLeading }),
           }}
-          className={`p-line whitespace-pre-line font-script ${name.length > 18 ? "text-[4cqw]" : "text-[5.1cqw]"} font-bold leading-[1.12] ${ink ? "" : "gold-text drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
+          className={`p-line whitespace-pre-line font-script ${name.length > 18 ? "text-[4cqw]" : "text-[5.1cqw]"} font-bold leading-[1.12] ${ink ? "" : "gold-shine drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
         >
           {name.replace(" & ", "\n& ").replace(" ki ", " ki\n")}
         </h1>

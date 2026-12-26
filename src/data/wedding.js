@@ -31,7 +31,7 @@ export const HOTEL_MAP = `https://www.google.com/maps/search/?api=1&query=${enco
 export const venues = {
   itcLobby: { name: "ITC Lobby", area: "ITC Mementos", icon: "home", map: HOTEL_MAP },
   newLawn: { name: "Emerald Forest", area: "Phase 2 · ITC Mementos", icon: "palm", map: HOTEL_MAP },
-  udaiPavilion: { name: "Udai Pavilion", area: "ITC Mementos", icon: "crown", map: HOTEL_MAP },
+  udaiPavilion: { name: "Udai Pavilion", area: "Mementos Hub · ITC Mementos", icon: "crown", place: "4", map: HOTEL_MAP },
   magicalGarden: { name: "Magical Garden", area: "ITC Mementos", icon: "flower", place: "2", map: HOTEL_MAP },
   poolSide: { name: "Pool Side", area: "ITC Mementos", icon: "lotus", place: "5", map: HOTEL_MAP },
   frangipani: { name: "Frangipani Lawn", area: "ITC Mementos", icon: "lotus", place: "9", map: HOTEL_MAP },
@@ -44,7 +44,7 @@ export const venues = {
 // The resort map on the Venues page: the aerial photo from the hotel's villa-allotment sheet
 // ("Updated Floor Plan.pdf", page 1). x / y = where each place sits on the photo, in %.
 // A venue above points at its place with `place`; a place without a number (no) is not in
-// the hotel's legend. Venues with no `place` yet (ITC Lobby, Udai Pavilion, Emerald Forest)
+// the hotel's legend. Venues with no `place` yet (ITC Lobby, Emerald Forest)
 // get no pin until their spot is confirmed.
 export const resortMap = {
   src: "/img/resort-map.webp",
@@ -54,7 +54,7 @@ export const resortMap = {
     1: { no: "1", name: "Reception", x: 94.6, y: 77.5 },
     2: { no: "2", name: "Magical Garden", x: 81.2, y: 83.2 },
     3: { no: "3", name: "Magical Forest", x: 82.8, y: 65.1 },
-    4: { no: "4", name: "Mementos Hub", x: 22.4, y: 50.4 },
+    4: { no: "4", name: "Udai Pavilion · Mementos Hub", x: 22.4, y: 50.4 },
     5: { no: "5", name: "Pool", x: 19.8, y: 61.5 },
     6: { no: "6", name: "Spa", x: 6.9, y: 64.6 },
     7: { no: "7", name: "Rock Bar Infinity Pool", x: 2.7, y: 52.5 },

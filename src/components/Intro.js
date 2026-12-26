@@ -4,6 +4,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Petals from "./Petals";
+import { Art } from "./Art";
+import { FountainWater, OPENING_LEAVES, Sparkles, SwayingLeaves, WaterShine } from "./Motion";
 
 gsap.registerPlugin(useGSAP);
 
@@ -46,6 +48,8 @@ export default function Intro({ onOpen }) {
         .timeline({ defaults: { ease: "power3.out" } })
         .from(".e-art", { scale: 1.06, duration: 2.2, ease: "power2.out" }, 0)
         .from(".e-words", { opacity: 0, y: 16, duration: 1.2 }, 0.3)
+        .from(".e-hang", { y: -30, opacity: 0, duration: 1, stagger: 0.1, ease: "back.out(1.6)" }, 0.5)
+        .from(".e-logo", { opacity: 0, scale: 0.8, duration: 1, ease: "power2.out" }, 0.9)
         .from(".e-hint", { opacity: 0, y: 10, duration: 0.5 }, 1.1);
     },
     { scope: root }
@@ -60,26 +64,44 @@ export default function Intro({ onOpen }) {
       aria-label="Welcome — tap to open your invitation"
     >
       <div className="e-cover absolute inset-0" style={{ transformOrigin: "50% 35%" }}>
-        {/* the pond, continued below the card: open water from the same painting's larger page,
-            faded in over the card's foot */}
+        {/* the pond, continued below the card: open water from the same painting's larger page
+            (only its upright lotuses, alternating with a mirrored copy), faded in over the card's foot */}
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-0 z-10 [mask-image:linear-gradient(transparent,#000_6cqw)]"
           style={{
             top: `calc(${CARD_H} - 6cqw)`,
-            background: `url(/img/psd/home-pond.webp) 50% 0 / calc(${CARD_W}) auto repeat-y`,
+            background: `url(/img/psd/pond-tile.webp) 50% 0 / calc(${CARD_W}) auto repeat-y`,
           }}
         />
         <div aria-hidden className="pond-ripple absolute inset-x-0 bottom-0 z-10" style={{ top: `calc(${CARD_H} * 0.9)` }} />
+        {/* light moving over the water */}
+        <WaterShine className="inset-x-0 bottom-0 z-10" style={{ top: `calc(${CARD_H} * 0.9)` }} />
         <div
           className="absolute top-0"
           style={{ width: `calc(${CARD_W})`, height: `calc(${CARD_H})`, left: `calc(50% - ${CARD_W} / 2)` }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/psd/opening.webp" alt="" fetchPriority="high" draggable={false} className="e-art h-full w-full select-none" />
+          {/* the art breathes slowly once it has settled */}
+          <div className="breathe absolute inset-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/psd/opening-bg.webp" alt="" fetchPriority="high" draggable={false} className="e-art h-full w-full select-none" />
+            {/* the painted banana leaves, cut out of the card so they sway from their stems,
+                and the fountain's water flowing */}
+            <SwayingLeaves items={OPENING_LEAVES} />
+            <FountainWater />
+          </div>
+          {/* jasmine garlands in the top corners and lanterns in the arch, gently swinging */}
+          <Art name="garland-corner" w={24} className="e-hang left-0 top-0" loop="swing swing-slower" />
+          <Art name="garland-corner" w={24} flip className="e-hang right-0 top-0" loop="swing swing-slower [animation-delay:-4.25s]" />
+          <Art name="lantern" w={5.5} className="e-hang left-[15%] -top-[1%]" loop="swing swing-slow" />
+          <Art name="lantern" w={5.5} className="e-hang right-[15%] -top-[1%]" loop="swing swing-slow [animation-delay:-3.5s]" />
+          <Sparkles className="inset-x-[16%] top-[8%] h-[45%]" />
           <h1 className="e-words absolute inset-x-[14%] top-[30%] -translate-y-1/2 text-center">
             <span className="block font-caps text-[5.4cqw] font-semibold tracking-[0.16em] text-gold-soft">You are</span>
-            <span className="gold-text mt-[1cqw] block pb-[2cqw] font-script text-[12.5cqw] font-bold leading-none">Invited</span>
+            <span className="gold-shine mt-[1cqw] block pb-[2cqw] font-script text-[12.5cqw] font-bold leading-none">Invited</span>
+            {/* the wedding's paisley emblem under the words */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/motif-gold.webp" alt="" draggable={false} className="e-logo mx-auto mt-[3cqw] h-[24cqw] w-auto select-none" />
           </h1>
         </div>
       </div>

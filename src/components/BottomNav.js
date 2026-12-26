@@ -9,8 +9,8 @@ gsap.registerPlugin(useGSAP);
 
 const items = [
   { id: "home", label: "Home", icon: "home" },
-  { id: "itinerary", label: "Itinerary", icon: "heart" },
   { id: "venues", label: "Venues", icon: "pin" },
+  { id: "itinerary", label: "Itinerary", icon: "heart" },
   { id: "dining", label: "Dining", icon: "menu" },
   { id: "help", label: "Help", icon: "phone" },
 ];
