@@ -5,14 +5,14 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Petals from "./Petals";
 import { Art } from "./Art";
-import { FountainWater, OPENING_LEAVES, Sparkles, SwayingLeaves, WaterShine } from "./Motion";
+import { Emblem, FountainRings, FountainWater, OPENING_LEAVES, Sparkles, SwayingLeaves, WaterShine } from "./Motion";
 
 gsap.registerPlugin(useGSAP);
 
-// The opening page: the invitation's fountain card (1281 x 1761, from the client's 8x11 artwork,
-// its lettering cleared) with only "You are Invited" in the arch. It is a little wider than a
-// phone screen; its pond carries on below it. A tap moves in through the arch onto the Home
-// page, which plays its own entrance behind it.
+// The opening page: the invitation's fountain card (1281 x 1761, from the client's 8x11 artwork, its
+// lettering and the floral band behind the fountain cleared) with "You are Invited" and the emblem in the arch.
+// It is a little wider than a phone screen; its pond carries on below it. A tap moves in through
+// the arch onto the Home page, which plays its own entrance behind it.
 
 const NAV = "(84px + env(safe-area-inset-bottom))"; // pond at the foot, as deep as the app's menu bar
 const WATER = "76px"; // open water kept above that
@@ -21,7 +21,7 @@ const WATER = "76px"; // open water kept above that
 const CARD_W = `clamp(100cqw, (100cqh - ${NAV} - ${WATER}) * 1281 / 1761, 113cqw)`;
 const CARD_H = `(${CARD_W} * 1761 / 1281)`;
 
-export default function Intro({ onOpen }) {
+export default function Intro({ onTap, onOpen }) {
   const root = useRef(null);
   const s = useRef({ opened: false, tl: null, open: null });
   const tap = () => s.current.open?.();
@@ -37,6 +37,7 @@ export default function Intro({ onOpen }) {
           return;
         }
         st.opened = true;
+        onTap?.(); // inside the tap itself, so the browser lets the music start
         st.tl = gsap.timeline({ defaults: { ease: "power2.inOut" } }).to(".e-hint", { opacity: 0, duration: 0.3 }, 0);
         st.tl.to(".e-petals", { opacity: 0, duration: 0.6 }, 0.2);
         if (!reduced) st.tl.to(".e-cover", { scale: 1.7, duration: 1.5 }, 0);
@@ -49,7 +50,6 @@ export default function Intro({ onOpen }) {
         .from(".e-art", { scale: 1.06, duration: 2.2, ease: "power2.out" }, 0)
         .from(".e-words", { opacity: 0, y: 16, duration: 1.2 }, 0.3)
         .from(".e-hang", { y: -30, opacity: 0, duration: 1, stagger: 0.1, ease: "back.out(1.6)" }, 0.5)
-        .from(".e-logo", { opacity: 0, scale: 0.8, duration: 1, ease: "power2.out" }, 0.9)
         .from(".e-hint", { opacity: 0, y: 10, duration: 0.5 }, 1.1);
     },
     { scope: root }
@@ -86,8 +86,9 @@ export default function Intro({ onOpen }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/img/psd/opening-bg.webp" alt="" fetchPriority="high" draggable={false} className="e-art h-full w-full select-none" />
             {/* the painted banana leaves, cut out of the card so they sway from their stems,
-                and the fountain's water flowing */}
+                and the fountain's water flowing, rings spreading from its foot */}
             <SwayingLeaves items={OPENING_LEAVES} />
+            <FountainRings />
             <FountainWater />
           </div>
           {/* jasmine garlands in the top corners and lanterns in the arch, gently swinging */}
@@ -96,13 +97,14 @@ export default function Intro({ onOpen }) {
           <Art name="lantern" w={5.5} className="e-hang left-[15%] -top-[1%]" loop="swing swing-slow" />
           <Art name="lantern" w={5.5} className="e-hang right-[15%] -top-[1%]" loop="swing swing-slow [animation-delay:-3.5s]" />
           <Sparkles className="inset-x-[16%] top-[8%] h-[45%]" />
-          <h1 className="e-words absolute inset-x-[14%] top-[30%] -translate-y-1/2 text-center">
+          <h1 className="e-words absolute inset-x-[14%] top-[12.5%] text-center">
             <span className="block font-caps text-[5.4cqw] font-semibold tracking-[0.16em] text-gold-soft">You are</span>
             <span className="gold-shine mt-[1cqw] block pb-[2cqw] font-script text-[12.5cqw] font-bold leading-none">Invited</span>
-            {/* the wedding's paisley emblem under the words */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/motif-gold.webp" alt="" draggable={false} className="e-logo mx-auto mt-[3cqw] h-[24cqw] w-auto select-none" />
           </h1>
+          {/* the wedding's paisley emblem, between the words and the fountain's jet, growing up from its stem */}
+          <div className="grow-up absolute inset-x-0 top-[31%] h-[30%]">
+            <Emblem className="mx-auto h-full" />
+          </div>
         </div>
       </div>
 

@@ -62,24 +62,24 @@ export function DiningHeader() {
 
         {/* sofa on the left, a quarter behind the pillar; urli beside it */}
         <Art name="sofa" w={40} shadow="deep" className="v-in -left-[2cqw] bottom-[19cqw]" />
-        <Art name="urli" w={12} shadow="deep" className="v-in bottom-[19.5cqw] left-[35cqw]" />
+        <Art name="urli" w={12} shadow="deep" className="v-in bottom-[19.5cqw] left-[35cqw]" loop="shimmer" />
         {/* the peacock on a pedestal at the railing's end */}
         <Art name="pedestal" w={9} shadow="deep" className="v-in bottom-[21cqw] right-[14cqw]" />
-        <Art name="peacock" w={14} shadow="deep" className="v-in bottom-[21.5cqw] right-[11.5cqw]" />
-        <Art name="kalash" w={7} shadow="deep" className="v-in bottom-[20cqw] right-[26cqw]" />
+        <Art name="peacock" w={14} shadow="deep" className="v-in bottom-[21.5cqw] right-[11.5cqw]" loop="sway-b sway-gentle [animation-delay:-2s]" />
+        <Art name="kalash" w={7} shadow="deep" className="v-in bottom-[20cqw] right-[26cqw]" loop="shimmer [animation-delay:-1.3s]" />
 
         {/* the lotus pond in front, its fountain in the middle */}
         <Pool />
-        <Art name="lily-pads" w={24} shadow={false} className="v-in bottom-[3cqw] left-[9cqw]" />
-        <Art name="lily-pads" w={24} shadow={false} flip className="v-in bottom-[4cqw] right-[9cqw]" />
-        <Art name="fountain" w={20} shadow="soft" className="v-in bottom-[13cqw] left-[40cqw]" />
+        <Art name="lily-pads" w={24} shadow={false} className="v-in bottom-[3cqw] left-[9cqw]" loop="bob [animation-duration:4.7s]" />
+        <Art name="lily-pads" w={24} shadow={false} flip className="v-in bottom-[4cqw] right-[9cqw]" loop="bob [animation-duration:4.7s] [animation-delay:-3s]" />
+        <Art name="fountain" w={20} shadow="soft" className="v-in bottom-[13cqw] left-[40cqw]" loop="shimmer" />
         <Art name="lotus" w={6.5} className="v-in bottom-[12cqw] left-[24cqw]" loop="bob" />
         <Art name="lotus" w={6} className="v-in bottom-[11cqw] right-[22cqw]" loop="bob [animation-delay:-1.5s]" />
         <Art name="lotus" w={5} className="v-in bottom-[2cqw] left-[66cqw]" loop="bob [animation-delay:-2.5s]" />
       </div>
 
       <div className="absolute inset-x-[22cqw] top-[24.5cqw] z-10 text-center">
-        <h1 className="v-line gold-text whitespace-nowrap pb-[0.6cqw] font-script text-[3.8cqw] font-bold leading-[1.1]">Menus for every meal</h1>
+        <h1 className="v-line gold-shine whitespace-nowrap pb-[0.6cqw] font-script text-[3.8cqw] font-bold leading-[1.1]">Menus for every meal</h1>
         <Flourish className="v-line mx-auto h-[2.4cqw] w-[26cqw] text-[#e0c27e]" />
       </div>
     </SceneHeader>

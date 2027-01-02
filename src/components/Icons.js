@@ -28,6 +28,8 @@ import {
   Sparkles,
   TreePalm,
   Trees,
+  Volume2,
+  VolumeX,
   Utensils,
   UtensilsCrossed,
 } from "lucide-react";
@@ -62,6 +64,8 @@ const ICONS = {
   phone: Phone,
   hanger: Shirt,
   clock: Clock,
+  sound: Volume2,
+  muted: VolumeX,
   chevron: ChevronDown,
   arrow: ArrowUpRight,
 };

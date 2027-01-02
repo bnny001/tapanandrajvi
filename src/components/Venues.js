@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import gsap from "gsap";
+import { Emblem } from "./Motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { couple, days, venues, HOTEL_MAP } from "@/data/wedding";
@@ -75,10 +76,9 @@ export default function Venues() {
       <SceneHeader>
         <Art name="palace-trees" w={48} shadow={false} className="v-in bottom-[0.6cqw] left-[26cqw]" />
         <div className="absolute inset-x-[24cqw] top-[10cqw] text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/motif-gold.webp" alt="" className="v-line mx-auto h-[7cqw] w-auto" />
+          <Emblem className="v-line mx-auto h-[7cqw]" />
           <p className="v-line mt-[0.8cqw] font-caps text-[2.2cqw] font-semibold uppercase tracking-[0.14em] text-gold-soft/85">Welcome to</p>
-          <h1 className="v-line gold-text whitespace-nowrap font-script text-[6cqw] font-bold leading-[1.05]">Our Venues</h1>
+          <h1 className="v-line gold-shine whitespace-nowrap font-script text-[6cqw] font-bold leading-[1.05]">Our Venues</h1>
           <Flourish className="v-line mx-auto mt-[0.4cqw] h-[2.4cqw] w-[24cqw] text-[#e0c27e]" />
           <a
             href={HOTEL_MAP}

@@ -38,6 +38,9 @@ export function Medallion({ icon, live = false, size = 42 }) {
         <circle cx="24" cy="24" r="15.2" fill="none" stroke="url(#med-gold)" strokeWidth="0.5" strokeOpacity="0.7" />
       </svg>
       <Icon name={icon} style={{ width: size * 0.385, height: size * 0.385 }} className={`relative ${live ? "text-gold-soft" : "text-[#8c6424]"}`} strokeWidth={1.6} />
+      <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden>
+        <span className="sheen absolute inset-0" />
+      </span>
     </span>
   );
 }

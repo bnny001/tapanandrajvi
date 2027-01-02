@@ -177,7 +177,22 @@ export default function Itinerary({ dayId, live, ready, onMenu }) {
   );
 }
 
-export function LiveBanner({ live, compact = false, centered = false }) {
+// The days to go, counting up to the number when the page appears
+function DayCount({ n, ready }) {
+  const el = useRef(null);
+  useGSAP(
+    () => {
+      if (!ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = { v: 0 };
+      const show = () => (el.current.textContent = Math.round(c.v));
+      gsap.to(c, { v: n, duration: 1.6, delay: 0.9, ease: "power2.out", onStart: show, onUpdate: show });
+    },
+    { dependencies: [n, ready] }
+  );
+  return <span ref={el} className="gold-text font-serif text-[22px] font-bold tabular-nums">{n}</span>;
+}
+
+export function LiveBanner({ live, compact = false, centered = false, ready = true }) {
   if (!live) return <div className={compact ? "h-[78px]" : "mt-4 h-[78px]"} />;
   let top, main, sub, icon = "heart", pulse = false;
   if (live.phase === "before") {
@@ -213,12 +228,15 @@ export function LiveBanner({ live, compact = false, centered = false }) {
     return (
       <div className="group relative flex items-center gap-3 rounded-[16px] bg-gradient-to-b from-[#6a0a0d] to-[#4a0507] p-2 pr-3 shadow-[0_16px_26px_-14px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,226,170,0.18)] ring-1 ring-gold/80">
         <span className="pointer-events-none absolute inset-[3px] rounded-[13px] border border-gold-soft/25" aria-hidden />
+        <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[16px]" aria-hidden>
+          <span className="sheen absolute inset-0" />
+        </span>
         {/* medallion */}
         <span className={`relative grid h-[58px] w-[58px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#fbe7b4] via-[#e2bd72] to-[#a87a32] p-[2.5px] shadow-[0_4px_10px_-3px_rgba(0,0,0,0.7)] ${pulse ? "live-ring" : ""}`}>
           <span className="grid h-full w-full place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#9a1c20,#5a0709)] text-gold-soft">
             {before ? (
               <span className="flex flex-col items-center leading-none">
-                <span className="gold-text font-serif text-[22px] font-bold">{live.daysToGo}</span>
+                <DayCount n={live.daysToGo} ready={ready} />
                 <span className="mt-[2px] font-caps text-[7px] font-bold tracking-[0.14em] text-gold-soft/85">{live.daysToGo === 1 ? "DAY" : "DAYS"}</span>
               </span>
             ) : (
@@ -227,9 +245,9 @@ export function LiveBanner({ live, compact = false, centered = false }) {
           </span>
         </span>
         <span className="relative min-w-0 flex-1 text-left">
-          <span className={`flex items-center gap-1.5 font-caps font-semibold tracking-[0.12em] ${before ? "text-[13px] text-gold-soft" : "text-[8.5px] text-gold-soft/80"}`}>
+          <span className={`flex items-center gap-1.5 font-caps font-semibold tracking-[0.12em] ${before ? "whitespace-nowrap text-[clamp(10.5px,3.1vw,13px)] tracking-[0.06em]! text-gold-soft" : "text-[8.5px] text-gold-soft/80"}`}>
             {pulse && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-soft" />}
-            {before ? "To the celebrations" : top}
+            {before ? "To The Endless Memories" : top}
           </span>
           {!before && <span className="gold-text block truncate font-serif text-[17px] font-bold leading-tight">{main}</span>}
           <span className={`flex items-center gap-1 font-caps font-semibold tracking-[0.1em] text-[#f3d798] ${before ? "mt-[5px] text-[11px]" : "mt-[3px] text-[8.5px]"}`}>

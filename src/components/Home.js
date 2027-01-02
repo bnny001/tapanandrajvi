@@ -22,7 +22,6 @@ export default function Home({ ready, live, onGo }) {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .from(".s-art", { scale: 1.06, duration: 1.8, ease: "power2.out" }, 0)
-        .from(".s-words", { opacity: 0, y: 16, duration: 1.1 }, 0.4)
         .from(".s-hang", { y: -30, opacity: 0, duration: 1, stagger: 0.12, ease: "back.out(1.6)" }, 0.6)
         .from(".s-live", { y: 16, opacity: 0, duration: 0.7 }, 0.8);
     },
@@ -42,14 +41,17 @@ export default function Home({ ready, live, onGo }) {
         <h1 className="sr-only">
           {couple.groom} &amp; {couple.bride}, {couple.dateLine}, {couple.location}
         </h1>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/psd/cover-lettering.webp" alt="" draggable={false} className="s-words absolute left-[32%] top-[17%] w-[43%] select-none" />
-        {/* a soft gleam passing over the gold lettering (masked to its shapes) */}
-        <div
-          aria-hidden
-          className="s-words gleam absolute left-[32%] top-[17%] aspect-[560/760] w-[43%]"
-          style={{ maskImage: "url(/img/psd/cover-lettering.webp)", WebkitMaskImage: "url(/img/psd/cover-lettering.webp)" }}
-        />
+        {/* the lettering unrolls once the invitation opens, then a soft gleam passes over its gold
+            now and then (masked to its shapes) */}
+        <div className={`absolute left-[32%] top-[17%] aspect-[560/760] w-[43%] ${ready ? "unroll" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/psd/cover-lettering.webp" alt="" draggable={false} className="h-full w-full select-none" />
+          <div
+            aria-hidden
+            className="gleam absolute inset-0"
+            style={{ maskImage: "url(/img/psd/cover-lettering.webp)", WebkitMaskImage: "url(/img/psd/cover-lettering.webp)" }}
+          />
+        </div>
         {/* lanterns swinging in the two side arches, sparkles in the velvet arch, light on the pond */}
         <Art name="lantern" w={6} className="s-hang left-[6.5%] top-[19.5%]" loop="swing swing-slow" />
         <Art name="lantern" w={6} className="s-hang right-[6.5%] top-[19.5%]" loop="swing swing-slow [animation-delay:-3.5s]" />
@@ -63,7 +65,7 @@ export default function Home({ ready, live, onGo }) {
         className="s-live absolute left-1/2 z-20 block w-[min(78%,340px)] -translate-x-1/2"
         style={{ bottom: "calc(84px + env(safe-area-inset-bottom) + 10px)" }}
       >
-        <LiveBanner live={live} centered />
+        <LiveBanner live={live} centered ready={ready} />
       </button>
     </div>
   );

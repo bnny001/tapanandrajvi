@@ -44,7 +44,7 @@ export default function SceneHeader({ children, wide = false }) {
         .from(".v-side", { opacity: 0, duration: 0.8, stagger: 0.08 }, "-=0.7")
         .from(".v-flower", { y: 24, opacity: 0, duration: 0.8, stagger: 0.06, ease: "back.out(1.6)" }, "-=0.5")
         .from(".v-hang", { y: -40, opacity: 0, duration: 0.9, stagger: 0.1, ease: "back.out(1.6)" }, "-=0.8")
-        .from(".v-line", { opacity: 0, duration: 0.8, stagger: 0.07, ease: "power1.out" }, "-=0.6");
+        .from(".v-line", { opacity: 0, duration: 0.8, stagger: 0.07, ease: "power1.out" }, 0.8);
     },
     { scope: root }
   );

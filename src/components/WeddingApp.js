@@ -15,6 +15,8 @@ import Venues from "./Venues";
 import Dining, { DiningHeader } from "./Dining";
 import BottomNav from "./BottomNav";
 import ContactSheet from "./ContactSheet";
+import Music from "./Music";
+import { Emblem } from "./Motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -25,6 +27,7 @@ export default function WeddingApp() {
   const [live, setLive] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const main = useRef(null);
+  const music = useRef(null);
 
   // Live "now / next" state, refreshed every minute. Opens today's tab automatically.
   useEffect(() => {
@@ -60,7 +63,8 @@ export default function WeddingApp() {
 
   return (
     <>
-      <Intro onOpen={() => setReady(true)} />
+      <Intro onTap={() => music.current?.play()} onOpen={() => setReady(true)} />
+      <Music ref={music} />
 
       <div ref={main} className={`paper relative z-10 mx-auto min-h-dvh overflow-x-clip max-w-[480px] ${tab === "home" ? "" : "pb-[92px]"} shadow-[0_0_60px_rgba(62,11,12,0.12)]`}>
         {tab === "dining" && <DiningHeader />}
@@ -91,8 +95,9 @@ export default function WeddingApp() {
               borderImage: "url(/img/footer-card.webp) 92 0 86 fill / 10.6cqw 0 10cqw stretch",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/motif-gold.webp" alt="" className="absolute left-1/2 top-[-8.6cqw] h-[11cqw] w-[11cqw] -translate-x-1/2 opacity-95" />
+            <div className="absolute inset-x-0 top-[-8.6cqw]">
+              <Emblem className="mx-auto h-[11cqw]" />
+            </div>
             <div className="pb-[5cqw] pt-[4cqw]">
               <p className="font-caps text-[11px] font-semibold tracking-[0.2em] text-gold-soft/85">With love from</p>
               <p className="gold-text mt-1 font-caps text-[21px] font-bold leading-tight tracking-wide">{couple.families}</p>

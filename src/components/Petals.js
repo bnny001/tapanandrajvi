@@ -10,14 +10,14 @@ const IVORY = `grayscale(1) brightness(3.6) sepia(0.3) ${SHADOW}`;
 const LEFT = [6, 72, 30, 90, 50, 16, 82, 41, 62, 24];
 const COUNT = LEFT.length;
 const PETALS = LEFT.map((left, i) => {
-  const dur = 13 + (i % 4) * 2.5; // 13-20.5s
+  const dur = 10 + (i % 4) * 2; // 10-16s
   return {
     left,
     size: 9 + (i % 3) * 2, // 9-13px
     dur,
     delay: -((i / COUNT) * dur + (i % 3) * 1.3),
     sway: 24 + (i % 4) * 10,
-    flip: 2.2 + (i % 3) * 0.8, // seconds per flutter
+    flip: 1.7 + (i % 3) * 0.6, // seconds per flutter
     ivory: i % 2 === 1, // alternate soft pink and ivory
     spin: i % 2 ? 1 : -1,
   };

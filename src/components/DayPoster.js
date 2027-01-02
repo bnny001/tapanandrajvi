@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { days } from "@/data/wedding";
 import { Flourish } from "./Ornate";
+import LivingPicture from "./LivingPicture";
+import Petals from "./Petals";
 import { POSTER_MOTION, PosterMotion, Sparkles } from "./Motion";
 
 gsap.registerPlugin(useGSAP);
@@ -69,8 +71,7 @@ export default function DayPoster({ dayId, ready }) {
               key={s.poster}
               className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${i === idx ? "p-img opacity-100" : "opacity-0"}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={motion?.bg ?? s.poster} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+              <LivingPicture poster={s.poster} src={motion?.bg ?? s.poster} active={i === idx} />
               {motion && <PosterMotion {...motion} />}
             </div>
           );
@@ -78,6 +79,7 @@ export default function DayPoster({ dayId, ready }) {
       </div>
       {/* gold sparkles twinkling over the picture */}
       <Sparkles className="inset-x-[12%] top-[6%] h-[70%]" />
+      <Petals />
       {/* only the function's name; its time and venue are on the cards below */}
       <div
         key={`${dayId}-${idx}`}
@@ -97,7 +99,7 @@ export default function DayPoster({ dayId, ready }) {
       </div>
 
       {slides.length > 1 && (
-        <div className="absolute right-3 top-3 flex gap-1.5 rounded-full bg-black/25 px-2 py-1.5 backdrop-blur-sm">
+        <div className="absolute left-3 top-3 flex gap-1.5 rounded-full bg-black/25 px-2 py-1.5 backdrop-blur-sm">
           {slides.map((s, i) => (
             <button
               key={s.poster}

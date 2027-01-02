@@ -211,7 +211,7 @@ body {
 }
 .burst {
   animation-name: burst;
-  animation-duration: 3.2s;
+  animation-duration: 2.5s;
   animation-timing-function: ease-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
@@ -228,7 +228,7 @@ body {
   position: absolute;
   inset: -2cqw 0 0;
   background: repeating-linear-gradient(180deg, transparent 0 1.1cqw, rgb(12 28 38 / 0.12) 1.1cqw 1.5cqw, rgb(255 255 255 / 0.05) 1.5cqw 1.7cqw);
-  animation: ripple 5s linear infinite;
+  animation: ripple 3.9s linear infinite;
 }
 @keyframes ripple {
   from { transform: translateY(0); }
@@ -237,13 +237,13 @@ body {
 .swing {
   transform-origin: 50% 0;
   animation-name: swing;
-  animation-duration: 5s;
+  animation-duration: 3.9s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
 /* calmer swings for the opening page and Home */
-.swing-slow { animation-duration: 7s; }
-.swing-slower { animation-duration: 8.5s; }
+.swing-slow { animation-duration: 5.46s; }
+.swing-slower { animation-duration: 6.63s; }
 @keyframes swing {
   0%, 100% { transform: rotate(-2.5deg); }
   50% { transform: rotate(2.5deg); }
@@ -251,17 +251,23 @@ body {
 .sway-b {
   transform-origin: 50% 100%;
   animation-name: sway-b;
-  animation-duration: 7s;
+  animation-duration: 5.46s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
-@keyframes sway-b {
+/* the peacock: a much smaller sway than the plants */
+.sway-gentle { animation-name: sway-gentle; }
+@keyframes sway-gentle {
   0%, 100% { transform: rotate(-1.2deg); }
   50% { transform: rotate(1.2deg); }
 }
+@keyframes sway-b {
+  0%, 100% { transform: rotate(-2.6deg); }
+  50% { transform: rotate(2.6deg); }
+}
 .bob {
   animation-name: bob;
-  animation-duration: 4s;
+  animation-duration: 3.12s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
@@ -270,14 +276,14 @@ body {
   50% { transform: translateY(-0.8cqw) rotate(1deg); }
 }
 .shimmer {
-  animation: shimmer 2.6s ease-in-out infinite;
+  animation: shimmer 2.03s ease-in-out infinite;
 }
 @keyframes shimmer {
   0%, 100% { filter: brightness(1); }
   50% { filter: brightness(1.12) saturate(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .water::after, .pond-ripple::after, .swing, .sway-b, .bob, .shimmer, .burst { animation: none; }
+  .water::after, .pond-ripple::after, .swing, .sway-b, .sway-gentle, .bob, .shimmer, .burst { animation: none; }
 }
 
 /* Deep velvet wash (intro, sub-page headers, sticker) */
@@ -364,7 +370,7 @@ body {
 /* Slow, quiet life in the pictures (opening page, Home cover, itinerary posters). */
 .breathe {
   transform-origin: 50% 40%;
-  animation: breathe 18s ease-in-out 2.5s infinite alternate;
+  animation: breathe 14.04s ease-in-out 2.5s infinite alternate;
   will-change: transform;
 }
 @keyframes breathe {
@@ -380,7 +386,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shine 7.5s ease-in-out 2s infinite;
+  animation: shine 5.85s ease-in-out 2s infinite;
 }
 @keyframes shine {
   0% { background-position: 100% 0, 0 0; }
@@ -392,7 +398,7 @@ body {
   background: linear-gradient(110deg, transparent 42%, rgb(255 248 225 / 0.6) 50%, transparent 58%) 100% 0 / 250% 100% no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
-  animation: gleam 8.5s ease-in-out 3s infinite;
+  animation: gleam 6.63s ease-in-out 3s infinite;
   pointer-events: none;
 }
 @keyframes gleam {
@@ -409,7 +415,7 @@ body {
   background: radial-gradient(circle, #fff6d8 0 30%, #f1d48c 55%, transparent 72%);
   box-shadow: 0 0 6px 2px rgb(243 215 152 / 0.55);
   opacity: 0;
-  animation: sparkle 5.4s ease-in-out infinite;
+  animation: sparkle 4.21s ease-in-out infinite;
 }
 @keyframes sparkle {
   0%, 100% { opacity: 0; transform: translateY(0) scale(0.4); }
@@ -417,21 +423,21 @@ body {
   70% { opacity: 0.35; transform: translateY(-10px) scale(0.8); }
 }
 .leaf-sway {
-  animation: leaf-sway 7s ease-in-out infinite;
+  animation: leaf-sway 5.46s ease-in-out infinite;
 }
 @keyframes leaf-sway {
-  0%, 100% { transform: rotate(-1.2deg) skewX(0.5deg); }
-  50% { transform: rotate(1.05deg) skewX(-0.5deg); }
+  0%, 100% { transform: rotate(-3deg) skewX(1deg); }
+  50% { transform: rotate(2.7deg) skewX(-1deg); }
 }
 .vine-sway {
-  animation: vine-sway 6s ease-in-out infinite;
+  animation: vine-sway 4.68s ease-in-out infinite;
 }
 @keyframes vine-sway {
-  0%, 100% { transform: rotate(-1.35deg); }
-  50% { transform: rotate(1.35deg); }
+  0%, 100% { transform: rotate(-2.6deg); }
+  50% { transform: rotate(2.6deg); }
 }
 .hang-swing {
-  animation: hang-swing 7s ease-in-out infinite;
+  animation: hang-swing 5.46s ease-in-out infinite;
 }
 @keyframes hang-swing {
   0%, 100% { transform: rotate(-1.8deg); }
@@ -443,7 +449,7 @@ body {
   -webkit-mask: radial-gradient(circle, #000 55%, transparent 70%);
   mask: radial-gradient(circle, #000 55%, transparent 70%);
   mix-blend-mode: screen;
-  animation: disco-spin 6s linear infinite;
+  animation: disco-spin 4.68s linear infinite;
 }
 @keyframes disco-spin {
   to { transform: rotate(1turn); }
@@ -455,7 +461,7 @@ body {
     rgb(255 255 255 / 0.12);
   background-size: 100% 20px, auto;
   mix-blend-mode: screen;
-  animation: fountain-flow 1.3s linear infinite, fountain-glow 3.2s ease-in-out infinite;
+  animation: fountain-flow 1.01s linear infinite, fountain-glow 2.5s ease-in-out infinite;
 }
 @keyframes fountain-flow {
   from { background-position: 0 0, 0 0; }
@@ -469,7 +475,7 @@ body {
   background: repeating-linear-gradient(100deg, transparent 0 9%, rgb(255 255 255 / 0.07) 11%, transparent 14% 26%);
   background-size: 200% 100%;
   mix-blend-mode: screen;
-  animation: water-shine 12.5s linear infinite;
+  animation: water-shine 9.75s linear infinite;
 }
 @keyframes water-shine {
   from { background-position: 0 0; }
@@ -478,4 +484,60 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sparkle, .leaf-sway, .vine-sway, .hang-swing, .disco-glint, .fountain-flow, .water-shine { animation: none; }
   .sparkle { opacity: 0.6; }
+}
+
+/* Artwork that reveals itself softly: the emblem grows up from its stem, Home's lettering
+   unrolls downwards. The mask is three times the picture's height and slides across it. */
+.grow-up, .unroll {
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.grow-up {
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+  mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+  animation: grow-up 2.6s ease-in-out 0.7s backwards;
+}
+@keyframes grow-up {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+.unroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: unroll 2.6s ease-out 0.1s backwards;
+}
+@keyframes unroll {
+  from { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+}
+
+/* Light passing over a gold plaque or medallion now and then (parent clips it). */
+.sheen {
+  background: linear-gradient(110deg, transparent 35%, rgb(255 240 200 / 0.45) 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: sheen 4.68s ease-in-out 2s infinite;
+}
+@keyframes sheen {
+  0% { transform: translateX(-110%); }
+  30%, 100% { transform: translateX(110%); }
+}
+
+/* Rings spreading over the pond from the foot of the fountain. */
+.pond-ring {
+  border: 1px solid rgb(226 238 246 / 0.6);
+  border-radius: 50%;
+  opacity: 0;
+  animation: pond-ring 3.51s ease-out infinite;
+}
+@keyframes pond-ring {
+  0% { transform: scale(0.45); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grow-up, .unroll, .sheen, .pond-ring { animation: none; }
 }
