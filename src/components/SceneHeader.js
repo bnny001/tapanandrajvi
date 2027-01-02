@@ -61,7 +61,7 @@ export default function SceneHeader({ children, wide = false }) {
         <Pillar side="left" />
         <Pillar side="right" />
         <Art name="lantern" w={7} className="v-hang left-[11cqw] -top-[1cqw]" loop="swing" />
-        <Art name="lantern-big" w={7.5} className="v-hang right-[11cqw] -top-[1cqw]" loop="swing [animation-delay:-2s]" />
+        <Art name="lantern" w={7} flip className="v-hang right-[11cqw] -top-[1cqw]" loop="swing [animation-delay:-2s]" />
 
         {/* flowers at the pillars' feet */}
         <Art name="lotus-plant-b" w={20} className="v-flower -left-[5cqw] bottom-0" loop="sway-b" />
